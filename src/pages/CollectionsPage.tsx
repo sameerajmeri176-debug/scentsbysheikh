@@ -1,0 +1,198 @@
+import { useSearchParams, Link } from 'react-router-dom';
+import { REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
+import { buildWhatsAppOrderUrl, formatPKR } from '../utils/storeLogic';
+import { siteConfig } from '../config/siteConfig';
+import { AssetImage } from '../components/AssetImage';
+import { ProductCard } from '../components/ProductCard';
+import { SeoHead } from '../components/SeoHead';
+
+type CollectionSectionKey = 'all' | 'featured' | 'best-sellers' | 'new-arrivals' | 'exclusive';
+
+export function CollectionsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawSection = searchParams.get('section');
+  const activeSection: CollectionSectionKey =
+    rawSection === 'featured' ||
+    rawSection === 'best-sellers' ||
+    rawSection === 'new-arrivals' ||
+    rawSection === 'exclusive'
+      ? rawSection
+      : 'all';
+
+  const featured = REGULAR_PRODUCTS.filter((p) => p.featured);
+  const bestSellers = REGULAR_PRODUCTS.filter((p) => p.bestSeller).slice(0, 15);
+  const newArrivals = REGULAR_PRODUCTS.filter((p) => p.newArrival);
+
+  const tabs: { key: CollectionSectionKey; label: string }[] = [
+    { key: 'all', label: 'All Curations' },
+    { key: 'featured', label: 'Featured' },
+    { key: 'best-sellers', label: 'Best Sellers (15)' },
+    { key: 'new-arrivals', label: 'New Arrivals' },
+    { key: 'exclusive', label: 'Exclusive' },
+  ];
+
+  return (
+    <>
+      <SeoHead
+        title="Collections"
+        description="Explore SCENT'S BY SHEIKH curated collections: Featured perfumes, Top 15 Best Sellers, New Arrivals, and Exclusive Sheikh Signature."
+      />
+
+      <section className="border-b border-[#D4AF6A]/20 bg-[#101014]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            Curated House Editions
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+            Fragrance Collections
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C8C3B8]">
+            Browse our featured picks, 15 selected Best Sellers, seasonal New Arrivals, and our flagship Sheikh Signature edition.
+          </p>
+
+          <div
+            role="tablist"
+            aria-label="Collection sections"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={activeSection === tab.key}
+                onClick={() =>
+                  tab.key === 'all' ? setSearchParams({}) : setSearchParams({ section: tab.key })
+                }
+                className={`border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-colors whitespace-nowrap shrink-0 ${
+                  activeSection === tab.key
+                    ? 'border-[#D4AF6A] bg-[#D4AF6A] text-[#0A0A0C]'
+                    : 'border-[#D4AF6A]/25 bg-[#121215] text-[#C8C3B8] hover:border-[#D4AF6A] hover:text-[#E8D09B]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
+        {(activeSection === 'all' || activeSection === 'exclusive') && (
+          <section>
+            <div className="border-b border-[#D4AF6A]/20 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+                Exclusive Presentation
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+                Sheikh Signature
+              </h2>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 items-stretch border border-[#D4AF6A]/35 bg-[#121215] lg:grid-cols-12">
+              <div className="border-b border-[#D4AF6A]/20 lg:col-span-5 lg:border-b-0 lg:border-r">
+                <AssetImage
+                  src={SHEIKH_SIGNATURE.image}
+                  alt="Sheikh Signature 50 ML bottle"
+                  title={SHEIKH_SIGNATURE.name}
+                  subtitle="50 ML · Exclusive Edition"
+                  aspectClass="aspect-[4/5] lg:h-full lg:aspect-auto"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-8 lg:col-span-7">
+                <span className="text-xs font-medium uppercase tracking-widest text-[#D4AF6A]">
+                  {SHEIKH_SIGNATURE.size} · Complimentary Gift Packaging
+                </span>
+                <h3 className="mt-2 font-serif text-3xl font-semibold text-[#E8D09B]">
+                  {SHEIKH_SIGNATURE.name}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#C8C3B8]">
+                  {SHEIKH_SIGNATURE.description}
+                </p>
+                <p className="mt-4 tabular-nums font-serif text-2xl font-semibold text-[#D4AF6A]">
+                  {formatPKR(SHEIKH_SIGNATURE.price)}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={buildWhatsAppOrderUrl(
+                      siteConfig.whatsappNumber,
+                      SHEIKH_SIGNATURE.name,
+                      SHEIKH_SIGNATURE.price,
+                      1,
+                      'Complimentary Gift Packaging'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-royal-gold px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                  >
+                    Order Now on WhatsApp
+                  </a>
+                  <Link
+                    to={`/product/${SHEIKH_SIGNATURE.slug}`}
+                    className="btn-royal-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                  >
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {(activeSection === 'all' || activeSection === 'featured') && (
+          <section>
+            <div className="border-b border-[#D4AF6A]/20 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+                Selected Highlights
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+                Featured Perfumes
+              </h2>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(activeSection === 'all' || activeSection === 'best-sellers') && (
+          <section>
+            <div className="border-b border-[#D4AF6A]/20 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+                15 Curated Favourites
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+                Best Sellers
+              </h2>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {bestSellers.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(activeSection === 'all' || activeSection === 'new-arrivals') && (
+          <section>
+            <div className="border-b border-[#D4AF6A]/20 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+                Latest Additions
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+                New Arrivals
+              </h2>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {newArrivals.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </>
+  );
+}

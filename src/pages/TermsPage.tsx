@@ -1,0 +1,73 @@
+import { siteConfig } from '../config/siteConfig';
+import { SeoHead } from '../components/SeoHead';
+
+export function TermsPage() {
+  const sections = [
+    {
+      title: '1. Product Prices & Currency',
+      body: 'All listed prices are in Pakistani Rupees (PKR / Rs.). Regular 50 ML fragrances are priced at Rs. 1,799 PKR, and Sheikh Signature (50 ML) is priced at Rs. 1,999 PKR unless updated in our catalogue. Displayed product prices exclude location-based delivery charges unless explicitly stated.',
+    },
+    {
+      title: '2. WhatsApp Ordering Process',
+      body: 'Clicking "Order Now" on any page generates a pre-filled WhatsApp message containing your selected product, price, quantity, and total product amount. Submitting or clicking the button opens WhatsApp on your device; you must manually press Send in WhatsApp to transmit your order request.',
+    },
+    {
+      title: '3. Order Confirmation',
+      body: 'An order is not automatically placed or confirmed upon clicking a button on this website. All orders are reviewed, verified for stock and delivery destination, and confirmed directly with you by our team through WhatsApp.',
+    },
+    {
+      title: '4. Payment Methods',
+      body: 'We accept Cash on Delivery (COD), Bank Transfer, Easypaisa, and JazzCash. For digital or bank transfers, account details and transfer confirmation are coordinated directly via WhatsApp prior to dispatch.',
+    },
+    {
+      title: '5. Delivery Timelines & Charges',
+      body: `Expected delivery across Pakistan is ${siteConfig.deliveryInfo.estimatedTime} following WhatsApp order confirmation. Delivery charges vary according to your delivery location and will be confirmed with you on WhatsApp before your parcel is dispatched.`,
+    },
+    {
+      title: '6. Gift Packaging',
+      body: `Sheikh Signature includes complimentary luxury gift packaging at no additional fee. Optional gift packaging for other 50 ML perfumes is subject to additional charges (${siteConfig.giftPackaging.additionalChargeDisplay}), which are confirmed with you on WhatsApp.`,
+    },
+    {
+      title: '7. Product Availability',
+      body: 'While we keep product stock indicators updated across our 50 core scents and Sheikh Signature, availability is always verified and confirmed during your WhatsApp order conversation.',
+    },
+  ];
+
+  return (
+    <>
+      <SeoHead
+        title="Terms & Conditions"
+        description="Read SCENT'S BY SHEIKH Terms & Conditions covering PKR pricing, WhatsApp ordering, order confirmation, payment methods, delivery timelines, and gift packaging."
+      />
+
+      <section className="border-b border-[#D4AF6A]/20 bg-[#101014]">
+        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            Store Policies
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+            Terms &amp; Conditions
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#C8C3B8]">
+            Clear guidelines governing pricing, WhatsApp order requests, delivery coordination, and availability at {siteConfig.brandName}.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="space-y-8">
+          {sections.map((section) => (
+            <article key={section.title} className="border-b border-[#D4AF6A]/20 pb-6 last:border-b-0">
+              <h2 className="font-serif text-2xl font-semibold text-[#D4AF6A]">
+                {section.title}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#C8C3B8]">
+                {section.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
