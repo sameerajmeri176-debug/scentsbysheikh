@@ -3,23 +3,30 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-obsidian: #0A0A0C;
-  --color-charcoal: #121215;
-  --color-charcoal-elevated: #18181D;
-  --color-gold-champagne: #D4AF6A;
-  --color-gold-light: #E8D09B;
-  --color-gold-deep: #B89146;
-  --color-ivory: #F5F2EB;
-  --color-stone-grey: #A8A49B;
+  --color-warm-ivory: #F5EFE5;
+  --color-soft-beige: #E8D8C3;
+  --color-coffee-brown: #65432F;
+  --color-dark-espresso: #38271F;
+  --color-champagne-gold: #C5A46D;
+  --color-cream-white: #FFFDF8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #0A0A0C;
-    color: #F5F2EB;
-    color-scheme: dark;
+    background-color: #F5EFE5;
+    color: #38271F;
+    color-scheme: light;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    background-color: #F5EFE5;
+    color: #38271F;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   h1, h2, h3, .font-display {
@@ -32,34 +39,60 @@
   }
 
   :focus-visible {
-    outline: 2px solid #D4AF6A;
+    outline: 2px solid #65432F;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  .btn-royal-gold {
-    background: linear-gradient(135deg, #D4AF6A 0%, #E3C788 52%, #C59B49 100%);
-    color: #0A0A0C;
+  .btn-espresso {
+    background: linear-gradient(135deg, #38271F 0%, #4E3528 55%, #65432F 100%);
+    color: #FFFDF8;
+    border: 1px solid rgba(197, 164, 109, 0.45);
     transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, filter 180ms ease;
   }
 
-  .btn-royal-gold:hover {
-    filter: brightness(1.06);
-    box-shadow: 0 8px 26px -8px rgba(212, 175, 106, 0.45);
+  .btn-espresso:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 26px -10px rgba(56, 39, 31, 0.45);
   }
 
-  .btn-royal-outline {
-    border: 1px solid rgba(212, 175, 106, 0.45);
-    background-color: #121215;
-    color: #F5F2EB;
+  .btn-beige-outline {
+    border: 1px solid rgba(101, 67, 47, 0.38);
+    background-color: #FFFDF8;
+    color: #38271F;
     transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
   }
 
-  .btn-royal-outline:hover {
-    border-color: #D4AF6A;
-    background-color: #18181D;
-    color: #E8D09B;
+  .btn-beige-outline:hover {
+    border-color: #65432F;
+    background-color: #E8D8C3;
+    color: #38271F;
+  }
+
+  .btn-hero-gold {
+    background: linear-gradient(135deg, #C5A46D 0%, #DFC18A 52%, #B59156 100%);
+    color: #38271F;
+    border: 1px solid rgba(255, 253, 248, 0.3);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, filter 180ms ease;
+  }
+
+  .btn-hero-gold:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 10px 28px -8px rgba(197, 164, 109, 0.45);
+  }
+
+  .btn-hero-outline {
+    border: 1px solid rgba(197, 164, 109, 0.55);
+    background-color: rgba(56, 39, 31, 0.72);
+    color: #FFFDF8;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .btn-hero-outline:hover {
+    border-color: #C5A46D;
+    background-color: rgba(101, 67, 47, 0.55);
+    color: #F5EFE5;
   }
 }
 

@@ -46,15 +46,15 @@ export function ContactPage() {
         description="Contact SCENT'S BY SHEIKH via WhatsApp, phone, or our inquiry form. Learn about nationwide Pakistan delivery and payment methods."
       />
 
-      <section className="border-b border-[#D4AF6A]/20 bg-[#101014]">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Personal Support
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Contact Us
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C8C3B8]">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
             Have a question about a fragrance, gift packaging, or delivery to your city in Pakistan? Reach out directly via WhatsApp, phone, or use the inquiry form below.
           </p>
         </div>
@@ -64,17 +64,17 @@ export function ContactPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Contact Form (Opens WhatsApp with pre-filled details) */}
           <div className="lg:col-span-7">
-            <div className="border border-[#D4AF6A]/25 bg-[#121215] p-6 sm:p-10">
-              <h2 className="font-serif text-2xl font-semibold text-[#D4AF6A] sm:text-3xl">
+            <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-10">
+              <h2 className="font-serif text-2xl font-semibold text-[#38271F] sm:text-3xl">
                 Send an Inquiry via WhatsApp
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-[#B8B4AA]">
+              <p className="mt-2 text-xs leading-relaxed text-[#5B4236]">
                 Submitting this form validates your details and opens WhatsApp with your inquiry pre-filled so you can review and press Send directly.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-medium uppercase tracking-wider text-[#E8D09B]">
+                  <label htmlFor="contact-name" className="block text-xs font-medium uppercase tracking-wider text-[#65432F]">
                     Full Name
                   </label>
                   <input
@@ -84,15 +84,15 @@ export function ContactPage() {
                     value={values.fullName}
                     onChange={(e) => setValues((v) => ({ ...v, fullName: e.target.value }))}
                     placeholder="Your full name"
-                    className="mt-1.5 w-full border border-[#D4AF6A]/30 bg-[#0A0A0C] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#78746B] focus:border-[#D4AF6A] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#C5A46D]/45 bg-[#F5EFE5] px-4 py-2.5 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
                   />
                   {errors.fullName && (
-                    <p className="mt-1 text-xs text-[#E07A7A]">{errors.fullName}</p>
+                    <p className="mt-1 text-xs text-[#A33232]">{errors.fullName}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-medium uppercase tracking-wider text-[#E8D09B]">
+                  <label htmlFor="contact-email" className="block text-xs font-medium uppercase tracking-wider text-[#65432F]">
                     Email Address
                   </label>
                   <input
@@ -102,15 +102,15 @@ export function ContactPage() {
                     value={values.email}
                     onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className="mt-1.5 w-full border border-[#D4AF6A]/30 bg-[#0A0A0C] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#78746B] focus:border-[#D4AF6A] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#C5A46D]/45 bg-[#F5EFE5] px-4 py-2.5 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-[#E07A7A]">{errors.email}</p>
+                    <p className="mt-1 text-xs text-[#A33232]">{errors.email}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="block text-xs font-medium uppercase tracking-wider text-[#E8D09B]">
+                  <label htmlFor="contact-subject" className="block text-xs font-medium uppercase tracking-wider text-[#65432F]">
                     Subject
                   </label>
                   <input
@@ -120,15 +120,15 @@ export function ContactPage() {
                     value={values.subject}
                     onChange={(e) => setValues((v) => ({ ...v, subject: e.target.value }))}
                     placeholder="Order inquiry, fragrance recommendation, gift request..."
-                    className="mt-1.5 w-full border border-[#D4AF6A]/30 bg-[#0A0A0C] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#78746B] focus:border-[#D4AF6A] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#C5A46D]/45 bg-[#F5EFE5] px-4 py-2.5 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-xs text-[#E07A7A]">{errors.subject}</p>
+                    <p className="mt-1 text-xs text-[#A33232]">{errors.subject}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-medium uppercase tracking-wider text-[#E8D09B]">
+                  <label htmlFor="contact-message" className="block text-xs font-medium uppercase tracking-wider text-[#65432F]">
                     Message
                   </label>
                   <textarea
@@ -138,18 +138,18 @@ export function ContactPage() {
                     value={values.message}
                     onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
                     placeholder="Write your message, city, or perfume names here..."
-                    className="mt-1.5 w-full border border-[#D4AF6A]/30 bg-[#0A0A0C] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder:text-[#78746B] focus:border-[#D4AF6A] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#C5A46D]/45 bg-[#F5EFE5] px-4 py-2.5 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-[#E07A7A]">{errors.message}</p>
+                    <p className="mt-1 text-xs text-[#A33232]">{errors.message}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
-                  className="btn-royal-gold inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase"
+                  className="btn-espresso inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
                   <span>Submit &amp; Open WhatsApp</span>
                 </button>
               </form>
@@ -157,19 +157,19 @@ export function ContactPage() {
               {preparedWhatsAppUrl && (
                 <div
                   role="status"
-                  className="mt-5 border border-[#D4AF6A]/45 bg-[#1A1710] p-4 text-xs leading-relaxed text-[#F5F2EB]"
+                  className="mt-5 border border-[#C5A46D]/60 bg-[#F5EFE5] p-4 text-xs leading-relaxed text-[#38271F]"
                 >
-                  <p className="font-semibold text-[#D4AF6A]">
+                  <p className="font-semibold text-[#65432F]">
                     Your inquiry message is ready in WhatsApp.
                   </p>
-                  <p className="mt-1 text-[#C8C3B8]">
+                  <p className="mt-1 text-[#5B4236]">
                     Please review the pre-filled message in WhatsApp and press Send. If WhatsApp did not open automatically, click below:
                   </p>
                   <a
                     href={preparedWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#E8D09B] underline underline-offset-4 hover:text-white"
+                    className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#38271F] underline underline-offset-4 hover:text-[#65432F]"
                   >
                     Open Pre-Filled WhatsApp Message →
                   </a>
@@ -180,8 +180,8 @@ export function ContactPage() {
 
           {/* Direct Contact, Delivery & Payment Details */}
           <div className="space-y-8 lg:col-span-5">
-            <div className="border border-[#D4AF6A]/25 bg-[#121215] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-[#D4AF6A]">
+            <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-8">
+              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
                 Direct Channels
               </h2>
               <div className="mt-5 flex flex-col gap-3">
@@ -189,41 +189,41 @@ export function ContactPage() {
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-royal-gold inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-wider uppercase"
+                  className="btn-espresso inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-wider uppercase"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
                   <span>WhatsApp Contact ({siteConfig.whatsappDisplayNumber})</span>
                 </a>
                 <a
                   href={`tel:${siteConfig.callNumber}`}
-                  className="btn-royal-outline inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-wider uppercase"
+                  className="btn-beige-outline inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-wider uppercase"
                 >
-                  <Phone className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
                   <span>Call Now ({siteConfig.callDisplayNumber})</span>
                 </a>
               </div>
 
-              <div className="mt-5 flex items-center gap-2 text-xs text-[#B8B4AA]">
-                <Mail className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+              <div className="mt-5 flex items-center gap-2 text-xs text-[#5B4236]">
+                <Mail className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
                 <span>{siteConfig.businessEmail}</span>
               </div>
             </div>
 
-            <div className="border border-[#D4AF6A]/25 bg-[#121215] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-[#D4AF6A]">
+            <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-8">
+              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
                 Delivery &amp; Payment Methods
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-[#B8B4AA]">
+              <p className="mt-2 text-xs leading-relaxed text-[#5B4236]">
                 Expected delivery: {siteConfig.deliveryInfo.estimatedTime}. {siteConfig.deliveryInfo.chargesPolicy}
               </p>
 
-              <div className="mt-5 space-y-4 divide-y divide-[#D4AF6A]/15">
+              <div className="mt-5 space-y-4 divide-y divide-[#C5A46D]/25">
                 {siteConfig.paymentMethods.map((pm) => (
                   <div key={pm.id} className="pt-4 first:pt-0">
-                    <h3 className="text-sm font-semibold text-[#E8D09B]">{pm.method}</h3>
-                    <p className="mt-1 text-xs text-[#B8B4AA]">{pm.description}</p>
+                    <h3 className="text-sm font-semibold text-[#65432F]">{pm.method}</h3>
+                    <p className="mt-1 text-xs text-[#5B4236]">{pm.description}</p>
                     {pm.bankOrProvider && (
-                      <p className="mt-1.5 text-xs text-[#F5F2EB]">
+                      <p className="mt-1.5 text-xs text-[#38271F]">
                         {pm.bankOrProvider} · {pm.accountTitle} · {pm.accountNumber}
                         {pm.iban ? ` · ${pm.iban}` : ''}
                       </p>

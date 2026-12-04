@@ -46,7 +46,7 @@ export function AssetImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#121215] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#E8D8C3]/45 ${aspectClass} ${className}`}
     >
       {!hasError ? (
         <img
@@ -59,14 +59,14 @@ export function AssetImage({
         />
       ) : (
         <div
-          className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(212,175,106,0.09)_0%,#141418_55%,#0B0B0D_100%)] p-6 text-center"
+          className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F5EFE5_58%,#E8D8C3_100%)] p-6 text-center"
           role="img"
           aria-label={alt}
         >
           {/* Minimalist editorial flacon line mark (not a replacement photo) */}
           <svg
             viewBox="0 0 64 80"
-            className="mb-3 h-12 w-10 text-[#D4AF6A]/75"
+            className="mb-3 h-12 w-10 text-[#65432F]/75"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.25"
@@ -75,14 +75,14 @@ export function AssetImage({
             <rect x="24" y="8" width="16" height="10" rx="1.5" />
             <path d="M27 18v5h10v-5" />
             <rect x="14" y="23" width="36" height="47" rx="3" />
-            <rect x="20" y="34" width="24" height="22" rx="1" strokeOpacity="0.55" />
+            <rect x="20" y="34" width="24" height="22" rx="1" stroke="#C5A46D" strokeOpacity="0.85" />
           </svg>
           {title && (
-            <p className="font-serif text-lg font-medium leading-snug text-[#D4AF6A]">
+            <p className="font-serif text-lg font-medium leading-snug text-[#38271F]">
               {title}
             </p>
           )}
-          <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#A8A49B]">
+          <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#65432F]">
             {subtitle || (variant === 'banner' ? 'Original Campaign Visual' : '50 ML · Original Bottle Photo')}
           </p>
         </div>

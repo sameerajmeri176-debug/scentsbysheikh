@@ -40,15 +40,15 @@ export function TermsPage() {
         description="Read SCENT'S BY SHEIKH Terms & Conditions covering PKR pricing, WhatsApp ordering, order confirmation, payment methods, delivery timelines, and gift packaging."
       />
 
-      <section className="border-b border-[#D4AF6A]/20 bg-[#101014]">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Store Policies
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#C8C3B8]">
+          <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
             Clear guidelines governing pricing, WhatsApp order requests, delivery coordination, and availability at {siteConfig.brandName}.
           </p>
         </div>
@@ -57,11 +57,11 @@ export function TermsPage() {
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="space-y-8">
           {sections.map((section) => (
-            <article key={section.title} className="border-b border-[#D4AF6A]/20 pb-6 last:border-b-0">
-              <h2 className="font-serif text-2xl font-semibold text-[#D4AF6A]">
+            <article key={section.title} className="border-b border-[#C5A46D]/30 pb-6 last:border-b-0">
+              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
                 {section.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#C8C3B8]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5B4236]">
                 {section.body}
               </p>
             </article>

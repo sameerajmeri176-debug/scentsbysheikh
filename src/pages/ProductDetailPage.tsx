@@ -37,22 +37,22 @@ export function ProductDetailPage() {
           description="The requested perfume page could not be found."
         />
         <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-          <h1 className="font-serif text-4xl font-semibold text-[#E8D09B]">
+          <h1 className="font-serif text-4xl font-semibold text-[#38271F]">
             Fragrance Not Found
           </h1>
-          <p className="mt-3 text-sm text-[#B8B4AA]">
+          <p className="mt-3 text-sm text-[#5B4236]">
             The perfume you are looking for may have been moved or renamed. Browse all 50 perfumes or explore Sheikh Signature.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/shop"
-              className="btn-royal-gold px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+              className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
             >
               Shop All Perfumes
             </Link>
             <Link
               to="/product/sheikh-signature"
-              className="btn-royal-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+              className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
             >
               View Sheikh Signature
             </Link>
@@ -82,19 +82,19 @@ export function ProductDetailPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#A8A49B]">
-          <Link to="/" className="transition-colors hover:text-[#E8D09B]">Home</Link>
+        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#765B4D]">
+          <Link to="/" className="transition-colors hover:text-[#38271F]">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link to="/shop" className="transition-colors hover:text-[#E8D09B]">Shop</Link>
+          <Link to="/shop" className="transition-colors hover:text-[#38271F]">Shop</Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#D4AF6A]">{product.name}</span>
+          <span className="text-[#65432F]">{product.name}</span>
         </nav>
 
         {/* Contiguous Purchase Module */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Gallery */}
           <div className="lg:col-span-6">
-            <div className="border border-[#D4AF6A]/25 bg-[#121215] lg:sticky lg:top-24">
+            <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] lg:sticky lg:top-24">
               <AssetImage
                 src={product.image}
                 alt={`${product.name} ${product.size} original perfume bottle`}
@@ -108,60 +108,60 @@ export function ProductDetailPage() {
 
           {/* Purchase Panel */}
           <div className="lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A8A49B]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#765B4D]">
               <span>{product.collection}</span>
               <span aria-hidden="true">·</span>
               <span>{product.size}</span>
               <span aria-hidden="true">·</span>
-              <span className={product.inStock ? 'font-medium text-[#D4AF6A]' : 'font-medium text-[#E07A7A]'}>
+              <span className={product.inStock ? 'font-medium text-[#65432F]' : 'font-medium text-[#A33232]'}>
                 {product.inStock ? 'In Stock' : 'Out of Stock'}
               </span>
             </div>
 
-            <h1 className="mt-3 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+            <h1 className="mt-3 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
               {product.name}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-4 border-b border-[#D4AF6A]/20 pb-5">
-              <span className="tabular-nums font-serif text-3xl font-semibold text-[#D4AF6A]">
+            <div className="mt-4 flex flex-wrap items-baseline gap-4 border-b border-[#C5A46D]/35 pb-5">
+              <span className="tabular-nums font-serif text-3xl font-semibold text-[#65432F]">
                 {formatPKR(product.price)}
               </span>
-              <span className="text-xs uppercase tracking-wider text-[#A8A49B]">
+              <span className="text-xs uppercase tracking-wider text-[#765B4D]">
                 PKR · {product.size} Bottle
               </span>
             </div>
 
-            <p className="mt-5 text-base leading-relaxed text-[#F5F2EB]">
+            <p className="mt-5 text-base leading-relaxed text-[#38271F]">
               {product.description}
             </p>
 
             {product.isSignature && (
-              <div className="mt-5 border border-[#D4AF6A]/35 bg-[#141418] p-4 text-xs leading-relaxed text-[#E2DED4]">
-                <strong className="font-semibold text-[#D4AF6A]">Flagship Edition:</strong>{' '}
+              <div className="mt-5 border border-[#C5A46D]/60 bg-[#E8D8C3]/65 p-4 text-xs leading-relaxed text-[#38271F]">
+                <strong className="font-semibold text-[#65432F]">Flagship Edition:</strong>{' '}
                 {siteConfig.giftPackaging.sheikhSignaturePolicy}
               </div>
             )}
 
             {/* Quantity & Live Total Selector */}
-            <div className="mt-7 border border-[#D4AF6A]/25 bg-[#121215] p-5 sm:p-6">
+            <div className="mt-7 border border-[#C5A46D]/45 bg-[#FFFDF8] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="block text-xs font-medium uppercase tracking-wider text-[#A8A49B]">
+                  <span className="block text-xs font-medium uppercase tracking-wider text-[#765B4D]">
                     Quantity
                   </span>
-                  <div className="mt-2 inline-flex items-center border border-[#D4AF6A]/30 bg-[#0A0A0C]">
+                  <div className="mt-2 inline-flex items-center border border-[#C5A46D]/50 bg-[#F5EFE5]">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => clampQuantity(q - 1))}
                       disabled={quantity <= 1}
                       aria-label="Decrease quantity"
-                      className="flex h-11 w-11 items-center justify-center text-[#D4AF6A] transition-colors hover:bg-[#18181D] disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center text-[#38271F] transition-colors hover:bg-[#E8D8C3] disabled:opacity-40"
                     >
                       <Minus className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <span
                       data-testid="pdp-quantity"
-                      className="flex h-11 min-w-12 items-center justify-center border-x border-[#D4AF6A]/25 px-3 text-sm font-semibold text-[#F5F2EB] tabular-nums"
+                      className="flex h-11 min-w-12 items-center justify-center border-x border-[#C5A46D]/35 px-3 text-sm font-semibold text-[#38271F] tabular-nums"
                     >
                       {quantity}
                     </span>
@@ -170,7 +170,7 @@ export function ProductDetailPage() {
                       onClick={() => setQuantity((q) => clampQuantity(q + 1))}
                       disabled={quantity >= 99}
                       aria-label="Increase quantity"
-                      className="flex h-11 w-11 items-center justify-center text-[#D4AF6A] transition-colors hover:bg-[#18181D] disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center text-[#38271F] transition-colors hover:bg-[#E8D8C3] disabled:opacity-40"
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -178,12 +178,12 @@ export function ProductDetailPage() {
                 </div>
 
                 <div className="text-right">
-                  <span className="block text-xs font-medium uppercase tracking-wider text-[#A8A49B]">
+                  <span className="block text-xs font-medium uppercase tracking-wider text-[#765B4D]">
                     Total Product Amount
                   </span>
                   <span
                     data-testid="pdp-total"
-                    className="mt-2 block tabular-nums font-serif text-3xl font-semibold text-[#D4AF6A]"
+                    className="mt-2 block tabular-nums font-serif text-3xl font-semibold text-[#38271F]"
                   >
                     {formatPKR(totalPrice)}
                   </span>
@@ -197,11 +197,11 @@ export function ProductDetailPage() {
                   rel="noopener noreferrer"
                   className={`flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase transition-all ${
                     product.inStock
-                      ? 'btn-royal-gold'
-                      : 'border border-[#D4AF6A]/30 bg-[#1B1B20] text-[#E2DED4] hover:border-[#D4AF6A]'
+                      ? 'btn-espresso'
+                      : 'border border-[#C5A46D]/50 bg-[#E8D8C3] text-[#38271F] hover:border-[#65432F]'
                   }`}
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
                   <span>
                     {product.inStock ? 'Order Now via WhatsApp' : 'Inquire Availability on WhatsApp'}
                   </span>
@@ -212,37 +212,37 @@ export function ProductDetailPage() {
                   onClick={() => toggleWishlist(product.id)}
                   aria-pressed={saved}
                   aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-                  className="btn-royal-outline inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold tracking-wider uppercase"
+                  className="btn-beige-outline inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold tracking-wider uppercase"
                 >
                   <Heart
-                    className={`h-4 w-4 ${saved ? 'fill-[#D4AF6A] text-[#D4AF6A]' : 'text-[#D4AF6A]'}`}
+                    className={`h-4 w-4 ${saved ? 'fill-[#C5A46D] text-[#65432F]' : 'text-[#65432F]'}`}
                     aria-hidden="true"
                   />
                   <span>{saved ? 'Saved' : 'Wishlist'}</span>
                 </button>
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#B8B4AA]">
+              <p className="mt-3 text-xs leading-relaxed text-[#5B4236]">
                 Clicking Order Now opens WhatsApp with your selected product, quantity, and total pre-filled. Please press Send in WhatsApp so our team can confirm your order and delivery charges.
               </p>
             </div>
 
             {/* Delivery, Gift & Payment Summary */}
-            <div className="mt-8 divide-y divide-[#D4AF6A]/20 border-y border-[#D4AF6A]/20 text-sm">
+            <div className="mt-8 divide-y divide-[#C5A46D]/30 border-y border-[#C5A46D]/30 text-sm">
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#D4AF6A]">
+                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
                   Delivery Information
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#D4D0C6]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
                   Expected delivery: {siteConfig.deliveryInfo.estimatedTime}. {siteConfig.deliveryInfo.chargesPolicy} {siteConfig.deliveryInfo.updatesPolicy}
                 </p>
               </div>
 
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#D4AF6A]">
+                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
                   Gift Packaging
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#D4D0C6]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
                   {product.isSignature
                     ? siteConfig.giftPackaging.sheikhSignaturePolicy
                     : `${siteConfig.giftPackaging.otherPerfumesPolicy} (${siteConfig.giftPackaging.additionalChargeDisplay})`}
@@ -250,10 +250,10 @@ export function ProductDetailPage() {
               </div>
 
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#D4AF6A]">
+                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
                   Payment Methods
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#D4D0C6]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
                   Cash on Delivery (COD) · Bank Transfer · Easypaisa · JazzCash
                 </p>
               </div>
@@ -262,19 +262,19 @@ export function ProductDetailPage() {
         </div>
 
         {/* Related Products */}
-        <section className="mt-20 border-t border-[#D4AF6A]/20 pt-14">
+        <section className="mt-20 border-t border-[#C5A46D]/35 pt-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Recommended Pairings
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
                 Related Products
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-xs font-semibold tracking-wider uppercase text-[#D4AF6A] transition-colors hover:text-[#F5F2EB]"
+              className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F]"
             >
               Shop All 50 Perfumes →
             </Link>
@@ -288,7 +288,7 @@ export function ProductDetailPage() {
       </div>
 
       {/* Recently Viewed Products */}
-      <div className="border-t border-[#D4AF6A]/20 bg-[#101014]">
+      <div className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/45">
         <RecentlyViewedSection excludeProductId={product.id} limit={4} />
       </div>
     </>

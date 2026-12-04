@@ -65,28 +65,28 @@ export function Navbar() {
   return (
     <>
       {siteConfig.announcementBar.enabled && (
-        <div className="border-b border-[#D4AF6A]/20 bg-[#050507] px-4 py-2 text-center text-[11px] leading-snug tracking-wide text-[#E8D09B] sm:text-xs">
+        <div className="border-b border-[#C5A46D]/35 bg-[#65432F] px-4 py-2 text-center text-[11px] leading-snug tracking-wide text-[#FFFDF8] sm:text-xs">
           <p className="mx-auto max-w-7xl">{siteConfig.announcementBar.text}</p>
         </div>
       )}
 
       <header
-        className="sticky top-0 z-40 border-b border-[#D4AF6A]/25 bg-[#0A0A0C]/95 backdrop-blur-md"
+        className="sticky top-0 z-40 border-b border-[#C5A46D]/45 bg-[#FFFDF8]/95 backdrop-blur-md"
         onMouseLeave={() => setMenuState(null)}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6 md:gap-8 lg:px-8">
           {/* Zone 1: Brand Wordmark / Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-[#D4AF6A] transition-colors hover:text-[#E8D09B]"
+            className="flex min-w-0 items-center gap-2 whitespace-nowrap text-[#38271F] transition-colors hover:text-[#65432F] sm:shrink-0 sm:gap-2.5"
           >
             <AssetImage
               src={siteConfig.logoPath}
               alt={siteConfig.logoAlt}
               variant="logo"
-              className="h-8 w-auto object-contain"
+              className="h-7 w-auto shrink-0 object-contain sm:h-8"
             />
-            <span className="font-serif text-xl font-semibold tracking-[0.06em] sm:text-2xl">
+            <span className="truncate font-serif text-base font-semibold tracking-[0.04em] sm:text-xl sm:tracking-[0.06em] lg:text-2xl">
               {siteConfig.brandName}
             </span>
           </Link>
@@ -94,12 +94,12 @@ export function Navbar() {
           {/* Zone 2: Desktop Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-[#C8C3B8] md:flex"
+            className="hidden items-center gap-7 text-sm font-medium text-[#5B4236] md:flex"
           >
             <Link
               to="/"
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#E8D09B] ${
-                location.pathname === '/' ? 'text-[#E8D09B] underline underline-offset-8 decoration-[#D4AF6A]' : ''
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#38271F] ${
+                location.pathname === '/' ? 'text-[#38271F] underline underline-offset-8 decoration-[#C5A46D]' : ''
               }`}
             >
               Home
@@ -115,16 +115,16 @@ export function Navbar() {
                 aria-expanded={openMenu === 'shop'}
                 aria-haspopup="true"
                 onClick={() => toggleMenuOnClick('shop')}
-                className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#E8D09B] ${
+                className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#38271F] ${
                   location.pathname.startsWith('/shop') ||
                   location.pathname.startsWith('/collections/m') ||
                   location.pathname.startsWith('/collections/w')
-                    ? 'text-[#E8D09B] underline underline-offset-8 decoration-[#D4AF6A]'
+                    ? 'text-[#38271F] underline underline-offset-8 decoration-[#C5A46D]'
                     : ''
                 }`}
               >
                 <span>Shop</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#65432F]" aria-hidden="true" />
               </button>
             </div>
 
@@ -138,21 +138,21 @@ export function Navbar() {
                 aria-expanded={openMenu === 'collections'}
                 aria-haspopup="true"
                 onClick={() => toggleMenuOnClick('collections')}
-                className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#E8D09B] ${
+                className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#38271F] ${
                   location.pathname === '/collections'
-                    ? 'text-[#E8D09B] underline underline-offset-8 decoration-[#D4AF6A]'
+                    ? 'text-[#38271F] underline underline-offset-8 decoration-[#C5A46D]'
                     : ''
                 }`}
               >
                 <span>Collections</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#65432F]" aria-hidden="true" />
               </button>
             </div>
 
             <Link
               to="/about"
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#E8D09B] ${
-                location.pathname === '/about' ? 'text-[#E8D09B] underline underline-offset-8 decoration-[#D4AF6A]' : ''
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#38271F] ${
+                location.pathname === '/about' ? 'text-[#38271F] underline underline-offset-8 decoration-[#C5A46D]' : ''
               }`}
             >
               About
@@ -160,8 +160,8 @@ export function Navbar() {
 
             <Link
               to="/contact"
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#E8D09B] ${
-                location.pathname === '/contact' ? 'text-[#E8D09B] underline underline-offset-8 decoration-[#D4AF6A]' : ''
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#38271F] ${
+                location.pathname === '/contact' ? 'text-[#38271F] underline underline-offset-8 decoration-[#C5A46D]' : ''
               }`}
             >
               Contact
@@ -169,12 +169,12 @@ export function Navbar() {
           </nav>
 
           {/* Zone 3: Search, Wishlist, & Mobile Menu Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
             <button
               type="button"
               onClick={openSearch}
               aria-label="Open fragrance search"
-              className="flex h-10 w-10 items-center justify-center text-[#D4AF6A] transition-colors hover:text-[#E8D09B]"
+              className="flex h-10 w-10 items-center justify-center text-[#38271F] transition-colors hover:text-[#65432F]"
             >
               <Search className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
@@ -182,11 +182,11 @@ export function Navbar() {
             <Link
               to="/wishlist"
               aria-label={`Wishlist (${wishlistIds.length} saved)`}
-              className="relative flex h-10 w-10 items-center justify-center text-[#D4AF6A] transition-colors hover:text-[#E8D09B]"
+              className="relative flex h-10 w-10 items-center justify-center text-[#38271F] transition-colors hover:text-[#65432F]"
             >
               <Heart className="h-4.5 w-4.5" aria-hidden="true" />
               {wishlistIds.length > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center bg-[#D4AF6A] px-1 text-[10px] font-bold text-[#0A0A0C] tabular-nums">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center bg-[#38271F] px-1 text-[10px] font-bold text-[#FFFDF8] tabular-nums">
                   {wishlistIds.length}
                 </span>
               )}
@@ -197,7 +197,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="flex h-10 w-10 items-center justify-center text-[#D4AF6A] md:hidden"
+              className="flex h-10 w-10 items-center justify-center text-[#38271F] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -210,16 +210,16 @@ export function Navbar() {
 
         {/* Desktop Luxury Mega Menu Panel */}
         {openMenu && (
-          <div className="hidden border-t border-[#D4AF6A]/25 bg-[#101013] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.9)] md:block">
+          <div className="hidden border-t border-[#C5A46D]/45 bg-[#FFFDF8] shadow-[0_24px_50px_-14px_rgba(56,39,31,0.18)] md:block">
             <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-8 py-8">
-              <div className="col-span-4 border-r border-[#D4AF6A]/20 pr-6">
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+              <div className="col-span-4 border-r border-[#C5A46D]/35 pr-6">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                   {openMenu === 'shop' ? 'Shop by Fragrance Wardrobe' : 'Curated House Edits'}
                 </p>
-                <p className="mt-2 font-serif text-2xl font-semibold text-[#E8D09B]">
+                <p className="mt-2 font-serif text-2xl font-semibold text-[#38271F]">
                   {openMenu === 'shop' ? 'Explore 50 ML Creations' : 'Signature & Seasonal Picks'}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#B8B4AA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#5B4236]">
                   {openMenu === 'shop'
                     ? 'Every regular 50 ML perfume is Rs. 1,799 PKR. Order seamlessly via WhatsApp with nationwide Cash on Delivery.'
                     : 'Discover our 15 selected Best Sellers, new additions, Gift Collection, and flagship Sheikh Signature.'}
@@ -233,28 +233,28 @@ export function Navbar() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setMenuState(null)}
-                      className={`group border border-[#D4AF6A]/20 bg-[#15151A] p-4 transition-colors hover:border-[#D4AF6A]/70 hover:bg-[#1B1B22] ${
+                      className={`group border border-[#C5A46D]/35 bg-[#F5EFE5] p-4 transition-colors hover:border-[#65432F] hover:bg-[#E8D8C3] ${
                         openMenu === 'shop' && idx === 2 ? 'col-span-2' : ''
                       }`}
                     >
-                      <span className="block font-serif text-lg font-semibold text-[#D4AF6A] group-hover:text-[#E8D09B]">
+                      <span className="block font-serif text-lg font-semibold text-[#38271F] group-hover:text-[#65432F]">
                         {item.label}
                       </span>
-                      <span className="mt-1 block text-xs text-[#B8B4AA]">{item.note}</span>
+                      <span className="mt-1 block text-xs text-[#5B4236]">{item.note}</span>
                     </Link>
                   )
                 )}
               </div>
 
-              <div className="col-span-3 flex flex-col justify-between border border-[#D4AF6A]/30 bg-gradient-to-b from-[#17171C] to-[#111114] p-5">
+              <div className="col-span-3 flex flex-col justify-between border border-[#C5A46D]/60 bg-gradient-to-b from-[#E8D8C3] to-[#F5EFE5] p-5">
                 <div>
-                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#65432F]">
                     Special Spotlight
                   </span>
-                  <h3 className="mt-1 font-serif text-xl font-semibold text-[#E8D09B]">
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-[#38271F]">
                     {openMenu === 'shop' ? 'Sheikh Signature' : 'Gift Collection'}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B8B4AA]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5B4236]">
                     {openMenu === 'shop'
                       ? 'Flagship 50 ML house edition (Rs. 1,999) with complimentary gift packaging.'
                       : 'Free gift packaging on Sheikh Signature (Rs. 1,999).'}
@@ -263,7 +263,7 @@ export function Navbar() {
                 <Link
                   to={openMenu === 'shop' ? '/product/sheikh-signature' : '/gift-collection'}
                   onClick={() => setMenuState(null)}
-                  className="mt-4 inline-block text-xs font-semibold tracking-wider uppercase text-[#D4AF6A] transition-colors hover:text-[#F5F2EB]"
+                  className="mt-4 inline-block text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F]"
                 >
                   {openMenu === 'shop' ? 'Explore Signature →' : 'View Gift Guide →'}
                 </Link>
@@ -276,36 +276,36 @@ export function Navbar() {
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[#D4AF6A]/25 bg-[#0A0A0C] px-4 py-5 md:hidden"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[#C5A46D]/40 bg-[#F5EFE5] px-4 py-5 md:hidden"
           >
-            <ul className="space-y-1 text-base font-medium text-[#F5F2EB]">
+            <ul className="space-y-1 text-base font-medium text-[#38271F]">
               <li>
                 <Link
                   to="/"
-                  className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]"
+                  className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]"
                 >
                   Home
                 </Link>
               </li>
 
-              <li className="border-b border-[#D4AF6A]/15">
+              <li className="border-b border-[#C5A46D]/25">
                 <button
                   type="button"
                   aria-expanded={mobileShopOpen}
                   onClick={() => setMobileShopOpen((v) => !v)}
-                  className="flex w-full items-center justify-between py-3 text-left text-[#F5F2EB]"
+                  className="flex w-full items-center justify-between py-3 text-left text-[#38271F]"
                 >
                   <span>Shop</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#D4AF6A] transition-transform ${mobileShopOpen ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 text-[#65432F] transition-transform ${mobileShopOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
                 {mobileShopOpen && (
-                  <ul className="space-y-1 pb-3 pl-4 text-sm text-[#B8B4AA]">
+                  <ul className="space-y-1 pb-3 pl-4 text-sm text-[#5B4236]">
                     {SHOP_DROPDOWN_LINKS.map((item) => (
                       <li key={item.to}>
-                        <Link to={item.to} className="block py-2 hover:text-[#E8D09B]">
+                        <Link to={item.to} className="block py-2 hover:text-[#38271F]">
                           {item.label}
                         </Link>
                       </li>
@@ -314,24 +314,24 @@ export function Navbar() {
                 )}
               </li>
 
-              <li className="border-b border-[#D4AF6A]/15">
+              <li className="border-b border-[#C5A46D]/25">
                 <button
                   type="button"
                   aria-expanded={mobileCollectionsOpen}
                   onClick={() => setMobileCollectionsOpen((v) => !v)}
-                  className="flex w-full items-center justify-between py-3 text-left text-[#F5F2EB]"
+                  className="flex w-full items-center justify-between py-3 text-left text-[#38271F]"
                 >
                   <span>Collections</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#D4AF6A] transition-transform ${mobileCollectionsOpen ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 text-[#65432F] transition-transform ${mobileCollectionsOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
                 {mobileCollectionsOpen && (
-                  <ul className="space-y-1 pb-3 pl-4 text-sm text-[#B8B4AA]">
+                  <ul className="space-y-1 pb-3 pl-4 text-sm text-[#5B4236]">
                     {COLLECTIONS_DROPDOWN_LINKS.map((item) => (
                       <li key={item.to}>
-                        <Link to={item.to} className="block py-2 hover:text-[#E8D09B]">
+                        <Link to={item.to} className="block py-2 hover:text-[#38271F]">
                           {item.label}
                         </Link>
                       </li>
@@ -341,32 +341,32 @@ export function Navbar() {
               </li>
 
               <li>
-                <Link to="/gift-collection" className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]">
+                <Link to="/gift-collection" className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]">
                   Gift Collection
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]">
+                <Link to="/about" className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]">
+                <Link to="/contact" className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/wishlist" className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]">
+                <Link to="/wishlist" className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]">
                   Wishlist ({wishlistIds.length})
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="block border-b border-[#D4AF6A]/15 py-3 hover:text-[#E8D09B]">
+                <Link to="/faq" className="block border-b border-[#C5A46D]/25 py-3 hover:text-[#65432F]">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="block py-3 hover:text-[#E8D09B]">
+                <Link to="/terms" className="block py-3 hover:text-[#65432F]">
                   Terms &amp; Conditions
                 </Link>
               </li>

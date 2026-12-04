@@ -26,7 +26,7 @@ export function FloatingActions() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="flex h-11 w-11 items-center justify-center border border-[#D4AF6A]/45 bg-[#121215] text-[#D4AF6A] shadow-lg transition-colors hover:border-[#D4AF6A] hover:text-[#E8D09B]"
+          className="flex h-11 w-11 items-center justify-center border border-[#C5A46D]/60 bg-[#FFFDF8] text-[#38271F] shadow-lg transition-colors hover:border-[#65432F] hover:bg-[#E8D8C3] hover:text-[#65432F]"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -37,9 +37,9 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with SCENT'S BY SHEIKH on WhatsApp"
-        className="btn-royal-gold flex h-12 items-center gap-2 border border-[#E8D09B]/40 px-4 text-xs font-semibold tracking-wide shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]"
+        className="btn-espresso flex h-12 items-center gap-2 px-4 text-xs font-semibold tracking-wide shadow-[0_12px_28px_-8px_rgba(56,39,31,0.4)]"
       >
-        <MessageCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+        <MessageCircle className="h-4.5 w-4.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
         <span className="hidden whitespace-nowrap sm:inline">WhatsApp Order</span>
       </a>
     </div>

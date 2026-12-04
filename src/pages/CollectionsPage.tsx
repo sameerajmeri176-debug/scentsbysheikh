@@ -38,15 +38,15 @@ export function CollectionsPage() {
         description="Explore SCENT'S BY SHEIKH curated collections: Featured perfumes, Top 15 Best Sellers, New Arrivals, and Exclusive Sheikh Signature."
       />
 
-      <section className="border-b border-[#D4AF6A]/20 bg-[#101014]">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Curated House Editions
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#E8D09B] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Fragrance Collections
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C8C3B8]">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
             Browse our featured picks, 15 selected Best Sellers, seasonal New Arrivals, and our flagship Sheikh Signature edition.
           </p>
 
@@ -66,8 +66,8 @@ export function CollectionsPage() {
                 }
                 className={`border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-colors whitespace-nowrap shrink-0 ${
                   activeSection === tab.key
-                    ? 'border-[#D4AF6A] bg-[#D4AF6A] text-[#0A0A0C]'
-                    : 'border-[#D4AF6A]/25 bg-[#121215] text-[#C8C3B8] hover:border-[#D4AF6A] hover:text-[#E8D09B]'
+                    ? 'border-[#38271F] bg-[#38271F] text-[#FFFDF8]'
+                    : 'border-[#C5A46D]/45 bg-[#FFFDF8] text-[#5B4236] hover:border-[#65432F] hover:text-[#38271F]'
                 }`}
               >
                 {tab.label}
@@ -80,17 +80,17 @@ export function CollectionsPage() {
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
         {(activeSection === 'all' || activeSection === 'exclusive') && (
           <section>
-            <div className="border-b border-[#D4AF6A]/20 pb-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            <div className="border-b border-[#C5A46D]/35 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Exclusive Presentation
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
                 Sheikh Signature
               </h2>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 items-stretch border border-[#D4AF6A]/35 bg-[#121215] lg:grid-cols-12">
-              <div className="border-b border-[#D4AF6A]/20 lg:col-span-5 lg:border-b-0 lg:border-r">
+            <div className="mt-6 grid grid-cols-1 items-stretch border border-[#C5A46D]/45 bg-[#FFFDF8] lg:grid-cols-12">
+              <div className="border-b border-[#C5A46D]/30 lg:col-span-5 lg:border-b-0 lg:border-r">
                 <AssetImage
                   src={SHEIKH_SIGNATURE.image}
                   alt="Sheikh Signature 50 ML bottle"
@@ -100,16 +100,16 @@ export function CollectionsPage() {
                 />
               </div>
               <div className="flex flex-col justify-center p-8 lg:col-span-7">
-                <span className="text-xs font-medium uppercase tracking-widest text-[#D4AF6A]">
+                <span className="text-xs font-medium uppercase tracking-widest text-[#65432F]">
                   {SHEIKH_SIGNATURE.size} · Complimentary Gift Packaging
                 </span>
-                <h3 className="mt-2 font-serif text-3xl font-semibold text-[#E8D09B]">
+                <h3 className="mt-2 font-serif text-3xl font-semibold text-[#38271F]">
                   {SHEIKH_SIGNATURE.name}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#C8C3B8]">
+                <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
                   {SHEIKH_SIGNATURE.description}
                 </p>
-                <p className="mt-4 tabular-nums font-serif text-2xl font-semibold text-[#D4AF6A]">
+                <p className="mt-4 tabular-nums font-serif text-2xl font-semibold text-[#65432F]">
                   {formatPKR(SHEIKH_SIGNATURE.price)}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -123,13 +123,13 @@ export function CollectionsPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-royal-gold px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                    className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                   >
                     Order Now on WhatsApp
                   </a>
                   <Link
                     to={`/product/${SHEIKH_SIGNATURE.slug}`}
-                    className="btn-royal-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                    className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                   >
                     View Details
                   </Link>
@@ -141,11 +141,11 @@ export function CollectionsPage() {
 
         {(activeSection === 'all' || activeSection === 'featured') && (
           <section>
-            <div className="border-b border-[#D4AF6A]/20 pb-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            <div className="border-b border-[#C5A46D]/35 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Selected Highlights
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
                 Featured Perfumes
               </h2>
             </div>
@@ -159,11 +159,11 @@ export function CollectionsPage() {
 
         {(activeSection === 'all' || activeSection === 'best-sellers') && (
           <section>
-            <div className="border-b border-[#D4AF6A]/20 pb-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            <div className="border-b border-[#C5A46D]/35 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 15 Curated Favourites
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
                 Best Sellers
               </h2>
             </div>
@@ -177,11 +177,11 @@ export function CollectionsPage() {
 
         {(activeSection === 'all' || activeSection === 'new-arrivals') && (
           <section>
-            <div className="border-b border-[#D4AF6A]/20 pb-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D4AF6A]">
+            <div className="border-b border-[#C5A46D]/35 pb-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Latest Additions
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#E8D09B]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
                 New Arrivals
               </h2>
             </div>

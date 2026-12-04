@@ -37,7 +37,7 @@ export function SearchOverlay() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#38271F]/55 px-4 pt-20 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Search perfumes"
@@ -45,16 +45,16 @@ export function SearchOverlay() {
         if (e.target === e.currentTarget) closeSearch();
       }}
     >
-      <div className="w-full max-w-2xl border border-[#D4AF6A]/35 bg-[#101014] p-6 shadow-[0_28px_60px_-12px_rgba(0,0,0,0.9)]">
-        <div className="flex items-center justify-between border-b border-[#D4AF6A]/20 pb-4">
-          <label htmlFor="global-fragrance-search" className="font-serif text-2xl font-semibold text-[#D4AF6A]">
+      <div className="w-full max-w-2xl border border-[#C5A46D]/60 bg-[#FFFDF8] p-6 shadow-[0_28px_60px_-16px_rgba(56,39,31,0.35)]">
+        <div className="flex items-center justify-between border-b border-[#C5A46D]/35 pb-4">
+          <label htmlFor="global-fragrance-search" className="font-serif text-2xl font-semibold text-[#38271F]">
             Search Fragrances
           </label>
           <button
             type="button"
             onClick={closeSearch}
             aria-label="Close search"
-            className="flex h-10 w-10 items-center justify-center text-[#B8B4AA] transition-colors hover:text-[#E8D09B]"
+            className="flex h-10 w-10 items-center justify-center text-[#5B4236] transition-colors hover:text-[#38271F]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -62,7 +62,7 @@ export function SearchOverlay() {
 
         <div className="relative mt-4">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4AF6A]"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#65432F]"
             aria-hidden="true"
           />
           <input
@@ -72,39 +72,39 @@ export function SearchOverlay() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a perfume name (e.g., Sheikh Signature, Royal Ambergris, Jasmine Dew)..."
-            className="w-full border border-[#D4AF6A]/30 bg-[#0A0A0C] py-3 pl-10 pr-4 text-sm text-[#F5F2EB] placeholder:text-[#78746B] focus:border-[#D4AF6A] focus:outline-none"
+            className="w-full border border-[#C5A46D]/50 bg-[#F5EFE5] py-3 pl-10 pr-4 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
           />
         </div>
 
         <div className="mt-5 max-h-80 overflow-y-auto">
           {!query.trim() ? (
-            <div className="space-y-3 py-2 text-sm text-[#B8B4AA]">
+            <div className="space-y-3 py-2 text-sm text-[#5B4236]">
               <p>Browse our core 50 scents or our flagship Sheikh Signature.</p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to="/product/sheikh-signature"
                   onClick={closeSearch}
-                  className="border border-[#D4AF6A]/30 bg-[#15151A] px-3 py-1.5 text-xs font-medium text-[#F5F2EB] transition-colors hover:border-[#D4AF6A] hover:text-[#E8D09B]"
+                  className="border border-[#C5A46D]/45 bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#38271F] transition-colors hover:border-[#65432F] hover:bg-[#E8D8C3]"
                 >
                   Sheikh Signature
                 </Link>
                 <Link
                   to="/shop"
                   onClick={closeSearch}
-                  className="border border-[#D4AF6A]/30 bg-[#15151A] px-3 py-1.5 text-xs font-medium text-[#F5F2EB] transition-colors hover:border-[#D4AF6A] hover:text-[#E8D09B]"
+                  className="border border-[#C5A46D]/45 bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#38271F] transition-colors hover:border-[#65432F] hover:bg-[#E8D8C3]"
                 >
                   Shop All 50 Perfumes
                 </Link>
               </div>
             </div>
           ) : results.length === 0 ? (
-            <div className="py-6 text-center text-sm text-[#B8B4AA]">
+            <div className="py-6 text-center text-sm text-[#5B4236]">
               <p>No matching fragrance found in our 51 online scents for “{query}”.</p>
               <div className="mt-3 flex flex-wrap justify-center gap-4">
                 <Link
                   to="/shop"
                   onClick={closeSearch}
-                  className="font-medium text-[#D4AF6A] underline underline-offset-4 hover:text-[#E8D09B]"
+                  className="font-medium text-[#65432F] underline underline-offset-4 hover:text-[#38271F]"
                 >
                   Browse All 50 Perfumes →
                 </Link>
@@ -115,28 +115,28 @@ export function SearchOverlay() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#D4AF6A] underline underline-offset-4 hover:text-[#E8D09B]"
+                  className="font-medium text-[#65432F] underline underline-offset-4 hover:text-[#38271F]"
                 >
                   Ask on WhatsApp →
                 </a>
               </div>
             </div>
           ) : (
-            <ul className="divide-y divide-[#D4AF6A]/15">
+            <ul className="divide-y divide-[#C5A46D]/25">
               {results.map((item) => (
                 <li key={item.id}>
                   <Link
                     to={`/product/${item.slug}`}
                     onClick={closeSearch}
-                    className="flex items-center justify-between px-2 py-3 transition-colors hover:bg-[#17171C]"
+                    className="flex items-center justify-between px-2 py-3 transition-colors hover:bg-[#E8D8C3]/45"
                   >
                     <div>
-                      <p className="font-serif text-lg font-medium text-[#D4AF6A]">{item.name}</p>
-                      <p className="text-xs text-[#A8A49B]">
+                      <p className="font-serif text-lg font-medium text-[#38271F]">{item.name}</p>
+                      <p className="text-xs text-[#765B4D]">
                         {item.collection} · {item.size}
                       </p>
                     </div>
-                    <span className="tabular-nums text-sm font-semibold text-[#F5F2EB]">
+                    <span className="tabular-nums text-sm font-semibold text-[#38271F]">
                       {formatPKR(item.price)}
                     </span>
                   </Link>

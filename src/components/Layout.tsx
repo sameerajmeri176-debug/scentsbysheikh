@@ -6,7 +6,7 @@ import { SearchOverlay } from './SearchOverlay';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0A0A0C] text-[#F5F2EB]">
+    <div className="flex min-h-screen flex-col bg-[#F5EFE5] text-[#38271F]">
       <Navbar />
       <main id="main-content" className="flex-1">
         {children}
