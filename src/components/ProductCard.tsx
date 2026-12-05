@@ -1,48 +1,127 @@
-import { Heart } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Eye, Heart, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import type { Product } from '../data/products';
 import { useStore } from '../context/StoreContext';
-import { formatPKR } from '../utils/storeLogic';
 import { AssetImage } from './AssetImage';
+import { Price } from './Price';
 
 interface ProductCardProps {
   product: Product;
+  index?: number;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
-  const { isWishlisted, toggleWishlist } = useStore();
+export function ProductCard({ product, index = 0 }: ProductCardProps) {
+  const { isWishlisted, toggleWishlist, addToCart, openCart, openSpotlight } = useStore();
+  const [justAdded, setJustAdded] = useState(false);
   const saved = isWishlisted(product.id);
 
-  return (
-    <article className="group flex flex-col border border-[#C5A46D]/40 bg-[#FFFDF8] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#65432F] hover:shadow-[0_14px_34px_-14px_rgba(101,67,47,0.22)]">
-      <div className="relative border-b border-[#C5A46D]/30">
-        <Link
-          to={`/product/${product.slug}`}
-          className="block focus-visible:outline-none"
-          aria-label={`View ${product.name}`}
-        >
-          <AssetImage
-            src={product.image}
-            alt={`${product.name} ${product.size} perfume bottle`}
-            title={product.name}
-            subtitle={`${product.size} · ${product.collection}`}
-            aspectClass="aspect-[4/5]"
-            className="group-hover:[&_img]:scale-[1.03]"
-          />
-        </Link>
+  const handleAddToCart = () => {
+    if (justAdded) {
+      openCart();
+      return;
+    }
+    addToCart(product.id, 1, { size: '50 ML' });
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1800);
+  };
 
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.45,
+        delay: (index % 4) * 0.055,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileHover="hovered"
+      data-testid={`product-card-${product.slug}`}
+      className="group flex flex-col border border-[#C5A46D]/40 bg-[#FFFDF8] transition-colors duration-300 hover:border-[#65432F] hover:shadow-[0_14px_34px_-14px_rgba(101,67,47,0.22)]"
+    >
+      <div className="relative overflow-hidden border-b border-[#C5A46D]/30 bg-[#F5EFE5]">
+        {/* Warm Radial Halo Tinted to Liquid Color */}
+        <motion.div
+          aria-hidden="true"
+          variants={{
+            rest: { opacity: 0, scale: 0.85 },
+            hovered: { opacity: 0.32, scale: 1.1 },
+          }}
+          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-6 z-0 rounded-full blur-2xl"
+          style={{
+            background: `radial-gradient(circle, ${product.liquidColor} 0%, transparent 72%)`,
+          }}
+        />
+
+        {/* Click Bottle Showcase -> Opens Spotlight Modal */}
+        <button
+          type="button"
+          onClick={() => openSpotlight(product)}
+          aria-label={`Open spotlight preview for ${product.name}`}
+          data-testid={`spotlight-trigger-${product.slug}`}
+          className="relative z-10 block w-full cursor-pointer text-left focus-visible:outline-none"
+        >
+          <motion.div
+            variants={{
+              rest: { y: 0, scale: 1 },
+              hovered: { y: -8, scale: 1.04 },
+            }}
+            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+          >
+            <AssetImage
+              src={product.image}
+              alt={`${product.name} ${product.size} perfume bottle`}
+              title={product.name}
+              subtitle={`${product.size} · ${product.collection}`}
+              aspectClass="aspect-[4/5]"
+            />
+          </motion.div>
+        </button>
+
+        {/* Wishlist Toggle */}
         <button
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={saved}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center border border-[#C5A46D]/50 bg-[#FFFDF8]/90 text-[#65432F] backdrop-blur-xs transition-colors duration-150 hover:border-[#65432F] hover:text-[#38271F]"
+          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center border border-[#C5A46D]/50 bg-[#FFFDF8]/92 text-[#65432F] backdrop-blur-xs transition-colors duration-150 hover:border-[#65432F] hover:text-[#38271F]"
         >
           <Heart
             className={`h-4 w-4 ${saved ? 'fill-[#C5A46D] text-[#65432F]' : ''}`}
             aria-hidden="true"
           />
         </button>
+
+        {/* Olfactory Quick-Spotlight Indicator */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1 border border-[#C5A46D]/45 bg-[#FFFDF8]/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#65432F] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+        >
+          <Eye className="h-3 w-3 text-[#C5A46D]" />
+          <span>Spotlight</span>
+        </span>
+
+        {/* Slide-Up Crisp Scent Pyramid Strip (Top · Heart · Base) */}
+        <motion.div
+          aria-hidden="true"
+          variants={{
+            rest: { opacity: 0, y: 14 },
+            hovered: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 border-t border-[#C5A46D]/45 bg-[#2B1D16]/90 px-3 py-2 text-[10px] leading-tight text-[#FFFDF8] backdrop-blur-xs"
+        >
+          <p className="truncate">
+            <span className="font-semibold text-[#C5A46D]">Top:</span> {product.scentNotes.top}{' '}
+            <span className="text-[#C5A46D]">·</span>{' '}
+            <span className="font-semibold text-[#C5A46D]">Heart:</span> {product.scentNotes.heart}{' '}
+            <span className="text-[#C5A46D]">·</span>{' '}
+            <span className="font-semibold text-[#C5A46D]">Base:</span> {product.scentNotes.base}
+          </p>
+        </motion.div>
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
@@ -50,7 +129,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#765B4D]">
             <span>{product.collection}</span>
             <span aria-hidden="true">·</span>
-            <span>{product.size}</span>
+            <span>{product.olfactoryFamily}</span>
             {!product.inStock && (
               <>
                 <span aria-hidden="true">·</span>
@@ -79,18 +158,44 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#C5A46D]/30 pt-4">
-          <span className="tabular-nums text-[15px] font-semibold text-[#38271F]">
-            {formatPKR(product.price)}
-          </span>
-          <Link
-            to={`/product/${product.slug}`}
-            className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F] whitespace-nowrap shrink-0"
+        <div className="mt-5 space-y-3 border-t border-[#C5A46D]/30 pt-4">
+          <div className="flex items-center justify-between gap-2">
+            <Price amount={product.price} className="text-[15px] font-semibold text-[#38271F]" />
+            <Link
+              to={`/product/${product.slug}`}
+              className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F] whitespace-nowrap shrink-0"
+            >
+              Details →
+            </Link>
+          </div>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+            disabled={!product.inStock}
+            onClick={handleAddToCart}
+            data-testid={`add-to-cart-${product.slug}`}
+            className={`inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+              justAdded
+                ? 'border border-[#65432F] bg-[#E8D8C3] text-[#38271F]'
+                : 'btn-espresso'
+            }`}
           >
-            View Scent →
-          </Link>
+            {justAdded ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#65432F]" aria-hidden="true" />
+                <span>Added · View Bag</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D]" aria-hidden="true" />
+                <span>{product.inStock ? 'Add to Cart' : 'Unavailable'}</span>
+              </>
+            )}
+          </motion.button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

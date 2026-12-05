@@ -51,7 +51,7 @@ export function ContactPage() {
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Personal Support
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Contact Us
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
@@ -65,7 +65,7 @@ export function ContactPage() {
           {/* Contact Form (Opens WhatsApp with pre-filled details) */}
           <div className="lg:col-span-7">
             <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-10">
-              <h2 className="font-serif text-2xl font-semibold text-[#38271F] sm:text-3xl">
+              <h2 className="font-heading text-2xl font-semibold text-[#38271F] sm:text-3xl">
                 Send an Inquiry via WhatsApp
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[#5B4236]">
@@ -181,7 +181,7 @@ export function ContactPage() {
           {/* Direct Contact, Delivery & Payment Details */}
           <div className="space-y-8 lg:col-span-5">
             <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
+              <h2 className="font-heading text-2xl font-semibold text-[#38271F]">
                 Direct Channels
               </h2>
               <div className="mt-5 flex flex-col gap-3">
@@ -207,10 +207,50 @@ export function ContactPage() {
                 <Mail className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
                 <span>{siteConfig.businessEmail}</span>
               </div>
+
+              <div className="mt-5 border-t border-[#C5A46D]/30 pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65432F]">
+                  Follow Our Official Channels
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-[#38271F]">
+                  <a
+                    href={siteConfig.socialLinks.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-[#65432F]"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    href={siteConfig.socialLinks.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-[#65432F]"
+                  >
+                    TikTok
+                  </a>
+                  <a
+                    href={siteConfig.socialLinks.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-[#65432F]"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href={siteConfig.socialLinks.whatsappChannel}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-[#65432F]"
+                  >
+                    WhatsApp Channel
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div className="border border-[#C5A46D]/45 bg-[#FFFDF8] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
+              <h2 className="font-heading text-2xl font-semibold text-[#38271F]">
                 Delivery &amp; Payment Methods
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[#5B4236]">

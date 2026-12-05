@@ -33,7 +33,7 @@ export function RecentlyViewedSection({
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Personal History
           </p>
-          <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F] sm:text-4xl">
+          <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F] sm:text-4xl">
             Recently Viewed Products
           </h2>
         </div>
@@ -41,7 +41,7 @@ export function RecentlyViewedSection({
           to="/shop"
           className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F] whitespace-nowrap"
         >
-          Browse All 50 Perfumes →
+          Browse All {ALL_PRODUCTS.length - 1} Perfumes →
         </Link>
       </div>
 

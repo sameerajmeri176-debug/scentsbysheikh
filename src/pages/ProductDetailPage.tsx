@@ -1,16 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Heart, MessageCircle, Minus, Plus } from 'lucide-react';
+import { Heart, MessageCircle, Minus, Plus, ShoppingBag, Sparkles } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { getProductBySlug, getRelatedProducts } from '../data/products';
+import {
+  getProductBySlug,
+  getRelatedProducts,
+  REGULAR_PRODUCTS,
+  SIGNATURE_PACK_4_PRICE,
+  SIGNATURE_TESTER_PRICE,
+} from '../data/products';
 import { useStore } from '../context/StoreContext';
 import {
+  buildWhatsAppBundleOrderUrl,
   buildWhatsAppOrderUrl,
   calculateLineTotal,
   clampQuantity,
   formatPKR,
+  getPriceForSize,
+  MAX_CART_QUANTITY,
+  type PerfumeSizeOption,
 } from '../utils/storeLogic';
 import { AssetImage } from '../components/AssetImage';
+import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { RecentlyViewedSection } from '../components/RecentlyViewedSection';
 import { SeoHead } from '../components/SeoHead';
@@ -18,10 +29,12 @@ import { SeoHead } from '../components/SeoHead';
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const product = slug ? getProductBySlug(slug) : undefined;
-  const { isWishlisted, toggleWishlist, recordProductView } = useStore();
+  const { isWishlisted, toggleWishlist, recordProductView, addToCart } = useStore();
+  const [selectedSize, setSelectedSize] = useState<PerfumeSizeOption>('50 ML');
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
+    setSelectedSize('50 ML');
     setQuantity(1);
     if (product) {
       recordProductView(product.id);
@@ -37,11 +50,11 @@ export function ProductDetailPage() {
           description="The requested perfume page could not be found."
         />
         <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-          <h1 className="font-serif text-4xl font-semibold text-[#38271F]">
+          <h1 className="font-heading text-4xl font-semibold text-[#38271F]">
             Fragrance Not Found
           </h1>
           <p className="mt-3 text-sm text-[#5B4236]">
-            The perfume you are looking for may have been moved or renamed. Browse all 50 perfumes or explore Sheikh Signature.
+            The perfume you are looking for may have been moved or renamed. Browse all {REGULAR_PRODUCTS.length} perfumes or explore Sheikh Signature.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
@@ -63,14 +76,24 @@ export function ProductDetailPage() {
   }
 
   const saved = isWishlisted(product.id);
-  const totalPrice = calculateLineTotal(product.price, quantity);
+  const activeUnitPrice = getPriceForSize(product, selectedSize);
+  const totalPrice = calculateLineTotal(activeUnitPrice, quantity);
   const whatsappOrderUrl = buildWhatsAppOrderUrl(
     siteConfig.whatsappNumber,
     product.name,
-    product.price,
+    activeUnitPrice,
     quantity,
-    product.isSignature ? 'Includes Complimentary Gift Packaging' : undefined
+    undefined,
+    selectedSize
   );
+  const signaturePack4Url = product.isSignature
+    ? buildWhatsAppBundleOrderUrl(siteConfig.whatsappNumber, {
+        dealTitle: 'Special Discount — Sheikh Signature Pack of 4 (10 ML)',
+        bundlePrice: SIGNATURE_PACK_4_PRICE,
+        regularPriceTotal: SIGNATURE_TESTER_PRICE * 4,
+        selectedNames: ['4 × Sheikh Signature (10 ML Tester)'],
+      })
+    : '';
   const relatedProducts = getRelatedProducts(product, 4);
 
   return (
@@ -111,23 +134,58 @@ export function ProductDetailPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#765B4D]">
               <span>{product.collection}</span>
               <span aria-hidden="true">·</span>
-              <span>{product.size}</span>
+              <span>{selectedSize}</span>
               <span aria-hidden="true">·</span>
               <span className={product.inStock ? 'font-medium text-[#65432F]' : 'font-medium text-[#A33232]'}>
                 {product.inStock ? 'In Stock' : 'Out of Stock'}
               </span>
             </div>
 
-            <h1 className="mt-3 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+            <h1 className="mt-3 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
               {product.name}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-4 border-b border-[#C5A46D]/35 pb-5">
-              <span className="tabular-nums font-serif text-3xl font-semibold text-[#65432F]">
-                {formatPKR(product.price)}
+            {/* Size Selector (50 ML vs 10 ML Tester) above Price */}
+            <div className="mt-5">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#765B4D]">
+                Select Bottle Size
               </span>
-              <span className="text-xs uppercase tracking-wider text-[#765B4D]">
-                PKR · {product.size} Bottle
+              <div className="mt-2 flex flex-wrap gap-2.5" role="group" aria-label="Perfume size options">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSize('50 ML')}
+                  data-testid="size-option-50ml"
+                  aria-pressed={selectedSize === '50 ML'}
+                  className={`border px-4 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors ${
+                    selectedSize === '50 ML'
+                      ? 'border-[#65432F] bg-[#65432F] text-[#FFFDF8]'
+                      : 'border-[#C5A46D]/60 bg-[#FFFDF8] text-[#38271F] hover:border-[#65432F]'
+                  }`}
+                >
+                  50 ML · <Price amount={product.price} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSize('10 ML Tester')}
+                  data-testid="size-option-tester"
+                  aria-pressed={selectedSize === '10 ML Tester'}
+                  className={`border px-4 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors ${
+                    selectedSize === '10 ML Tester'
+                      ? 'border-[#65432F] bg-[#65432F] text-[#FFFDF8]'
+                      : 'border-[#C5A46D]/60 bg-[#FFFDF8] text-[#38271F] hover:border-[#65432F]'
+                  }`}
+                >
+                  10 ML Tester · <Price amount={product.testerPrice} />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-baseline gap-4 border-b border-[#C5A46D]/35 pb-5">
+              <span data-testid="pdp-active-price">
+                <Price amount={activeUnitPrice} className="text-3xl font-semibold text-[#65432F]" />
+              </span>
+              <span data-testid="pdp-active-size-label" className="text-xs uppercase tracking-wider text-[#765B4D]">
+                · {selectedSize}
               </span>
             </div>
 
@@ -135,10 +193,65 @@ export function ProductDetailPage() {
               {product.description}
             </p>
 
+            {/* Olfactory Scent Pyramid */}
+            <div className="mt-5 grid grid-cols-3 gap-2 border border-[#C5A46D]/35 bg-[#F5EFE5] p-3.5 text-xs">
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#765B4D]">
+                  Top Note
+                </span>
+                <span className="mt-0.5 block font-medium text-[#38271F]">
+                  {product.scentNotes.top}
+                </span>
+              </div>
+              <div className="border-x border-[#C5A46D]/30 px-2.5">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#765B4D]">
+                  Heart Note
+                </span>
+                <span className="mt-0.5 block font-medium text-[#38271F]">
+                  {product.scentNotes.heart}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#765B4D]">
+                  Base Note
+                </span>
+                <span className="mt-0.5 block font-medium text-[#38271F]">
+                  {product.scentNotes.base}
+                </span>
+              </div>
+            </div>
+
             {product.isSignature && (
-              <div className="mt-5 border border-[#C5A46D]/60 bg-[#E8D8C3]/65 p-4 text-xs leading-relaxed text-[#38271F]">
-                <strong className="font-semibold text-[#65432F]">Flagship Edition:</strong>{' '}
-                {siteConfig.giftPackaging.sheikhSignaturePolicy}
+              <div
+                id="signature-pack"
+                data-testid="pdp-signature-pack"
+                className="mt-5 border border-[#C5A46D] bg-gradient-to-br from-[#2B1D16] to-[#38271F] p-4 text-xs leading-relaxed text-[#FFFDF8]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#C5A46D]">
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Special Discount · Pack of 4 (10 ML)</span>
+                  </span>
+                  <span className="font-semibold text-[#C5A46D]">
+                    <Price amount={SIGNATURE_PACK_4_PRICE} />{' '}
+                    <span className="ml-1 text-[11px] font-normal text-[#E8D8C3]/75 line-through">
+                      <Price amount={SIGNATURE_TESTER_PRICE * 4} />
+                    </span>
+                  </span>
+                </div>
+                <p className="mt-2 text-[#E8D8C3]">
+                  Get 4 × 10 ML Testers of Sheikh Signature for Rs. 1,500 (Save Rs. 300). Available for direct WhatsApp order.
+                </p>
+                <a
+                  href={signaturePack4Url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="pdp-claim-sig-4"
+                  className="btn-hero-gold mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-semibold tracking-wider uppercase"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Claim Pack of 4 · <Price amount={SIGNATURE_PACK_4_PRICE} /></span>
+                </a>
               </div>
             )}
 
@@ -168,7 +281,7 @@ export function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => clampQuantity(q + 1))}
-                      disabled={quantity >= 99}
+                      disabled={quantity >= MAX_CART_QUANTITY}
                       aria-label="Increase quantity"
                       className="flex h-11 w-11 items-center justify-center text-[#38271F] transition-colors hover:bg-[#E8D8C3] disabled:opacity-40"
                     >
@@ -183,54 +296,67 @@ export function ProductDetailPage() {
                   </span>
                   <span
                     data-testid="pdp-total"
-                    className="mt-2 block tabular-nums font-serif text-3xl font-semibold text-[#38271F]"
+                    className="font-price mt-2 block text-3xl font-semibold text-[#38271F]"
                   >
                     {formatPKR(totalPrice)}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    disabled={!product.inStock}
+                    onClick={() =>
+                      addToCart(product.id, quantity, { size: selectedSize, openDrawer: true })
+                    }
+                    data-testid="pdp-add-to-cart"
+                    className="btn-espresso inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                    <span>
+                      {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-pressed={saved}
+                    aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+                    className="btn-beige-outline inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold tracking-wider uppercase"
+                  >
+                    <Heart
+                      className={`h-4 w-4 ${saved ? 'fill-[#C5A46D] text-[#65432F]' : 'text-[#65432F]'}`}
+                      aria-hidden="true"
+                    />
+                    <span>{saved ? 'Saved' : 'Wishlist'}</span>
+                  </button>
+                </div>
+
                 <a
                   href={whatsappOrderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase transition-all ${
-                    product.inStock
-                      ? 'btn-espresso'
-                      : 'border border-[#C5A46D]/50 bg-[#E8D8C3] text-[#38271F] hover:border-[#65432F]'
-                  }`}
+                  className="btn-beige-outline inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
                   <span>
-                    {product.inStock ? 'Order Now via WhatsApp' : 'Inquire Availability on WhatsApp'}
+                    {product.inStock ? 'Or Order This Scent Now via WhatsApp' : 'Inquire Availability on WhatsApp'}
                   </span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product.id)}
-                  aria-pressed={saved}
-                  aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-                  className="btn-beige-outline inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold tracking-wider uppercase"
-                >
-                  <Heart
-                    className={`h-4 w-4 ${saved ? 'fill-[#C5A46D] text-[#65432F]' : 'text-[#65432F]'}`}
-                    aria-hidden="true"
-                  />
-                  <span>{saved ? 'Saved' : 'Wishlist'}</span>
-                </button>
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-[#5B4236]">
-                Clicking Order Now opens WhatsApp with your selected product, quantity, and total pre-filled. Please press Send in WhatsApp so our team can confirm your order and delivery charges.
+                Add multiple scents to your bag to order everything together, or order this bottle directly via WhatsApp.
               </p>
             </div>
 
             {/* Delivery, Gift & Payment Summary */}
             <div className="mt-8 divide-y divide-[#C5A46D]/30 border-y border-[#C5A46D]/30 text-sm">
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
+                <h2 className="font-heading text-lg font-semibold text-[#38271F]">
                   Delivery Information
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
@@ -239,18 +365,16 @@ export function ProductDetailPage() {
               </div>
 
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
+                <h2 className="font-heading text-lg font-semibold text-[#38271F]">
                   Gift Packaging
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
-                  {product.isSignature
-                    ? siteConfig.giftPackaging.sheikhSignaturePolicy
-                    : `${siteConfig.giftPackaging.otherPerfumesPolicy} (${siteConfig.giftPackaging.additionalChargeDisplay})`}
+                  Optional luxury gift box wrapping (Rs. 250) applies to 50 ML bottles only; gift packaging is not available for 10 ML testers.
                 </p>
               </div>
 
               <div className="py-4">
-                <h2 className="font-serif text-lg font-semibold text-[#38271F]">
+                <h2 className="font-heading text-lg font-semibold text-[#38271F]">
                   Payment Methods
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#5B4236]">
@@ -268,7 +392,7 @@ export function ProductDetailPage() {
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Recommended Pairings
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
+              <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F]">
                 Related Products
               </h2>
             </div>
@@ -276,12 +400,12 @@ export function ProductDetailPage() {
               to="/shop"
               className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F]"
             >
-              Shop All 50 Perfumes →
+              Shop All {REGULAR_PRODUCTS.length} Perfumes →
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {relatedProducts.map((rel) => (
-              <ProductCard key={rel.id} product={rel} />
+            {relatedProducts.map((rel, idx) => (
+              <ProductCard key={rel.id} product={rel} index={idx} />
             ))}
           </div>
         </section>

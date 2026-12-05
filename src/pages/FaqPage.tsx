@@ -3,6 +3,7 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { FAQ_ITEMS } from '../data/faq';
 import { buildWhatsAppInquiryUrl } from '../utils/storeLogic';
+import { RichPriceText } from '../components/Price';
 import { SeoHead } from '../components/SeoHead';
 
 export function FaqPage() {
@@ -25,7 +26,7 @@ export function FaqPage() {
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Client Guidance
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Frequently Asked Questions
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
@@ -58,7 +59,7 @@ export function FaqPage() {
                 </button>
                 {isOpen && (
                   <div className="pb-6 pr-8 text-sm leading-relaxed text-[#5B4236]">
-                    {item.answer}
+                    <RichPriceText text={item.answer} />
                   </div>
                 )}
               </div>
@@ -67,7 +68,7 @@ export function FaqPage() {
         </div>
 
         <div className="mt-12 border border-[#C5A46D]/45 bg-[#FFFDF8] p-8 text-center">
-          <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
+          <h2 className="font-heading text-2xl font-semibold text-[#38271F]">
             Still have a question?
           </h2>
           <p className="mt-2 text-sm text-[#5B4236]">

@@ -1,14 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Heart, Menu, Search, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ExternalLink,
+  Facebook,
+  Heart,
+  Instagram,
+  Menu,
+  MessageCircle,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
+import { getNextRotatingIndex } from '../utils/storeLogic';
 import { AssetImage } from './AssetImage';
+import { RichPriceText } from './Price';
 
 const SHOP_DROPDOWN_LINKS = [
   { label: "Men's", to: '/collections/mens', note: 'Structured & bold 50 ML scents' },
   { label: "Women's", to: '/collections/womens', note: 'Luminous & graceful 50 ML scents' },
-  { label: 'All Products', to: '/shop', note: 'Browse all 50 perfumes (Rs. 1,799)' },
+  { label: 'All Products', to: '/shop', note: 'Browse all 47 perfumes (Rs. 1,799)' },
 ];
 
 const COLLECTIONS_DROPDOWN_LINKS = [
@@ -19,7 +34,7 @@ const COLLECTIONS_DROPDOWN_LINKS = [
 ];
 
 export function Navbar() {
-  const { wishlistIds, openSearch } = useStore();
+  const { wishlistIds, cartCount, openCart, openSearch } = useStore();
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState<'shop' | 'collections' | null>(null);
   const openMenuRef = useRef<'shop' | 'collections' | null>(null);
@@ -27,6 +42,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
+  const [promoIndex, setPromoIndex] = useState(0);
+  const rotatingLinks = siteConfig.announcementBar.rotatingLinks;
+  const activePromo = rotatingLinks[promoIndex % rotatingLinks.length];
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   const setMenuState = (next: 'shop' | 'collections' | null) => {
     openMenuRef.current = next;
@@ -62,11 +86,74 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!siteConfig.announcementBar.enabled || rotatingLinks.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setPromoIndex((prev) => getNextRotatingIndex(prev, rotatingLinks.length));
+    }, siteConfig.announcementBar.intervalMs);
+    return () => window.clearInterval(timer);
+  }, [rotatingLinks.length]);
+
   return (
     <>
-      {siteConfig.announcementBar.enabled && (
-        <div className="border-b border-[#C5A46D]/35 bg-[#65432F] px-4 py-2 text-center text-[11px] leading-snug tracking-wide text-[#FFFDF8] sm:text-xs">
-          <p className="mx-auto max-w-7xl">{siteConfig.announcementBar.text}</p>
+      {siteConfig.announcementBar.enabled && activePromo && (
+        <div
+          data-testid="top-rotating-bar"
+          className="border-b border-[#C5A46D]/35 bg-[#65432F] px-4 py-2 text-center text-[11px] leading-snug tracking-wide text-[#FFFDF8] sm:text-xs"
+        >
+          <p className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={activePromo.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center justify-center"
+              >
+                {activePromo.isInternal ? (
+                  <Link
+                    to={activePromo.href}
+                    data-testid="top-rotating-link"
+                    className="inline-flex items-center gap-2 font-semibold text-[#FFFDF8] underline-offset-4 transition-colors hover:text-[#E8D8C3] hover:underline"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
+                    <span>{activePromo.text}</span>
+                  </Link>
+                ) : (
+                  <a
+                    href={activePromo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="top-rotating-link"
+                    className="inline-flex items-center gap-2 font-medium text-[#FFFDF8] underline-offset-4 transition-colors hover:text-[#E8D8C3] hover:underline"
+                  >
+                    {activePromo.id === 'instagram' && (
+                      <Instagram className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
+                    )}
+                    {activePromo.id === 'tiktok' && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]"
+                        aria-hidden="true"
+                      >
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.23 8.23 0 0 0 4.76 1.51V6.79a4.8 4.8 0 0 1-1-.1Z" />
+                      </svg>
+                    )}
+                    {activePromo.id === 'facebook' && (
+                      <Facebook className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
+                    )}
+                    {(activePromo.id === 'whatsapp' || activePromo.id === 'whatsapp-channel') && (
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
+                    )}
+                    <span>{activePromo.text}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0 text-[#C5A46D]" aria-hidden="true" />
+                  </a>
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </p>
         </div>
       )}
 
@@ -194,6 +281,24 @@ export function Navbar() {
 
             <button
               type="button"
+              onClick={openCart}
+              aria-label={`Open scent bag (${cartCount} items)`}
+              data-testid="navbar-cart-button"
+              className="relative flex h-10 w-10 items-center justify-center text-[#38271F] transition-colors hover:text-[#65432F]"
+            >
+              <ShoppingBag className="h-4.5 w-4.5" aria-hidden="true" />
+              {cartCount > 0 && (
+                <span
+                  data-testid="navbar-cart-count"
+                  className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center bg-[#65432F] px-1 text-[10px] font-bold text-[#FFFDF8] tabular-nums"
+                >
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
@@ -220,9 +325,13 @@ export function Navbar() {
                   {openMenu === 'shop' ? 'Explore 50 ML Creations' : 'Signature & Seasonal Picks'}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#5B4236]">
-                  {openMenu === 'shop'
-                    ? 'Every regular 50 ML perfume is Rs. 1,799 PKR. Order seamlessly via WhatsApp with nationwide Cash on Delivery.'
-                    : 'Discover our 15 selected Best Sellers, new additions, Gift Collection, and flagship Sheikh Signature.'}
+                  <RichPriceText
+                    text={
+                      openMenu === 'shop'
+                        ? 'Every regular 50 ML perfume is Rs. 1,799 PKR. Order seamlessly via WhatsApp with nationwide Cash on Delivery.'
+                        : 'Discover our 15 selected Best Sellers, new additions, Gift Collection, and flagship Sheikh Signature.'
+                    }
+                  />
                 </p>
               </div>
 
@@ -240,7 +349,9 @@ export function Navbar() {
                       <span className="block font-serif text-lg font-semibold text-[#38271F] group-hover:text-[#65432F]">
                         {item.label}
                       </span>
-                      <span className="mt-1 block text-xs text-[#5B4236]">{item.note}</span>
+                      <span className="mt-1 block text-xs text-[#5B4236]">
+                        <RichPriceText text={item.note} />
+                      </span>
                     </Link>
                   )
                 )}
@@ -255,9 +366,13 @@ export function Navbar() {
                     {openMenu === 'shop' ? 'Sheikh Signature' : 'Gift Collection'}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#5B4236]">
-                    {openMenu === 'shop'
-                      ? 'Flagship 50 ML house edition (Rs. 1,999) with complimentary gift packaging.'
-                      : 'Free gift packaging on Sheikh Signature (Rs. 1,999).'}
+                    <RichPriceText
+                      text={
+                        openMenu === 'shop'
+                          ? 'Flagship 50 ML house edition (Rs. 1,999) crafted for bold 12+ hrs lasting.'
+                          : 'Bespoke gift box packaging available for any 50 ML perfume (Rs. 250).'
+                      }
+                    />
                   </p>
                 </div>
                 <Link
@@ -373,6 +488,13 @@ export function Navbar() {
             </ul>
           </nav>
         )}
+        {/* Top Scroll-Progress Hairline (2px GPU scaleX) */}
+        <motion.div
+          aria-hidden="true"
+          data-testid="scroll-progress-hairline"
+          style={{ scaleX }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#65432F] via-[#C5A46D] to-[#65432F]"
+        />
       </header>
     </>
   );

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { REGULAR_PRODUCTS, type ProductCollection } from '../data/products';
+import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
 
@@ -30,22 +31,22 @@ export function CollectionCategoryPage({
             <span className="text-[#65432F]">{title}</span>
           </div>
 
-          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-4 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             {title}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
             {description}
           </p>
           <p className="mt-4 text-xs font-medium tracking-wider uppercase text-[#65432F] tabular-nums">
-            {items.length} Fragrances · 50 ML · Rs. 1,799 PKR
+            {items.length} Fragrances · 50 ML · <Price amount={1799} /> PKR
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {items.map((product, idx) => (
+            <ProductCard key={product.id} product={product} index={idx} />
           ))}
         </div>
       </section>

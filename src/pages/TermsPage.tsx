@@ -1,15 +1,16 @@
 import { siteConfig } from '../config/siteConfig';
+import { RichPriceText } from '../components/Price';
 import { SeoHead } from '../components/SeoHead';
 
 export function TermsPage() {
   const sections = [
     {
       title: '1. Product Prices & Currency',
-      body: 'All listed prices are in Pakistani Rupees (PKR / Rs.). Regular 50 ML fragrances are priced at Rs. 1,799 PKR, and Sheikh Signature (50 ML) is priced at Rs. 1,999 PKR unless updated in our catalogue. Displayed product prices exclude location-based delivery charges unless explicitly stated.',
+      body: 'All listed prices are in Pakistani Rupees (PKR / Rs.). Regular 50 ML fragrances are priced at Rs. 1,799 PKR (10 ML Tester at Rs. 350 PKR), and Sheikh Signature (50 ML) is priced at Rs. 1,999 PKR (10 ML Tester at Rs. 450 PKR) unless updated in our catalogue. Displayed product prices exclude location-based delivery charges unless explicitly stated.',
     },
     {
       title: '2. WhatsApp Ordering Process',
-      body: 'Clicking "Order Now" on any page generates a pre-filled WhatsApp message containing your selected product, price, quantity, and total product amount. Submitting or clicking the button opens WhatsApp on your device; you must manually press Send in WhatsApp to transmit your order request.',
+      body: 'Clicking "Order Now" or "Order All on WhatsApp" generates a pre-filled WhatsApp message containing your selected product(s), size, price, quantity, and total product amount. Clicking the button opens WhatsApp on your device; you must manually press Send in WhatsApp to transmit your order request.',
     },
     {
       title: '3. Order Confirmation',
@@ -25,7 +26,7 @@ export function TermsPage() {
     },
     {
       title: '6. Gift Packaging',
-      body: `Sheikh Signature includes complimentary luxury gift packaging at no additional fee. Optional gift packaging for other 50 ML perfumes is subject to additional charges (${siteConfig.giftPackaging.additionalChargeDisplay}), which are confirmed with you on WhatsApp.`,
+      body: `Optional luxury gift box packaging is available on all 50 ML bottles, including Sheikh Signature, for ${siteConfig.giftPackaging.additionalChargeDisplay}. Gift packaging does not apply to 10 ML testers. Gift wrapping can be selected in your Scent Bag prior to confirming via WhatsApp.`,
     },
     {
       title: '7. Product Availability',
@@ -45,7 +46,7 @@ export function TermsPage() {
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Store Policies
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Terms &amp; Conditions
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
@@ -58,11 +59,11 @@ export function TermsPage() {
         <div className="space-y-8">
           {sections.map((section) => (
             <article key={section.title} className="border-b border-[#C5A46D]/30 pb-6 last:border-b-0">
-              <h2 className="font-serif text-2xl font-semibold text-[#38271F]">
+              <h2 className="font-heading text-2xl font-semibold text-[#38271F]">
                 {section.title}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#5B4236]">
-                {section.body}
+                <RichPriceText text={section.body} />
               </p>
             </article>
           ))}

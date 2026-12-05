@@ -51,26 +51,77 @@ export const siteConfig = {
   logoAlt: "SCENT'S BY SHEIKH Official Brand Logo",
 
   // Contact & WhatsApp Configuration
-  // Use international Pakistan format WITHOUT '+' sign for WhatsApp URL (e.g., 923001234567)
-  whatsappNumber: '923000000000', // [PLACEHOLDER — Replace with your active WhatsApp number without +]
-  whatsappDisplayNumber: '+92 300 0000000', // [PLACEHOLDER — Human-readable display]
-  callNumber: '+923000000000', // [PLACEHOLDER — Replace with your phone number for Call Now]
-  callDisplayNumber: '+92 300 0000000', // [PLACEHOLDER]
+  // Use international Pakistan format WITHOUT '+' sign for WhatsApp URL (e.g., 923160616704)
+  whatsappNumber: '923160616704',
+  whatsappDisplayNumber: '+92 316 0616704',
+  callNumber: '+923160616704',
+  callDisplayNumber: '+92 316 0616704',
   businessEmail: 'hello@scentsbysheikh.example', // [PLACEHOLDER — Replace with your official email]
   businessLocation: 'Pakistan (Nationwide Delivery)',
 
-  // Social Media Links (Replace # / placeholder URLs with your official links)
+  // Official Social Media & Channel Links
   socialLinks: {
-    instagram: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH', // [PLACEHOLDER]
-    tiktok: 'https://tiktok.com/@PLACEHOLDER_SCENTSBYSHEIKH', // [PLACEHOLDER]
-    facebook: 'https://facebook.com/PLACEHOLDER_SCENTSBYSHEIKH', // [PLACEHOLDER]
-    whatsappChannel: 'https://whatsapp.com/channel/PLACEHOLDER_SCENTSBYSHEIKH', // [PLACEHOLDER]
+    instagram: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+    tiktok: 'https://www.tiktok.com/@scentbysheikh?_r=1&_t=ZN-9BSbQKUa92s',
+    facebook: 'https://www.facebook.com/share/1EKK8b7dw8/',
+    whatsappChannel: 'https://whatsapp.com/channel/0029Vb9PUDrHltY4nHlfTg40',
   },
 
-  // Announcement Bar (Editable single-line top bar message)
+  // Announcement Bar (Rotates Special Discount Deals + Official Social & WhatsApp Links)
   announcementBar: {
     enabled: true,
-    text: 'Complimentary gift packaging on Sheikh Signature · Nationwide delivery across Pakistan in 5–6 working days · Order directly via WhatsApp',
+    intervalMs: 3000,
+    rotatingLinks: [
+      {
+        id: 'deal-pack-3',
+        platform: 'Special Discount',
+        text: 'SPECIAL DISCOUNT · 10 ML Pack of 3 Rs. 1,000 (Save Rs. 50) →',
+        href: '/shop#tester-packs',
+        isInternal: true,
+      },
+      {
+        id: 'deal-sig-4',
+        platform: 'Signature Deal',
+        text: 'SPECIAL DISCOUNT · Sheikh Signature Pack of 4 (10 ML) Rs. 1,500 →',
+        href: '/product/sheikh-signature#signature-pack',
+        isInternal: true,
+      },
+      {
+        id: 'instagram',
+        platform: 'Instagram',
+        text: 'Follow SCENT’S BY SHEIKH on Instagram · @scentsbysheikh',
+        href: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+        isInternal: false,
+      },
+      {
+        id: 'tiktok',
+        platform: 'TikTok',
+        text: 'Watch our latest reels on TikTok · @scentbysheikh',
+        href: 'https://www.tiktok.com/@scentbysheikh?_r=1&_t=ZN-9BSbQKUa92s',
+        isInternal: false,
+      },
+      {
+        id: 'facebook',
+        platform: 'Facebook',
+        text: 'Connect with SCENT’S BY SHEIKH on Facebook',
+        href: 'https://www.facebook.com/share/1EKK8b7dw8/',
+        isInternal: false,
+      },
+      {
+        id: 'whatsapp-channel',
+        platform: 'WhatsApp Channel',
+        text: 'Join our Official WhatsApp Channel for drops & offers',
+        href: 'https://whatsapp.com/channel/0029Vb9PUDrHltY4nHlfTg40',
+        isInternal: false,
+      },
+      {
+        id: 'whatsapp',
+        platform: 'WhatsApp',
+        text: 'Order directly on WhatsApp · +92 316 0616704',
+        href: "https://wa.me/923160616704?text=Hello%20SCENT'S%20BY%20SHEIKH%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20fragrance.",
+        isInternal: false,
+      },
+    ],
   },
 
   // Hero & Promotional Banners (Place images in public/images/banners/)
@@ -78,33 +129,35 @@ export const siteConfig = {
     headline: 'Sheikh Signature',
     eyebrow: 'Flagship House Edition · 50 ML',
     subheadline:
-      'Our most distinguished creation, composed for lasting presence and refined impression — presented in complimentary signature gift packaging.',
+      'Our most distinguished creation, composed for lasting presence, royal depth, and 12+ hrs signature impression.',
     image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
     imageAlt: 'Sheikh Signature 50 ML Perfume Original Product Photograph',
   },
 
   specialOffers: [
     {
-      id: 'offer-signature-gift',
-      title: 'Complimentary Gift Packaging on Sheikh Signature',
+      id: 'offer-signature-edition',
+      title: 'Sheikh Signature — Flagship 50 ML Edition',
       subtitle:
-        'Every 50 ML bottle of Sheikh Signature (Rs. 1,999) includes luxury gift presentation at no extra cost.',
+        'Our signature 50 ML house creation crafted for rich projection and 12+ hrs lasting at Rs. 1,999.',
       ctaLabel: 'Explore Sheikh Signature',
       ctaLink: '/product/sheikh-signature',
-      image: '/images/banners/special-offer-banner.jpg',
-      imageAlt: 'Sheikh Signature Gift Presentation',
+      image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
+      imageAlt: 'Sheikh Signature Presentation',
     },
     {
       id: 'offer-wardrobe-collection',
-      title: '50 Signature 50 ML Perfumes at Rs. 1,799',
+      title: '47 Signature 50 ML Perfumes at Rs. 1,799',
       subtitle:
-        'Explore our Men’s and Women’s 50 ML collections and order your favourite scent directly on WhatsApp.',
-      ctaLabel: 'Shop All 50 Perfumes',
+        'Explore our Men’s and Women’s 50 ML collections and order your favourite scents directly on WhatsApp.',
+      ctaLabel: 'Shop All 47 Perfumes',
       ctaLink: '/shop',
-      image: '/images/banners/gift-collection-banner.jpg',
+      image: '/assets/aistudio/ameer-ul-oud_f22cb58f.png',
       imageAlt: 'SCENT’S BY SHEIKH 50 ML Perfume Collection',
     },
   ] as BannerItem[],
+
+  giftCollectionImage: '/assets/aistudio/gift-set.jpg_09230f35.jpg',
 
   // Delivery Information Policy (Do not invent fixed delivery charges)
   deliveryInfo: {
@@ -115,13 +168,15 @@ export const siteConfig = {
       'All order confirmations, payment verification, and dispatch updates are communicated directly through WhatsApp.',
   },
 
-  // Gift Packaging Policy
+  // Gift Packaging Policy (Rs. 250 across all 50 ML perfumes)
   giftPackaging: {
-    sheikhSignaturePolicy: 'Free complimentary luxury gift packaging included with every Sheikh Signature order.',
+    feeAmount: 250,
+    chargeLabel: 'Rs. 250',
+    policySummary:
+      'Bespoke luxury gift box & ribbon wrapping is available on any 50 ML perfume—including Sheikh Signature and our 47 core fragrances—for Rs. 250.',
     otherPerfumesPolicy:
-      'Optional bespoke gift packaging is available on all 50 ML regular perfumes for an additional charge.',
-    // Editable placeholder for additional gift packaging charge on regular perfumes
-    additionalChargeDisplay: 'Additional charges apply (Confirmed on WhatsApp — Editable Placeholder)', // [PLACEHOLDER — Replace with your exact PKR charge e.g. "Rs. 250 PKR"]
+      'Add luxury gift box packaging to any 50 ML fragrance order for Rs. 250 per gift box.',
+    additionalChargeDisplay: 'Rs. 250 per gift box',
   },
 
   // Payment Methods & Editable Account Placeholders
@@ -181,14 +236,14 @@ export const siteConfig = {
       number: '03',
       title: 'Protected Presentation',
       description:
-        'Every fragrance is carefully cushioned and sealed for nationwide transit, with complimentary gift wrapping on Sheikh Signature.',
+        'Every fragrance is carefully cushioned and sealed for nationwide transit, with optional luxury gift wrapping available for Rs. 250.',
     },
     {
       id: 'variety',
       number: '04',
-      title: '50 Curated Scents & Signature',
+      title: '47 Curated Scents & Signature',
       description:
-        'Browse 50 signature 50 ML fragrances across Men’s and Women’s collections alongside our flagship Sheikh Signature.',
+        'Browse 47 signature 50 ML fragrances across Men’s and Women’s collections alongside our flagship Sheikh Signature.',
     },
   ],
 
@@ -196,45 +251,45 @@ export const siteConfig = {
   instagramGallery: [
     {
       id: 'ig-1',
-      image: '/images/gallery/insta-01.jpg',
+      image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
       caption: 'Sheikh Signature — Elegance in Every Drop.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 1",
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Sheikh Signature Showcase",
     },
     {
       id: 'ig-2',
-      image: '/images/gallery/insta-02.jpg',
-      caption: '50 ML glass flacons crafted for your daily ritual.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 2",
+      image: '/assets/aistudio/ameer-ul-oud_f22cb58f.png',
+      caption: 'Ameer Ul Oud — Warm Eastern depth in a 50 ML crystal bottle.',
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Ameer Ul Oud Bottle",
     },
     {
       id: 'ig-3',
-      image: '/images/gallery/insta-03.jpg',
+      image: '/assets/aistudio/gift-set.jpg_09230f35.jpg',
       caption: 'Thoughtful gifting for weddings, Eid, and milestones.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 3",
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Exclusive Gift Collection",
     },
     {
       id: 'ig-4',
-      image: '/images/gallery/insta-04.jpg',
-      caption: 'Men’s & Women’s editions delivered nationwide.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 4",
+      image: '/assets/aistudio/ladies-special_a0079bcc.jpg',
+      caption: 'Ladies Special & Women’s editions delivered nationwide.',
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Ladies Special Bottle",
     },
     {
       id: 'ig-5',
-      image: '/images/gallery/insta-05.jpg',
-      caption: 'Explore 50 signature 50 ML scents in our core collection.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 5",
+      image: '/assets/aistudio/dareej_34eabf67.png',
+      caption: 'Explore 47 signature 50 ML scents in our core collection.',
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Dareej Bottle",
     },
     {
       id: 'ig-6',
-      image: '/images/gallery/insta-06.jpg',
+      image: '/assets/aistudio/burberry-body_11c130ff.jpg',
       caption: 'Order seamlessly on WhatsApp in seconds.',
-      link: 'https://instagram.com/PLACEHOLDER_SCENTSBYSHEIKH',
-      alt: "SCENT'S BY SHEIKH Instagram Showcase 6",
+      link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
+      alt: "SCENT'S BY SHEIKH Burberry Body Bottle",
     },
   ] as InstagramPostItem[],
 

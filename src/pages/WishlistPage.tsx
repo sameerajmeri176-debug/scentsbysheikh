@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Heart, MessageCircle, Trash2 } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { Heart, ShoppingBag, Trash2 } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/products';
 import { useStore } from '../context/StoreContext';
-import { buildWhatsAppOrderUrl, formatPKR } from '../utils/storeLogic';
 import { AssetImage } from '../components/AssetImage';
+import { Price } from '../components/Price';
 import { SeoHead } from '../components/SeoHead';
 
 export function WishlistPage() {
-  const { wishlistIds, removeWishlist } = useStore();
+  const { wishlistIds, removeWishlist, addToCart } = useStore();
 
   const savedProducts = wishlistIds
     .map((id) => ALL_PRODUCTS.find((p) => p.id === id))
@@ -26,7 +25,7 @@ export function WishlistPage() {
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Saved Favourites (Browser Local Storage)
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Wishlist
           </h1>
           <p className="mt-2 text-sm text-[#5B4236] tabular-nums">
@@ -39,7 +38,7 @@ export function WishlistPage() {
         {savedProducts.length === 0 ? (
           <div className="border border-[#C5A46D]/40 bg-[#FFFDF8] p-12 text-center">
             <Heart className="mx-auto h-8 w-8 text-[#C5A46D]" aria-hidden="true" />
-            <h2 className="mt-4 font-serif text-2xl font-semibold text-[#38271F]">
+            <h2 className="mt-4 font-heading text-2xl font-semibold text-[#38271F]">
               Your wishlist is currently empty
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#5B4236]">
@@ -50,7 +49,7 @@ export function WishlistPage() {
                 to="/shop"
                 className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
               >
-                Explore All 50 Perfumes
+                Explore All {ALL_PRODUCTS.length - 1} Perfumes
               </Link>
               <Link
                 to="/product/sheikh-signature"
@@ -63,13 +62,6 @@ export function WishlistPage() {
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {savedProducts.map((product) => {
-              const orderUrl = buildWhatsAppOrderUrl(
-                siteConfig.whatsappNumber,
-                product.name,
-                product.price,
-                1
-              );
-
               return (
                 <article
                   key={product.id}
@@ -89,26 +81,25 @@ export function WishlistPage() {
                       <p className="text-xs text-[#765B4D]">
                         {product.collection} · {product.size}
                       </p>
-                      <h2 className="mt-1.5 font-serif text-2xl font-semibold text-[#38271F]">
+                      <h2 className="mt-1.5 font-heading text-2xl font-semibold text-[#38271F]">
                         <Link to={`/product/${product.slug}`} className="transition-colors hover:text-[#65432F]">
                           {product.name}
                         </Link>
                       </h2>
-                      <p className="mt-2 tabular-nums text-base font-semibold text-[#38271F]">
-                        {formatPKR(product.price)}
+                      <p className="mt-2 text-base font-semibold text-[#38271F]">
+                        <Price amount={product.price} />
                       </p>
                     </div>
 
                     <div className="mt-5 flex items-center gap-2 border-t border-[#C5A46D]/30 pt-4">
-                      <a
-                        href={orderUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        onClick={() => addToCart(product.id, 1, { openDrawer: true })}
                         className="btn-espresso inline-flex flex-1 items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold tracking-wider uppercase"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#C5A46D]" aria-hidden="true" />
-                        <span>Order</span>
-                      </a>
+                        <ShoppingBag className="h-3.5 w-3.5 text-[#C5A46D]" aria-hidden="true" />
+                        <span>Add to Cart</span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => removeWishlist(product.id)}

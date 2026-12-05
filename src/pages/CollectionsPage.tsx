@@ -1,14 +1,18 @@
+import { ShoppingBag } from 'lucide-react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
-import { buildWhatsAppOrderUrl, formatPKR } from '../utils/storeLogic';
+import { useStore } from '../context/StoreContext';
+import { buildWhatsAppOrderUrl } from '../utils/storeLogic';
 import { siteConfig } from '../config/siteConfig';
 import { AssetImage } from '../components/AssetImage';
+import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
 
 type CollectionSectionKey = 'all' | 'featured' | 'best-sellers' | 'new-arrivals' | 'exclusive';
 
 export function CollectionsPage() {
+  const { addToCart } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawSection = searchParams.get('section');
   const activeSection: CollectionSectionKey =
@@ -43,7 +47,7 @@ export function CollectionsPage() {
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Curated House Editions
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
             Fragrance Collections
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
@@ -84,7 +88,7 @@ export function CollectionsPage() {
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Exclusive Presentation
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
+              <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F]">
                 Sheikh Signature
               </h2>
             </div>
@@ -101,7 +105,7 @@ export function CollectionsPage() {
               </div>
               <div className="flex flex-col justify-center p-8 lg:col-span-7">
                 <span className="text-xs font-medium uppercase tracking-widest text-[#65432F]">
-                  {SHEIKH_SIGNATURE.size} · Complimentary Gift Packaging
+                  {SHEIKH_SIGNATURE.size} · Flagship Edition
                 </span>
                 <h3 className="mt-2 font-serif text-3xl font-semibold text-[#38271F]">
                   {SHEIKH_SIGNATURE.name}
@@ -109,23 +113,30 @@ export function CollectionsPage() {
                 <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
                   {SHEIKH_SIGNATURE.description}
                 </p>
-                <p className="mt-4 tabular-nums font-serif text-2xl font-semibold text-[#65432F]">
-                  {formatPKR(SHEIKH_SIGNATURE.price)}
+                <p className="mt-4 text-2xl font-semibold text-[#65432F]">
+                  <Price amount={SHEIKH_SIGNATURE.price} />
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true })}
+                    className="btn-espresso inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                  >
+                    <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                    <span>Add to Cart</span>
+                  </button>
                   <a
                     href={buildWhatsAppOrderUrl(
                       siteConfig.whatsappNumber,
                       SHEIKH_SIGNATURE.name,
                       SHEIKH_SIGNATURE.price,
-                      1,
-                      'Complimentary Gift Packaging'
+                      1
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                    className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                   >
-                    Order Now on WhatsApp
+                    WhatsApp Order
                   </a>
                   <Link
                     to={`/product/${SHEIKH_SIGNATURE.slug}`}
@@ -145,13 +156,13 @@ export function CollectionsPage() {
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Selected Highlights
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
+              <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F]">
                 Featured Perfumes
               </h2>
             </div>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {featured.map((product, idx) => (
+                <ProductCard key={product.id} product={product} index={idx} />
               ))}
             </div>
           </section>
@@ -163,13 +174,13 @@ export function CollectionsPage() {
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 15 Curated Favourites
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
+              <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F]">
                 Best Sellers
               </h2>
             </div>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {bestSellers.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {bestSellers.map((product, idx) => (
+                <ProductCard key={product.id} product={product} index={idx} />
               ))}
             </div>
           </section>
@@ -181,13 +192,13 @@ export function CollectionsPage() {
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
                 Latest Additions
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F]">
+              <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F]">
                 New Arrivals
               </h2>
             </div>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {newArrivals.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {newArrivals.map((product, idx) => (
+                <ProductCard key={product.id} product={product} index={idx} />
               ))}
             </div>
           </section>

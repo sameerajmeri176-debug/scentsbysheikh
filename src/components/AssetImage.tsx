@@ -44,19 +44,49 @@ export function AssetImage({
     );
   }
 
+  const isFramedProduct = variant === 'product';
+  const isGallery = variant === 'gallery';
+
   return (
     <div
-      className={`relative overflow-hidden bg-[#E8D8C3]/45 ${aspectClass} ${className}`}
+      className={`relative overflow-hidden ${
+        isFramedProduct
+          ? 'bg-gradient-to-b from-[#F3E9DA] via-[#ECE0CE] to-[#E4D2B9] p-2.5 sm:p-3'
+          : 'bg-[#2B1D16]'
+      } ${aspectClass} ${className}`}
     >
       {!hasError ? (
-        <img
-          src={src}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out"
-          onError={() => setHasError(true)}
-        />
+        <div
+          className={`relative h-full w-full overflow-hidden ${
+            isFramedProduct ? 'border border-[#C5A46D]/45 bg-[#2B1D16] shadow-[inset_0_0_0_1px_rgba(255,253,248,0.18)]' : ''
+          }`}
+        >
+          <img
+            src={src}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            referrerPolicy="no-referrer"
+            className={`h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
+              isFramedProduct || isGallery
+                ? 'sepia-[0.09] saturate-[0.92] contrast-[1.04] brightness-[0.98]'
+                : 'sepia-[0.06] saturate-[0.95] contrast-[1.03]'
+            }`}
+            onError={() => setHasError(true)}
+          />
+          {/* Subtle warm champagne glaze + perimeter espresso vignette so outdoor backgrounds blend seamlessly into the beige-brown house aesthetic */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#65432F]/[0.05] mix-blend-multiply"
+          />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${
+              isFramedProduct || isGallery
+                ? 'bg-[radial-gradient(ellipse_at_50%_46%,transparent_44%,rgba(56,39,31,0.22)_78%,rgba(43,29,22,0.50)_100%)]'
+                : 'bg-[radial-gradient(ellipse_at_50%_48%,transparent_46%,rgba(43,29,22,0.44)_100%)]'
+            }`}
+          />
+        </div>
       ) : (
         <div
           className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F5EFE5_58%,#E8D8C3_100%)] p-6 text-center"

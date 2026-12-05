@@ -4,7 +4,8 @@ import { Search, X } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/products';
 import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
-import { buildWhatsAppInquiryUrl, formatPKR, searchAllCatalogProducts } from '../utils/storeLogic';
+import { buildWhatsAppInquiryUrl, searchAllCatalogProducts } from '../utils/storeLogic';
+import { Price } from './Price';
 
 export function SearchOverlay() {
   const { isSearchOpen, closeSearch } = useStore();
@@ -71,7 +72,7 @@ export function SearchOverlay() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type a perfume name (e.g., Sheikh Signature, Royal Ambergris, Jasmine Dew)..."
+            placeholder="Type a perfume name (e.g., Sheikh Signature, Ameer Ul Oud, Jasmine des Anges)..."
             className="w-full border border-[#C5A46D]/50 bg-[#F5EFE5] py-3 pl-10 pr-4 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
           />
         </div>
@@ -79,7 +80,7 @@ export function SearchOverlay() {
         <div className="mt-5 max-h-80 overflow-y-auto">
           {!query.trim() ? (
             <div className="space-y-3 py-2 text-sm text-[#5B4236]">
-              <p>Browse our core 50 scents or our flagship Sheikh Signature.</p>
+              <p>Browse our core {ALL_PRODUCTS.length - 1} scents or our flagship Sheikh Signature.</p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to="/product/sheikh-signature"
@@ -93,20 +94,20 @@ export function SearchOverlay() {
                   onClick={closeSearch}
                   className="border border-[#C5A46D]/45 bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#38271F] transition-colors hover:border-[#65432F] hover:bg-[#E8D8C3]"
                 >
-                  Shop All 50 Perfumes
+                  Shop All {ALL_PRODUCTS.length - 1} Perfumes
                 </Link>
               </div>
             </div>
           ) : results.length === 0 ? (
             <div className="py-6 text-center text-sm text-[#5B4236]">
-              <p>No matching fragrance found in our 51 online scents for “{query}”.</p>
+              <p>No matching fragrance found in our {ALL_PRODUCTS.length} online scents for “{query}”.</p>
               <div className="mt-3 flex flex-wrap justify-center gap-4">
                 <Link
                   to="/shop"
                   onClick={closeSearch}
                   className="font-medium text-[#65432F] underline underline-offset-4 hover:text-[#38271F]"
                 >
-                  Browse All 50 Perfumes →
+                  Browse All {ALL_PRODUCTS.length - 1} Perfumes →
                 </Link>
                 <a
                   href={buildWhatsAppInquiryUrl(
@@ -136,9 +137,7 @@ export function SearchOverlay() {
                         {item.collection} · {item.size}
                       </p>
                     </div>
-                    <span className="tabular-nums text-sm font-semibold text-[#38271F]">
-                      {formatPKR(item.price)}
-                    </span>
+                    <Price amount={item.price} className="text-sm font-semibold text-[#38271F]" />
                   </Link>
                 </li>
               ))}

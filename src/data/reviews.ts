@@ -31,7 +31,7 @@ export const APPROVED_REVIEWS: CustomerReview[] = [
     rating: 5,
     productName: 'Sheikh Signature',
     comment:
-      'Ordered Sheikh Signature as an anniversary gift. The complimentary gift packaging felt genuinely thoughtful and the WhatsApp confirmation was smooth from start to finish.',
+      'Ordered Sheikh Signature as an anniversary gift. The luxury gift box presentation felt genuinely thoughtful and the WhatsApp confirmation was smooth from start to finish.',
     dateLabel: 'Verified Approved Review',
     approved: true,
   },
@@ -40,7 +40,7 @@ export const APPROVED_REVIEWS: CustomerReview[] = [
     customerName: 'Ayesha Kamran',
     city: 'Karachi',
     rating: 5,
-    productName: 'Jasmine Dew',
+    productName: 'Jasmine des Anges',
     comment:
       'Clean presentation, lovely 50 ML bottle, and arrived in 5 working days right on schedule. Already planning my next order.',
     dateLabel: 'Verified Approved Review',
@@ -51,7 +51,7 @@ export const APPROVED_REVIEWS: CustomerReview[] = [
     customerName: 'Bilal Mahmood',
     city: 'Islamabad',
     rating: 5,
-    productName: 'Velvet Oudh Noir',
+    productName: 'Ameer Ul Oud',
     comment:
       'Being able to confirm delivery charges on WhatsApp and pay via Cash on Delivery made ordering effortless. Great evening presence.',
     dateLabel: 'Verified Approved Review',

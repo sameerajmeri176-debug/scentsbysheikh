@@ -67,7 +67,7 @@ export function CustomerReviewsSection() {
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
               Client Impressions
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-semibold text-[#38271F] sm:text-4xl">
+            <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F] sm:text-4xl">
               Customer Reviews
             </h2>
             <p className="mt-2 text-sm text-[#5B4236]">
@@ -166,7 +166,7 @@ export function CustomerReviewsSection() {
                     type="text"
                     value={productName}
                     onChange={(e) => setProductName(e.target.value)}
-                    placeholder="e.g., Sheikh Signature or Royal Ambergris"
+                    placeholder="e.g., Sheikh Signature or Ameer Ul Oud"
                     className="mt-1.5 w-full border border-[#C5A46D]/45 bg-[#F5EFE5] px-3.5 py-2.5 text-base text-[#38271F] placeholder:text-[#765B4D] focus:border-[#65432F] focus:outline-none sm:text-sm"
                   />
                 </div>

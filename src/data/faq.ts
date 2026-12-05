@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-order',
     question: 'How do I place an order?',
     answer:
-      'Select any fragrance you wish to order, choose your desired quantity, and click the "Order Now" button. It opens WhatsApp with a pre-filled message containing your selected perfume, price, quantity, and total amount. Simply review the message and press Send in WhatsApp—our team will confirm your order and delivery details directly.',
+      'Select any fragrance you wish to order, pick your size (50 ML bottle or 10 ML Tester), choose your desired quantity, and click "Order Now" or "Add to Cart". Ordering opens WhatsApp with a pre-filled message containing your selected perfumes, sizes, prices, quantities, and total amount.',
   },
   {
     id: 'faq-delivery-time',
@@ -39,13 +39,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-size',
     question: 'What is the bottle size?',
     answer:
-      'Every perfume in our core 50-scent collection as well as our flagship Sheikh Signature is presented in a 50 ML bottle.',
+      'Perfumes are 50 ML. A 10 ML tester is also available for every perfume.',
+  },
+  {
+    id: 'faq-testers',
+    question: 'Do you sell testers?',
+    answer:
+      'Yes. Choose 10 ML Tester on any perfume page. Tester price is Rs. 350 (Rs. 450 for Sheikh Signature). Special discount packs: any 3 regular 10 ML testers for Rs. 1,000, or Sheikh Signature Pack of 4 (10 ML) for Rs. 1,500.',
   },
   {
     id: 'faq-gift-packaging',
     question: 'How does gift packaging work?',
     answer:
-      'Sheikh Signature (Rs. 1,999 PKR) includes complimentary luxury gift packaging at no extra cost. For all other 50 ML perfumes (Rs. 1,799 PKR), gift packaging is available for an additional charge that will be confirmed with you on WhatsApp.',
+      'Optional luxury gift packaging is available on all 50 ML bottles—including Sheikh Signature and our 47 core perfumes—for an additional charge of Rs. 250 PKR per gift box. Gift packaging does not apply to 10 ML testers.',
   },
   {
     id: 'faq-contact',

@@ -49,7 +49,7 @@ export function Footer() {
             <h3 className="font-serif text-lg font-semibold text-[#65432F]">Navigation</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#38271F]">
               <li><Link to="/" className="transition-colors hover:text-[#65432F]">Home</Link></li>
-              <li><Link to="/shop" className="transition-colors hover:text-[#65432F]">Shop All 50</Link></li>
+              <li><Link to="/shop" className="transition-colors hover:text-[#65432F]">Shop All 47</Link></li>
               <li><Link to="/wishlist" className="transition-colors hover:text-[#65432F]">Wishlist</Link></li>
               <li><Link to="/about" className="transition-colors hover:text-[#65432F]">About Us</Link></li>
               <li><Link to="/contact" className="transition-colors hover:text-[#65432F]">Contact Us</Link></li>
@@ -60,7 +60,7 @@ export function Footer() {
           <div className="md:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-[#65432F]">Collections</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#38271F]">
-              <li><Link to="/product/sheikh-signature" className="transition-colors hover:text-[#65432F]">Sheikh Signature (Rs. 1,999)</Link></li>
+              <li><Link to="/product/sheikh-signature" className="transition-colors hover:text-[#65432F]">Sheikh Signature (<span className="font-price">Rs. 1,999</span>)</Link></li>
               <li><Link to="/collections/mens" className="transition-colors hover:text-[#65432F]">Men’s Collection</Link></li>
               <li><Link to="/collections/womens" className="transition-colors hover:text-[#65432F]">Women’s Collection</Link></li>
               <li><Link to="/gift-collection" className="transition-colors hover:text-[#65432F]">Gift Collection</Link></li>
@@ -97,7 +97,7 @@ export function Footer() {
             </ul>
 
             <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold tracking-wider uppercase text-[#65432F]">
-              <a href="https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#38271F]">
+              <a href={siteConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#38271F]">
                 Instagram
               </a>
               <a href={siteConfig.socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#38271F]">

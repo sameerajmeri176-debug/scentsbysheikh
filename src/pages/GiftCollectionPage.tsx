@@ -1,42 +1,66 @@
 import { Link } from 'react-router-dom';
-import { Gift, MessageCircle } from 'lucide-react';
+import { Gift, MessageCircle, ShoppingBag } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { useStore } from '../context/StoreContext';
 import { REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
-import { buildWhatsAppOrderUrl, formatPKR } from '../utils/storeLogic';
+import { buildWhatsAppOrderUrl } from '../utils/storeLogic';
 import { AssetImage } from '../components/AssetImage';
+import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
 
 export function GiftCollectionPage() {
+  const { addToCart } = useStore();
   const giftableRegulars = REGULAR_PRODUCTS.filter((p) => p.featured).slice(0, 6);
 
   const signatureGiftOrderUrl = buildWhatsAppOrderUrl(
     siteConfig.whatsappNumber,
     SHEIKH_SIGNATURE.name,
-    SHEIKH_SIGNATURE.price,
+    SHEIKH_SIGNATURE.price + siteConfig.giftPackaging.feeAmount,
     1,
-    'Gift Order — Free Luxury Gift Packaging Included'
+    `Gift Order — Includes Luxury Gift Box (Rs. ${siteConfig.giftPackaging.feeAmount})`
   );
 
   return (
     <>
       <SeoHead
         title="Gift Collection"
-        description="Send luxury fragrance gifts across Pakistan with SCENT'S BY SHEIKH. Free gift packaging on Sheikh Signature (Rs. 1,999 PKR)."
+        description="Send luxury fragrance gifts across Pakistan with SCENT'S BY SHEIKH. Custom luxury gift box packaging available on any 50 ML perfume for Rs. 250."
       />
 
       <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
-            <Gift className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
-            <span>Eid, Weddings, Anniversaries &amp; Milestones</span>
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
+              <Gift className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+              <span>Eid, Weddings, Anniversaries &amp; Milestones</span>
+            </div>
+            <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
+              The Gift Collection
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
+              A thoughtfully chosen scent lingers long after the celebration ends. Whether marking a milestone, wedding favour, or Eid gesture, SCENT’S BY SHEIKH prepares each gift box with care for <Price amount={siteConfig.giftPackaging.feeAmount} />.
+            </p>
+            <div
+              data-testid="gift-fee-banner"
+              className="mt-5 inline-flex flex-wrap items-center gap-2 border border-[#C5A46D]/60 bg-[#FFFDF8] px-4 py-2.5 text-xs font-semibold tracking-wide text-[#38271F]"
+            >
+              <span className="uppercase tracking-[0.14em] text-[#65432F]">Gift Box Charges:</span>
+              <Price amount={siteConfig.giftPackaging.feeAmount} className="text-base font-semibold text-[#65432F]" />
+              <span className="text-[#5B4236]">per perfume gift box</span>
+            </div>
           </div>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#38271F] sm:text-5xl">
-            The Gift Collection
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5B4236]">
-            A thoughtfully chosen scent lingers long after the celebration ends. Whether marking a milestone, wedding favour, or Eid gesture, SCENT’S BY SHEIKH prepares each gift order with care.
-          </p>
+          <div className="mx-auto w-full max-w-xs border border-[#C5A46D]/45 bg-[#FFFDF8] lg:col-span-5 lg:max-w-sm">
+            <AssetImage
+              src={siteConfig.giftCollectionImage}
+              alt="SCENT'S BY SHEIKH Exclusive Gift Collection"
+              title="The Gift Collection"
+              subtitle="Exclusive Gift Set"
+              aspectClass="aspect-[3/4]"
+              priority
+              variant="banner"
+            />
+          </div>
         </div>
       </section>
 
@@ -48,7 +72,7 @@ export function GiftCollectionPage() {
               src={SHEIKH_SIGNATURE.image}
               alt="Sheikh Signature Luxury Gift Presentation"
               title="Sheikh Signature"
-              subtitle="50 ML · Free Gift Packaging"
+              subtitle="50 ML · Flagship Edition"
               aspectClass="aspect-[4/5] lg:h-full lg:aspect-auto"
             />
           </div>
@@ -57,7 +81,7 @@ export function GiftCollectionPage() {
             <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#65432F]">
               Our Signature Gift Recommendation
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#38271F] sm:text-4xl">
+            <h2 className="mt-2 font-heading text-3xl font-semibold text-[#38271F] sm:text-4xl">
               {SHEIKH_SIGNATURE.name}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
@@ -66,28 +90,38 @@ export function GiftCollectionPage() {
 
             <div className="mt-6 grid grid-cols-1 gap-4 border-y border-[#C5A46D]/35 py-5 sm:grid-cols-2">
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#765B4D]">Price</p>
-                <p className="mt-1 tabular-nums font-serif text-2xl font-semibold text-[#65432F]">
-                  {formatPKR(SHEIKH_SIGNATURE.price)} ({SHEIKH_SIGNATURE.size})
+                <p className="text-xs uppercase tracking-wider text-[#765B4D]">Perfume Price</p>
+                <p className="mt-1 text-2xl font-semibold text-[#65432F]">
+                  <Price amount={SHEIKH_SIGNATURE.price} /> ({SHEIKH_SIGNATURE.size})
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#765B4D]">Gift Packaging</p>
-                <p className="mt-1 text-sm font-semibold text-[#38271F]">
-                  Free Complimentary Gift Packaging
+                <p className="text-xs uppercase tracking-wider text-[#765B4D]">Gift Box Charges</p>
+                <p className="mt-1 text-2xl font-semibold text-[#38271F]">
+                  +<Price amount={siteConfig.giftPackaging.feeAmount} />
                 </p>
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true, giftWrap: true })
+                }
+                className="btn-espresso inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase"
+              >
+                <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                <span>Add Gift Box to Cart</span>
+              </button>
               <a
                 href={signatureGiftOrderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-espresso inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase"
+                className="btn-beige-outline inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase"
               >
-                <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
-                <span>Order Gift Edition on WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
+                <span>Order Gift on WhatsApp</span>
               </a>
               <Link
                 to={`/product/${SHEIKH_SIGNATURE.slug}`}
@@ -103,34 +137,31 @@ export function GiftCollectionPage() {
       {/* Gift Packaging Policy Breakdown */}
       <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/45">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl font-semibold text-[#38271F] sm:text-3xl">
-            Gift Packaging Policy
+          <h2 className="font-heading text-2xl font-semibold text-[#38271F] sm:text-3xl">
+            Gift Packaging &amp; Charges
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="border border-[#C5A46D]/40 bg-[#FFFDF8] p-6">
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
-                Sheikh Signature ({formatPKR(SHEIKH_SIGNATURE.price)})
+                Gift Charges · <Price amount={siteConfig.giftPackaging.feeAmount} />
               </p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-[#38271F]">
-                Free Gift Packaging
+                Luxury Gift Box Presentation
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5B4236]">
-                {siteConfig.giftPackaging.sheikhSignaturePolicy}
+                Add our signature rigid gift box and ribbon wrapping to Sheikh Signature (<Price amount={SHEIKH_SIGNATURE.price} />) or any regular 50 ML bottle (<Price amount={1799} />) for <Price amount={siteConfig.giftPackaging.feeAmount} /> per gift box. Gift box packaging applies strictly to 50 ML bottles and does not apply to 10 ML testers.
               </p>
             </div>
 
             <div className="border border-[#C5A46D]/40 bg-[#FFFDF8] p-6">
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
-                Core 50 ML Collection ({formatPKR(1799)})
+                Easy Cart Selection
               </p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-[#38271F]">
-                Optional Gift Wrapping
+                How to Order a Gift
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5B4236]">
-                {siteConfig.giftPackaging.otherPerfumesPolicy}
-              </p>
-              <p className="mt-2 text-xs font-medium text-[#38271F]">
-                Packaging Charge: {siteConfig.giftPackaging.additionalChargeDisplay}
+                Add any 50 ML perfumes to your Scent Bag, tick “Add luxury gift box (+<Price amount={siteConfig.giftPackaging.feeAmount} /> per bottle)” on the bottles you want wrapped, and send your combined order on WhatsApp.
               </p>
             </div>
           </div>
@@ -141,18 +172,18 @@ export function GiftCollectionPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-serif text-3xl font-semibold text-[#38271F]">
+            <h2 className="font-heading text-3xl font-semibold text-[#38271F]">
               More Giftable 50 ML Scents
             </h2>
             <p className="mt-1 text-sm text-[#5B4236]">
-              Request gift wrapping in your WhatsApp order message when ordering any fragrance below.
+              Add any fragrance below to your bag and select optional gift wrapping (<Price amount={siteConfig.giftPackaging.feeAmount} />) before ordering on WhatsApp.
             </p>
           </div>
           <Link
             to="/shop"
             className="text-xs font-semibold tracking-wider uppercase text-[#65432F] transition-colors hover:text-[#38271F]"
           >
-            Browse All 50 Perfumes →
+            Browse All {REGULAR_PRODUCTS.length} Perfumes →
           </Link>
         </div>
 
