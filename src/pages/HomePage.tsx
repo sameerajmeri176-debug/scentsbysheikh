@@ -107,7 +107,7 @@ export function HomePage() {
       {/* 2. Dark Coffee-Brown & Champagne Gold Hero Banner (Sheikh Signature Flagship Showcase) */}
       <section
         ref={heroSectionRef}
-        className="relative overflow-hidden border-b border-[#C5A46D]/45 bg-gradient-to-br from-[#2B1D16] via-[#38271F] to-[#65432F]"
+        className="relative overflow-hidden border-b border-[#C5A46D]/45 bg-gradient-to-br from-[#2B1D16]/95 via-[#38271F]/95 to-[#65432F]/92 backdrop-blur-[2px]"
       >
         <div
           aria-hidden="true"
@@ -208,8 +208,9 @@ export function HomePage() {
       <TrustStrip />
 
       {/* 3. Sheikh Signature Exclusive Premium Presentation */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-stretch border border-[#C5A46D]/45 bg-[#FFFDF8] shadow-[0_20px_50px_-24px_rgba(56,39,31,0.18)] lg:grid-cols-12">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-stretch border border-[#C5A46D]/45 bg-[#FFFDF8] shadow-[0_20px_50px_-24px_rgba(56,39,31,0.18)] lg:grid-cols-12">
           <div className="border-b border-[#C5A46D]/30 lg:col-span-5 lg:border-b-0 lg:border-r">
             <AssetImage
               src="/assets/aistudio/sheikh_signature_bf15223e.jpg"
@@ -247,7 +248,7 @@ export function HomePage() {
               <div>
                 <p className="text-[11px] tracking-wider uppercase text-[#765B4D]">Lasting Profile</p>
                 <p className="mt-1 text-sm font-medium text-[#65432F]">
-                  12+ Hrs Signature Stay
+                  Long Lasting
                 </p>
               </div>
             </div>
@@ -279,10 +280,18 @@ export function HomePage() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
+      {/* Scroll-Through Reveal Window 1 */}
+      <div
+        aria-hidden="true"
+        data-testid="reveal-window-1"
+        className="h-[55vh] sm:h-[68vh] bg-transparent border-y border-[#C5A46D]/60 pointer-events-none"
+      />
+
       {/* 4. Shop by Collection */}
-      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/50">
+      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -327,7 +336,8 @@ export function HomePage() {
       </section>
 
       {/* 5. Featured Perfumes */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -350,10 +360,11 @@ export function HomePage() {
             <ProductCard key={product.id} product={product} index={idx} />
           ))}
         </div>
+        </div>
       </section>
 
       {/* 6. Top 15 Best Sellers */}
-      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
             <div>
@@ -384,7 +395,8 @@ export function HomePage() {
       </section>
 
       {/* 7. New Arrivals */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -407,10 +419,18 @@ export function HomePage() {
             <ProductCard key={product.id} product={product} index={idx} />
           ))}
         </div>
+        </div>
       </section>
 
+      {/* Scroll-Through Reveal Window 2 */}
+      <div
+        aria-hidden="true"
+        data-testid="reveal-window-2"
+        className="h-[55vh] sm:h-[68vh] bg-transparent border-y border-[#C5A46D]/60 pointer-events-none"
+      />
+
       {/* 8. About SCENT'S BY SHEIKH */}
-      <section className="border-y border-[#C5A46D]/40 bg-gradient-to-b from-[#E8D8C3]/80 to-[#F5EFE5] text-[#38271F]">
+      <section className="border-y border-[#C5A46D]/40 bg-gradient-to-b from-[#E8D8C3]/92 to-[#F5EFE5]/92 text-[#38271F] backdrop-blur-[2px]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#65432F]">
@@ -444,7 +464,8 @@ export function HomePage() {
       </section>
 
       {/* 9. Why Choose Us */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             The House Standard
@@ -469,10 +490,11 @@ export function HomePage() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* 10. Special Offers */}
-      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             House Highlights
@@ -524,7 +546,8 @@ export function HomePage() {
       <SpecialTesterDealsSection />
 
       {/* 11. Gift Collection */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 border border-[#C5A46D]/45 bg-[#FFFDF8] p-8 sm:p-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -563,13 +586,15 @@ export function HomePage() {
             />
           </div>
         </div>
+        </div>
       </section>
 
       {/* 12. Customer Reviews */}
       <CustomerReviewsSection />
 
       {/* 13. Manually Managed Instagram Gallery */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -614,15 +639,17 @@ export function HomePage() {
             </a>
           ))}
         </div>
+        </div>
       </section>
 
       {/* 14. Recently Viewed Products */}
-      <div className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+      <div className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <RecentlyViewedSection showEmptyGuide limit={4} />
       </div>
 
       {/* 15. Related Products (Companions to Sheikh Signature) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -645,10 +672,11 @@ export function HomePage() {
             <ProductCard key={product.id} product={product} index={idx} />
           ))}
         </div>
+        </div>
       </section>
 
       {/* 16. Contact & WhatsApp Call to Action (with Delivery & Payment Clarity) */}
-      <section className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/92 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border border-[#C5A46D]/45 bg-[#FFFDF8] p-8 sm:p-12 lg:grid-cols-12">
           <div className="lg:col-span-7">

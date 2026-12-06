@@ -50,7 +50,7 @@ export function SpecialTesterDealsSection() {
     <section
       id="tester-packs"
       data-testid="tester-packs-section"
-      className="border-y border-[#C5A46D]/40 bg-[#E8D8C3]/55"
+      className="border-y border-[#C5A46D]/40 bg-[#E8D8C3]/90 backdrop-blur-[2px]"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 border-b border-[#C5A46D]/40 pb-4 sm:flex-row sm:items-end">
@@ -187,7 +187,7 @@ export function SpecialTesterDealsSection() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[#E8D8C3]">
-                  4 × 10 ML Testers of our flagship Sheikh Signature (12+ hrs oud &amp; amber depth) for Rs. 1,500—ideal for travel or gifting.
+                  4 × 10 ML Testers of our flagship Sheikh Signature (long lasting oud &amp; amber depth) for Rs. 1,500—ideal for travel or gifting.
                 </p>
               </div>
 

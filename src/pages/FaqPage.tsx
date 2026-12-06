@@ -21,7 +21,7 @@ export function FaqPage() {
         description="Answers to common questions about ordering on WhatsApp, 5–6 working days delivery in Pakistan, COD/Bank/Easypaisa/JazzCash payments, and gift packaging."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Client Guidance
@@ -35,7 +35,8 @@ export function FaqPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="divide-y divide-[#C5A46D]/30 border-y border-[#C5A46D]/30">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
@@ -83,6 +84,7 @@ export function FaqPage() {
             <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
             <span>Ask on WhatsApp</span>
           </a>
+        </div>
         </div>
       </section>
     </>

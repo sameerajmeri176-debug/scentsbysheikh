@@ -20,7 +20,7 @@ export function AboutPage() {
         description="Discover the story and philosophy of SCENT'S BY SHEIKH — Elegance in Every Drop. Crafted for memorable personal expression across Pakistan."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#65432F]">
             Our Story
@@ -34,7 +34,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="space-y-6 text-base leading-relaxed text-[#5B4236] md:col-span-8">
             <p className="text-lg font-medium text-[#38271F]">
@@ -92,6 +93,7 @@ export function AboutPage() {
               </div>
             </div>
           </aside>
+        </div>
         </div>
       </section>
 

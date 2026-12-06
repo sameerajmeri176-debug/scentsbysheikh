@@ -46,7 +46,7 @@ export function ContactPage() {
         description="Contact SCENT'S BY SHEIKH via WhatsApp, phone, or our inquiry form. Learn about nationwide Pakistan delivery and payment methods."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Personal Support
@@ -60,7 +60,8 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Contact Form (Opens WhatsApp with pre-filled details) */}
           <div className="lg:col-span-7">
@@ -273,6 +274,7 @@ export function ContactPage() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
     </>

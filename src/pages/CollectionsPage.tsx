@@ -42,7 +42,7 @@ export function CollectionsPage() {
         description="Explore SCENT'S BY SHEIKH curated collections: Featured perfumes, Top 15 Best Sellers, New Arrivals, and Exclusive Sheikh Signature."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Curated House Editions
@@ -81,7 +81,8 @@ export function CollectionsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
         {(activeSection === 'all' || activeSection === 'exclusive') && (
           <section>
             <div className="border-b border-[#C5A46D]/35 pb-4">
@@ -203,6 +204,7 @@ export function CollectionsPage() {
             </div>
           </section>
         )}
+        </div>
       </div>
     </>
   );

@@ -56,7 +56,7 @@ export function ShopAllPage() {
         description="Browse all 47 signature 50 ML perfumes (Rs. 1,799) and 10 ML testers (Rs. 350) from SCENT'S BY SHEIKH. Filter by olfactory family or view Best Sellers."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -223,7 +223,8 @@ export function ShopAllPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {displayedProducts.length === 0 ? (
           <div className="border border-[#C5A46D]/40 bg-[#FFFDF8] p-12 text-center">
             <h2 className="font-heading text-2xl font-semibold text-[#38271F]">
@@ -274,6 +275,7 @@ export function ShopAllPage() {
             </AnimatePresence>
           </div>
         )}
+        </div>
       </section>
 
       {/* Special Discount 10 ML Tester Bundle Offers */}

@@ -91,9 +91,15 @@ test('catalog invariant: 47 regular perfumes (50 ML Rs. 1,799 / Tester Rs. 350) 
     (p) =>
       p.description.trim().length >= 30 &&
       p.description.trim().length <= 125 &&
-      /lasting|hrs/i.test(p.description)
+      /long[- ]lasting/i.test(p.description) &&
+      !/\d+[+–-]?\d*\s*hrs?/i.test(p.description)
   );
   assert.equal(conciseDescriptions, true);
+
+  assert.ok(!/\d+[+–-]?\d*\s*hrs?/i.test(siteConfig.heroBanner.subheadline));
+  assert.ok(/long[- ]lasting/i.test(siteConfig.heroBanner.subheadline));
+  assert.ok(!/\d+[+–-]?\d*\s*hrs?/i.test(siteConfig.specialOffers[0].subtitle));
+  assert.ok(/long[- ]lasting/i.test(siteConfig.specialOffers[0].subtitle));
 
   const uniqueDescriptions = new Set(allProducts.map((p) => p.description));
   assert.equal(uniqueDescriptions.size, allProducts.length);

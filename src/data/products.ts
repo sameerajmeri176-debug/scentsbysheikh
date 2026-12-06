@@ -65,7 +65,7 @@ export const SHEIKH_SIGNATURE: Product = {
   image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
   size: '50 ML',
   description:
-    'Rich royal oud, warm amber & smooth sandalwood with 12+ hrs signature lasting.',
+    'Rich royal oud, warm amber & smooth sandalwood with long lasting signature impression.',
   collection: 'Exclusive',
   olfactoryFamily: 'Amber',
   liquidColor: '#C5A46D',
@@ -92,7 +92,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/ameer-ul-oud_f22cb58f.png',
     size: '50 ML',
     description:
-      'Deep smoky oud, sweet caramel & warm resinous woods with rich 10–12 hrs evening lasting.',
+      'Deep smoky oud, sweet caramel & warm resinous woods with rich long lasting evening projection.',
     collection: "Men's",
     inStock: true,
     featured: true,
@@ -110,7 +110,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/jasmine-des-anges_cbb411f3.jpg',
     size: '50 ML',
     description:
-      'Sweet blooming white jasmine, soft honey & tender floral musk with graceful 8–10 hrs lasting.',
+      'Sweet blooming white jasmine, soft honey & tender floral musk with graceful long lasting charm.',
     collection: "Women's",
     inStock: true,
     featured: true,
@@ -128,7 +128,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/dareej_34eabf67.png',
     size: '50 ML',
     description:
-      'Warm cardamom spice, sweet vanilla & creamy sandalwood with captivating 10+ hrs lasting.',
+      'Warm cardamom spice, sweet vanilla & creamy sandalwood with captivating long lasting warmth.',
     collection: "Men's",
     inStock: true,
     featured: true,
@@ -146,7 +146,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/burberry-body_11c130ff.jpg',
     size: '50 ML',
     description:
-      'Soft powdery rose, warm peach & silky cashmere musk offering delicate 8+ hrs all-day lasting.',
+      'Soft powdery rose, warm peach & silky cashmere musk offering delicate long lasting elegance.',
     collection: "Women's",
     inStock: true,
     featured: true,
@@ -164,7 +164,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/bleu-de-chanel_98a36e33.jpg',
     size: '50 ML',
     description:
-      'Crisp grapefruit citrus, aromatic incense & clean cedarwood with sharp 8–10 hrs daily lasting.',
+      'Crisp grapefruit citrus, aromatic incense & clean cedarwood with sharp long lasting freshness.',
     collection: "Men's",
     inStock: true,
     featured: true,
@@ -182,7 +182,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/versace-bright-crystal_b8095269.jpg',
     size: '50 ML',
     description:
-      'Fresh juicy pomegranate, chilled citrus & soft peony florals with breezy 7–9 hrs daytime lasting.',
+      'Fresh juicy pomegranate, chilled citrus & soft peony florals with breezy long lasting radiance.',
     collection: "Women's",
     inStock: true,
     featured: true,
@@ -200,7 +200,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/white-oud_57200a5e.jpg',
     size: '50 ML',
     description:
-      'Clean velvety oud softened with light musk & warm saffron for smooth 8–10 hrs lasting.',
+      'Clean velvety oud softened with light musk & warm saffron for smooth long lasting poise.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -218,7 +218,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/ladies-special_a0079bcc.jpg',
     size: '50 ML',
     description:
-      'Sweet Eastern rose petals, creamy amber & soft floral musk with festive 8–10 hrs lasting.',
+      'Sweet Eastern rose petals, creamy amber & soft floral musk with festive long lasting allure.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -236,7 +236,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/1-million_1e617050.png',
     size: '50 ML',
     description:
-      'Bold cinnamon spice, sweet blood mandarin & warm leather with powerful 10+ hrs night lasting.',
+      'Bold cinnamon spice, sweet blood mandarin & warm leather with powerful long lasting night trail.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -254,7 +254,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/romance-rasasi_df1579e3.jpg',
     size: '50 ML',
     description:
-      'Velvety Damask rose, soft jasmine & warm woody musk with enchanting 8–10 hrs lasting.',
+      'Velvety Damask rose, soft jasmine & warm woody musk with enchanting long lasting sweetness.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -272,7 +272,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/velvet-desert-oud_829ee079.jpg',
     size: '50 ML',
     description:
-      'Opulent smoky incense, golden amber & deep oud with intense 10–12 hrs lasting power.',
+      'Opulent smoky incense, golden amber & deep oud with intense long lasting evening power.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -290,7 +290,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/office-for-men_4a812138.jpg',
     size: '50 ML',
     description:
-      'Ultra-clean ambroxan, sharp bergamot & woody freshness built for strong 9–11 hrs workday lasting.',
+      'Ultra-clean ambroxan, sharp bergamot & woody freshness built for strong long lasting workday wear.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -308,7 +308,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/hawas-ice_6966feab.jpg',
     size: '50 ML',
     description:
-      'Chilled Italian lemon, crisp plum & fresh aquatic amber with energetic 10+ hrs lasting.',
+      'Chilled Italian lemon, crisp plum & fresh aquatic amber with energetic long lasting vitality.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -326,7 +326,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/sultan_94d99887.jpg',
     size: '50 ML',
     description:
-      'Classic aromatic woods, crisp juniper & earthy patchouli delivering steady 8–10 hrs lasting.',
+      'Classic aromatic woods, crisp juniper & earthy patchouli delivering steady long lasting confidence.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -344,7 +344,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/dirham_f20fae7c.jpg',
     size: '50 ML',
     description:
-      'Zesty lemon, fresh cardamom & herbal lavender settling into light woody 7–9 hrs daily lasting.',
+      'Zesty lemon, fresh cardamom & herbal lavender settling into light woody long lasting clarity.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -362,7 +362,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/victoria-crush_9c6e6ca2.jpg',
     size: '50 ML',
     description:
-      'Juicy red berries, blooming pink peony & sweet floral musk with playful 7–8 hrs lasting.',
+      'Juicy red berries, blooming pink peony & sweet floral musk with playful long lasting sparkle.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -380,7 +380,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/komal_2b24c4d9.jpg',
     size: '50 ML',
     description:
-      'Creamy white florals, soft vanilla & tender sandalwood offering comforting 8+ hrs lasting.',
+      'Creamy white florals, soft vanilla & tender sandalwood offering comforting long lasting softness.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -398,7 +398,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/hugo-boss_c70162d9.jpg',
     size: '50 ML',
     description:
-      'Crisp green apple, warm cinnamon & smooth sandalwood with polished 8–9 hrs all-day lasting.',
+      'Crisp green apple, warm cinnamon & smooth sandalwood with polished long lasting character.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -416,7 +416,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/dune-by-dior_e829ee5e.jpg',
     size: '50 ML',
     description:
-      'Warm amber, soft mandarin & creamy vanilla woods giving serene 8–10 hrs lasting.',
+      'Warm amber, soft mandarin & creamy vanilla woods giving serene long lasting grace.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -434,7 +434,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/bombshell-night_8198b465.jpg',
     size: '50 ML',
     description:
-      'Sweet black currant, velvet floral notes & warm dark woods with alluring 8–10 hrs party lasting.',
+      'Sweet black currant, velvet floral notes & warm dark woods with alluring long lasting night glamour.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -452,7 +452,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/green-irish-tweed_3e5f4610.jpg',
     size: '50 ML',
     description:
-      'Crisp lemon verbena, fresh violet leaf & classic sandalwood offering refined 8–10 hrs lasting.',
+      'Crisp lemon verbena, fresh violet leaf & classic sandalwood offering refined long lasting freshness.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -470,7 +470,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/mr-burberry_0440dfde.jpg',
     size: '50 ML',
     description:
-      'Zesty grapefruit, warm tarragon spice & smoky vetiver with tailored 8–9 hrs evening lasting.',
+      'Zesty grapefruit, warm tarragon spice & smoky vetiver with tailored long lasting evening depth.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -488,7 +488,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/paris-ysl_4e6e2f2e.jpg',
     size: '50 ML',
     description:
-      'Romantic powdery violet, fresh rose & gentle cedar warmth with graceful 8+ hrs lasting.',
+      'Romantic powdery violet, fresh rose & gentle cedar warmth with graceful long lasting bloom.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -506,7 +506,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/cool-water-men_16dc1397.jpg',
     size: '50 ML',
     description:
-      'Crisp aquatic freshness, cool mint & clean lavender giving refreshing 6–8 hrs daily lasting.',
+      'Crisp aquatic freshness, cool mint & clean lavender giving refreshing long lasting coastal breeze.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -524,7 +524,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/white-diamond_290ee002.jpg',
     size: '50 ML',
     description:
-      'Classic white lily, bright neroli & creamy warm amber with timeless 8–10 hrs formal lasting.',
+      'Classic white lily, bright neroli & creamy warm amber with timeless long lasting formal radiance.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -542,7 +542,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/pi-givenchy_8a93b6b4.jpg',
     size: '50 ML',
     description:
-      'Sweet roasted almond, warm vanilla & golden benzoin resin with cozy 9–11 hrs lasting.',
+      'Sweet roasted almond, warm vanilla & golden benzoin resin with cozy long lasting richness.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -560,7 +560,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/bvlgari-aqua_13931f35.jpg',
     size: '50 ML',
     description:
-      'Crisp marine citrus, aromatic sea notes & smooth amber woods for clean 7–9 hrs lasting.',
+      'Crisp marine citrus, aromatic sea notes & smooth amber woods for clean long lasting balance.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -578,7 +578,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/bloom_3979d327.jpg',
     size: '50 ML',
     description:
-      'Pure creamy tuberose and soft white jasmine delivering gentle 8+ hrs floral lasting.',
+      'Pure creamy tuberose and soft white jasmine delivering gentle long lasting floral warmth.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -596,7 +596,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/drakkar-noir_0b287889.jpg',
     size: '50 ML',
     description:
-      'Bold aromatic lavender, sharp pine & dark oakmoss with strong 9–10 hrs classic lasting.',
+      'Bold aromatic lavender, sharp pine & dark oakmoss with strong long lasting classic signature.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -614,7 +614,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/poison_f7bdaee3.jpg',
     size: '50 ML',
     description:
-      'Rich spiced plum, smoky incense & lush honeyed florals with dramatic 10+ hrs evening lasting.',
+      'Rich spiced plum, smoky incense & lush honeyed florals with dramatic long lasting evening mystique.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -632,7 +632,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/fahrenheit_1411b943.jpg',
     size: '50 ML',
     description:
-      'Warm spiced leather, nutmeg & bold violet leaf offering unforgettable 9–11 hrs lasting.',
+      'Warm spiced leather, nutmeg & bold violet leaf offering unforgettable long lasting presence.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -650,7 +650,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/charlie_73ade697.jpg',
     size: '50 ML',
     description:
-      'Bright uplifting florals, soft jasmine & gentle sandalwood with classic 7–8 hrs everyday lasting.',
+      'Bright uplifting florals, soft jasmine & gentle sandalwood with classic long lasting daily charm.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -668,7 +668,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/saif-ul-malook_ded2ae72.jpg',
     size: '50 ML',
     description:
-      'Crisp cool mountain air, light citrus & clean woody musk offering refreshing 8–9 hrs lasting.',
+      'Crisp cool mountain air, light citrus & clean woody musk offering refreshing long lasting clarity.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -686,7 +686,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/sexy-graffiti_fe029f17.png',
     size: '50 ML',
     description:
-      'Sweet wild strawberry, fresh grapefruit & soft cashmere vanilla with vibrant 7–9 hrs lasting.',
+      'Sweet wild strawberry, fresh grapefruit & soft cashmere vanilla with vibrant long lasting glow.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -704,7 +704,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/smoking-hot_8b8b8135.jpg',
     size: '50 ML',
     description:
-      'Smoky sweet apple, warm cinnamon & rich amber warmth with fiery 10+ hrs night lasting.',
+      'Smoky sweet apple, warm cinnamon & rich amber warmth with fiery long lasting night energy.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -722,7 +722,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/spell-on-you_dc318276.jpg',
     size: '50 ML',
     description:
-      'Velvety iris, delicate rose & sweet peach musk delivering romantic 8–10 hrs lasting.',
+      'Velvety iris, delicate rose & sweet peach musk delivering romantic long lasting softness.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -740,7 +740,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/ck-one_d721b742.jpg',
     size: '50 ML',
     description:
-      'Clean green tea, bright bergamot & light white musk for effortless 6–8 hrs daily lasting.',
+      'Clean green tea, bright bergamot & light white musk for effortless long lasting everyday ease.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -758,7 +758,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/zarar_b31157e7.jpg',
     size: '50 ML',
     description:
-      'Fresh herbal rosemary, crisp citrus & warm earthy woods delivering reliable 8+ hrs daily lasting.',
+      'Fresh herbal rosemary, crisp citrus & warm earthy woods delivering reliable long lasting poise.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -776,7 +776,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/party-kiss_c5355089.jpg',
     size: '50 ML',
     description:
-      'Sweet sparkling berries, playful florals & warm vanilla sugar with lively 7–9 hrs lasting.',
+      'Sweet sparkling berries, playful florals & warm vanilla sugar with lively long lasting sweetness.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -794,7 +794,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/srk_d5d626fb.jpg',
     size: '50 ML',
     description:
-      'Bold smoky oud-leather, warm cardamom & sensual amber musk with 10+ hrs magnetic lasting.',
+      'Bold smoky oud-leather, warm cardamom & sensual amber musk with magnetic long lasting trail.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -812,7 +812,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/still_6d3bdb07.jpg',
     size: '50 ML',
     description:
-      'Calming Earl Grey tea, soft white pepper & airy floral musk for graceful 7–8 hrs lasting.',
+      'Calming Earl Grey tea, soft white pepper & airy floral musk for graceful long lasting serenity.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -830,7 +830,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/professor_7356eb1b.jpg',
     size: '50 ML',
     description:
-      'Refined dry cedarwood, subtle cardamom & smooth amber musk with composed 8–9 hrs lasting.',
+      'Refined dry cedarwood, subtle cardamom & smooth amber musk with composed long lasting poise.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -848,7 +848,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/naughty-mist_c2fd87f8.jpg',
     size: '50 ML',
     description:
-      'Light sparkling citrus mist, sweet berries & soft clean musk for breezy 6–8 hrs lasting.',
+      'Light sparkling citrus mist, sweet berries & soft clean musk for breezy long lasting brightness.',
     collection: "Women's",
     inStock: true,
     featured: false,
@@ -866,7 +866,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/chrome-legend_56a1fe39.jpg',
     size: '50 ML',
     description:
-      'Fresh crisp green apple, brisk tea & clean metallic musk delivering bright 7–9 hrs lasting.',
+      'Fresh crisp green apple, brisk tea & clean metallic musk delivering bright long lasting energy.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -884,7 +884,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/blue-jeans_e7c92c78.jpg',
     size: '50 ML',
     description:
-      'Aromatic citrus, lavender & smooth vanilla-cedar warmth with relaxed 7–8 hrs everyday lasting.',
+      'Aromatic citrus, lavender & smooth vanilla-cedar warmth with relaxed long lasting comfort.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -902,7 +902,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/escape_6a411408.jpg',
     size: '50 ML',
     description:
-      'Crisp eucalyptus, cool melon & fresh herbal woods giving energizing 7–8 hrs daytime lasting.',
+      'Crisp eucalyptus, cool melon & fresh herbal woods giving energizing long lasting daytime freshness.',
     collection: "Men's",
     inStock: true,
     featured: false,
@@ -920,7 +920,7 @@ const RAW_REGULAR_PRODUCTS: Omit<
     image: '/assets/aistudio/polo-sports_7a81f913.jpg',
     size: '50 ML',
     description:
-      'Iced peppermint, zesty lemon & clean athletic musk offering brisk 6–8 hrs active lasting.',
+      'Iced peppermint, zesty lemon & clean athletic musk offering brisk long lasting active freshness.',
     collection: "Men's",
     inStock: true,
     featured: false,

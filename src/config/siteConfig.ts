@@ -129,9 +129,9 @@ export const siteConfig = {
     headline: 'Sheikh Signature',
     eyebrow: 'Flagship House Edition · 50 ML',
     subheadline:
-      'Our most distinguished creation, composed for lasting presence, royal depth, and 12+ hrs signature impression.',
-    image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
-    imageAlt: 'Sheikh Signature 50 ML Perfume Original Product Photograph',
+      'Our most distinguished creation, composed for lasting presence, royal depth, and a long lasting signature impression.',
+    image: '/assets/aistudio/Gemini_Generated_Image_kahs56kahs56kahs_4ee81577.jpg',
+    imageAlt: 'Sheikh Signature Perfume Bottle on Satin Campaign Visual',
   },
 
   specialOffers: [
@@ -139,7 +139,7 @@ export const siteConfig = {
       id: 'offer-signature-edition',
       title: 'Sheikh Signature — Flagship 50 ML Edition',
       subtitle:
-        'Our signature 50 ML house creation crafted for rich projection and 12+ hrs lasting at Rs. 1,999.',
+        'Our signature 50 ML house creation crafted for rich projection and long lasting elegance at Rs. 1,999.',
       ctaLabel: 'Explore Sheikh Signature',
       ctaLink: '/product/sheikh-signature',
       image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',

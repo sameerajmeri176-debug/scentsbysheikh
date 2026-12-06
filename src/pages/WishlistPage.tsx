@@ -20,7 +20,7 @@ export function WishlistPage() {
         description="View and manage your saved SCENT'S BY SHEIKH fragrances and order directly on WhatsApp."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Saved Favourites (Browser Local Storage)
@@ -34,7 +34,8 @@ export function WishlistPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {savedProducts.length === 0 ? (
           <div className="border border-[#C5A46D]/40 bg-[#FFFDF8] p-12 text-center">
             <Heart className="mx-auto h-8 w-8 text-[#C5A46D]" aria-hidden="true" />
@@ -116,6 +117,7 @@ export function WishlistPage() {
             })}
           </div>
         )}
+        </div>
       </section>
     </>
   );

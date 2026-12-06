@@ -7,19 +7,48 @@ import { CartDrawer } from './CartDrawer';
 import { CartToast } from './CartToast';
 import { SpotlightModal } from './SpotlightModal';
 
+const BACKDROP_POSTER_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_4efs6f4efs6f4efs_f9dfefac.jpg';
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5EFE5] text-[#38271F]">
-      <Navbar />
-      <main id="main-content" className="flex-1">
-        {children}
-      </main>
-      <Footer />
-      <FloatingActions />
-      <SearchOverlay />
-      <CartDrawer />
-      <CartToast />
-      <SpotlightModal />
-    </div>
+    <>
+      {/* Fixed Full-Screen Backdrop Layer (Works on Desktop, Mobile & iOS Safari) */}
+      <div
+        aria-hidden="true"
+        data-testid="fixed-backdrop-layer"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0c0907]"
+      >
+        <img
+          src={BACKDROP_POSTER_IMAGE}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full scale-110 object-cover opacity-45 blur-xl"
+        />
+        <img
+          src={BACKDROP_POSTER_IMAGE}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-contain object-center"
+        />
+      </div>
+
+      {/* Scrolling Foreground Application Shell */}
+      <div
+        data-testid="foreground-shell"
+        className="relative z-10 flex min-h-screen flex-col bg-transparent text-[#38271F]"
+      >
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <FloatingActions />
+        <SearchOverlay />
+        <CartDrawer />
+        <CartToast />
+        <SpotlightModal />
+      </div>
+    </>
   );
 }

@@ -107,6 +107,7 @@ export function CartDrawer() {
         >
           <motion.div
             key="cart-drawer-panel"
+            data-testid="cart-drawer"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

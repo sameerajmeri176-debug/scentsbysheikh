@@ -28,7 +28,7 @@ export function GiftCollectionPage() {
         description="Send luxury fragrance gifts across Pakistan with SCENT'S BY SHEIKH. Custom luxury gift box packaging available on any 50 ML perfume for Rs. 250."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
@@ -65,7 +65,8 @@ export function GiftCollectionPage() {
       </section>
 
       {/* Main Premium Gift Recommendation: Sheikh Signature */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch border border-[#C5A46D]/45 bg-[#FFFDF8] lg:grid-cols-12">
           <div className="border-b border-[#C5A46D]/30 lg:col-span-5 lg:border-b-0 lg:border-r">
             <AssetImage
@@ -132,10 +133,11 @@ export function GiftCollectionPage() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Gift Packaging Policy Breakdown */}
-      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+      <section className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-semibold text-[#38271F] sm:text-3xl">
             Gift Packaging &amp; Charges
@@ -169,7 +171,8 @@ export function GiftCollectionPage() {
       </section>
 
       {/* Curated Giftable Scents */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-heading text-3xl font-semibold text-[#38271F]">
@@ -191,6 +194,7 @@ export function GiftCollectionPage() {
           {giftableRegulars.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
         </div>
       </section>
     </>

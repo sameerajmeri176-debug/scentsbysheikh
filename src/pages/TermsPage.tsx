@@ -41,7 +41,7 @@ export function TermsPage() {
         description="Read SCENT'S BY SHEIKH Terms & Conditions covering PKR pricing, WhatsApp ordering, order confirmation, payment methods, delivery timelines, and gift packaging."
       />
 
-      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/55">
+      <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
             Store Policies
@@ -55,7 +55,8 @@ export function TermsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="space-y-8">
           {sections.map((section) => (
             <article key={section.title} className="border-b border-[#C5A46D]/30 pb-6 last:border-b-0">
@@ -67,6 +68,7 @@ export function TermsPage() {
               </p>
             </article>
           ))}
+        </div>
         </div>
       </section>
     </>

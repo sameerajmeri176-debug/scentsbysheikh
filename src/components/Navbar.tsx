@@ -369,7 +369,7 @@ export function Navbar() {
                     <RichPriceText
                       text={
                         openMenu === 'shop'
-                          ? 'Flagship 50 ML house edition (Rs. 1,999) crafted for bold 12+ hrs lasting.'
+                          ? 'Flagship 50 ML house edition (Rs. 1,999) crafted for bold long lasting presence.'
                           : 'Bespoke gift box packaging available for any 50 ML perfume (Rs. 250).'
                       }
                     />

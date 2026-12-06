@@ -10,7 +10,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="border-t border-[#C5A46D]/45 bg-[#E8D8C3] text-[#38271F]">
+    <footer className="border-t border-[#C5A46D]/45 bg-[#E8D8C3]/95 text-[#38271F] backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}

@@ -49,26 +49,28 @@ export function ProductDetailPage() {
           title="Fragrance Not Found"
           description="The requested perfume page could not be found."
         />
-        <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-          <h1 className="font-heading text-4xl font-semibold text-[#38271F]">
-            Fragrance Not Found
-          </h1>
-          <p className="mt-3 text-sm text-[#5B4236]">
-            The perfume you are looking for may have been moved or renamed. Browse all {REGULAR_PRODUCTS.length} perfumes or explore Sheikh Signature.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/shop"
-              className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
-            >
-              Shop All Perfumes
-            </Link>
-            <Link
-              to="/product/sheikh-signature"
-              className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
-            >
-              View Sheikh Signature
-            </Link>
+        <div className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+          <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
+            <h1 className="font-heading text-4xl font-semibold text-[#38271F]">
+              Fragrance Not Found
+            </h1>
+            <p className="mt-3 text-sm text-[#5B4236]">
+              The perfume you are looking for may have been moved or renamed. Browse all {REGULAR_PRODUCTS.length} perfumes or explore Sheikh Signature.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link
+                to="/shop"
+                className="btn-espresso px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+              >
+                Shop All Perfumes
+              </Link>
+              <Link
+                to="/product/sheikh-signature"
+                className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+              >
+                View Sheikh Signature
+              </Link>
+            </div>
           </div>
         </div>
       </>
@@ -103,7 +105,8 @@ export function ProductDetailPage() {
         description={`${product.name} — ${product.size} by ${siteConfig.brandName}. Priced at ${formatPKR(product.price)} PKR. Order directly via WhatsApp across Pakistan.`}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#765B4D]">
           <Link to="/" className="transition-colors hover:text-[#38271F]">Home</Link>
@@ -409,10 +412,11 @@ export function ProductDetailPage() {
             ))}
           </div>
         </section>
+        </div>
       </div>
 
       {/* Recently Viewed Products */}
-      <div className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+      <div className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
         <RecentlyViewedSection excludeProductId={product.id} limit={4} />
       </div>
     </>

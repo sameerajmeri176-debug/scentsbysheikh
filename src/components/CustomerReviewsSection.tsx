@@ -59,7 +59,7 @@ export function CustomerReviewsSection() {
   };
 
   return (
-    <section id="reviews" className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/45">
+    <section id="reviews" className="border-y border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Approved Reviews Display */}
