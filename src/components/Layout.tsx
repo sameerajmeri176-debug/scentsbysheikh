@@ -6,6 +6,8 @@ import { SearchOverlay } from './SearchOverlay';
 import { CartDrawer } from './CartDrawer';
 import { CartToast } from './CartToast';
 import { SpotlightModal } from './SpotlightModal';
+import { NewYearDecor } from './NewYearDecor';
+import { NewYearPromoModal } from './NewYearPromoModal';
 
 const BACKDROP_POSTER_IMAGE =
   '/assets/aistudio/Gemini_Generated_Image_4efs6f4efs6f4efs_f9dfefac.jpg';
@@ -33,6 +35,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
       </div>
 
+      {/* Subtle Ambient New Year 2027 Champagne Gold Sparkles */}
+      <NewYearDecor />
+
       {/* Scrolling Foreground Application Shell */}
       <div
         data-testid="foreground-shell"
@@ -48,6 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <CartDrawer />
         <CartToast />
         <SpotlightModal />
+        <NewYearPromoModal />
       </div>
     </>
   );

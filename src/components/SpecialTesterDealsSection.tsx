@@ -10,7 +10,11 @@ import {
   TESTER_PACK_3_PRICE,
   TESTER_PRICE,
 } from '../data/products';
-import { buildWhatsAppBundleOrderUrl } from '../utils/storeLogic';
+import {
+  buildSignaturePack4WhatsAppMessage,
+  buildTesterPack3WhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../utils/storeLogic';
 import { AssetImage } from './AssetImage';
 import { Price } from './Price';
 
@@ -32,19 +36,24 @@ export function SpecialTesterDealsSection() {
   const signaturePack4RegularTotal = SIGNATURE_TESTER_PRICE * 4;
   const signaturePack4Savings = signaturePack4RegularTotal - SIGNATURE_PACK_4_PRICE;
 
-  const packOf3WhatsappUrl = buildWhatsAppBundleOrderUrl(siteConfig.whatsappNumber, {
-    dealTitle: 'Special Discount — 10 ML Tester Pack of 3',
-    bundlePrice: TESTER_PACK_3_PRICE,
-    regularPriceTotal: packOf3RegularTotal,
-    selectedNames: packNames,
-  });
+  const pack3WaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    buildTesterPack3WhatsAppMessage({
+      brandName: siteConfig.brandName,
+      scentNames: packNames,
+      packPrice: TESTER_PACK_3_PRICE,
+      regularTotal: packOf3RegularTotal,
+    })
+  );
 
-  const signaturePack4WhatsappUrl = buildWhatsAppBundleOrderUrl(siteConfig.whatsappNumber, {
-    dealTitle: 'Special Discount — Sheikh Signature Pack of 4 (10 ML)',
-    bundlePrice: SIGNATURE_PACK_4_PRICE,
-    regularPriceTotal: signaturePack4RegularTotal,
-    selectedNames: ['4 × Sheikh Signature (10 ML Tester)'],
-  });
+  const sigPack4WaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    buildSignaturePack4WhatsAppMessage({
+      brandName: siteConfig.brandName,
+      packPrice: SIGNATURE_PACK_4_PRICE,
+      regularTotal: signaturePack4RegularTotal,
+    })
+  );
 
   return (
     <section
@@ -134,7 +143,7 @@ export function SpecialTesterDealsSection() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#C5A46D]/30 pt-5">
               <a
-                href={packOf3WhatsappUrl}
+                href={pack3WaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="claim-pack-3-btn"
@@ -193,7 +202,7 @@ export function SpecialTesterDealsSection() {
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#C5A46D]/30 pt-5">
                 <a
-                  href={signaturePack4WhatsappUrl}
+                  href={sigPack4WaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="claim-sig-4-btn"

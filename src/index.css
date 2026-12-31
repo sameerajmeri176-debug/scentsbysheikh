@@ -108,9 +108,133 @@
   }
 }
 
+@keyframes ny-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--ny-opacity, 0.72);
+  }
+  88% {
+    opacity: var(--ny-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--ny-sway, 18px), 108vh, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ny-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ny-sway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes ny-burst {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes ny-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.ny-drift-particle {
+  animation-name: ny-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.ny-twinkle-star {
+  animation-name: ny-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.ny-sway-drop {
+  animation-name: ny-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.ny-soft-burst {
+  animation-name: ny-burst;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.ny-badge-shimmer {
+  overflow: hidden;
+}
+
+.ny-badge-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 241, 204, 0.42) 50%,
+    transparent 100%
+  );
+  animation: ny-shimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ny-drift-particle,
+  .ny-twinkle-star,
+  .ny-sway-drop,
+  .ny-soft-burst {
+    animation: none !important;
+    opacity: 0.2 !important;
+  }
+  .ny-badge-shimmer::after {
+    animation: none !important;
+    display: none !important;
   }
   *,
   *::before,

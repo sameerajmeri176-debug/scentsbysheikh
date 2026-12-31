@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import { siteConfig } from '../config/siteConfig';
 import {
   ALL_PRODUCTS,
+  FIRST_10_ALT_PROMO_CODE,
+  FIRST_10_DISCOUNT_PERCENT,
+  FIRST_10_PROMO_CODE,
+  FIRST_10_PROMO_CODES,
+  NEW_YEAR_DISCOUNT_PERCENT,
+  NEW_YEAR_OFFER_ENDS_AT,
   OLFACTORY_FAMILIES,
+  REGULAR_ORIGINAL_PRICE,
   REGULAR_PRICE,
   REGULAR_PRODUCTS,
+  SALE_OFFER_LABEL,
   SHEIKH_SIGNATURE,
+  SIGNATURE_ORIGINAL_PRICE,
   SIGNATURE_PACK_4_PRICE,
   SIGNATURE_PRICE,
   SIGNATURE_TESTER_PRICE,
@@ -15,13 +24,9 @@ import {
 } from '../data/products';
 import {
   formatPKR,
-  sanitizeWhatsAppNumber,
   calculateLineTotal,
-  buildWhatsAppOrderUrl,
-  buildWhatsAppOrderMessage,
-  buildWhatsAppBundleOrderMessage,
-  buildWhatsAppBundleOrderUrl,
-  buildWhatsAppContactUrl,
+  calculateDiscountedPrice,
+  calculateDiscountAmount,
   addToCartItems,
   updateCartItemQuantity,
   removeFromCartItems,
@@ -35,27 +40,43 @@ import {
   calculateCartSubtotal,
   calculateCartGiftFee,
   calculateCartGrandTotal,
-  buildWhatsAppCartOrderMessage,
-  buildWhatsAppCartOrderUrl,
+  buildWhatsAppUrl,
+  buildProductWhatsAppMessage,
+  buildCartWhatsAppMessage,
+  buildFirst10ClaimWhatsAppMessage,
+  buildTesterPack3WhatsAppMessage,
+  buildSignaturePack4WhatsAppMessage,
+  buildContactWhatsAppMessage,
   filterAndSortShopProducts,
   addToRecentlyViewed,
   toggleWishlistId,
   validateContactForm,
   validateReviewForm,
+  isNewYearOfferActive,
+  getOfferCountdown,
+  matchPromoCode,
   type CartItem,
 } from './storeLogic';
 
-test('catalog invariant: 47 regular perfumes (50 ML Rs. 1,799 / Tester Rs. 350) + Sheikh Signature (50 ML Rs. 1,999 / Tester Rs. 450)', () => {
+test('catalog invariant: 47 regular perfumes (Rs. 1,999 → Rs. 1,799) + Sheikh Signature (Rs. 2,499 → Rs. 1,999)', () => {
+  assert.equal(REGULAR_ORIGINAL_PRICE, 1999);
   assert.equal(REGULAR_PRICE, 1799);
+  assert.equal(SIGNATURE_ORIGINAL_PRICE, 2499);
   assert.equal(SIGNATURE_PRICE, 1999);
+  assert.equal(SALE_OFFER_LABEL, 'Sale Offer');
   assert.equal(TESTER_PRICE, 350);
   assert.equal(SIGNATURE_TESTER_PRICE, 450);
 
   assert.equal(REGULAR_PRODUCTS.length, 47);
-  const all1799And350 = REGULAR_PRODUCTS.every(
-    (p) => p.price === 1799 && p.testerPrice === TESTER_PRICE && p.size === '50 ML'
+  const allRegularsValid = REGULAR_PRODUCTS.every(
+    (p) =>
+      p.price === 1799 &&
+      p.originalPrice === 1999 &&
+      p.saleLabel === SALE_OFFER_LABEL &&
+      p.testerPrice === TESTER_PRICE &&
+      p.size === '50 ML'
   );
-  assert.equal(all1799And350, true);
+  assert.equal(allRegularsValid, true);
 
   const bestSellers = REGULAR_PRODUCTS.filter((p) => p.bestSeller);
   assert.equal(bestSellers.length, 15);
@@ -83,6 +104,8 @@ test('catalog invariant: 47 regular perfumes (50 ML Rs. 1,799 / Tester Rs. 350) 
   assert.equal(relatedValid, true);
 
   assert.equal(SHEIKH_SIGNATURE.price, 1999);
+  assert.equal(SHEIKH_SIGNATURE.originalPrice, 2499);
+  assert.equal(SHEIKH_SIGNATURE.saleLabel, SALE_OFFER_LABEL);
   assert.equal(SHEIKH_SIGNATURE.testerPrice, 450);
   assert.equal(SHEIKH_SIGNATURE.size, '50 ML');
 
@@ -103,8 +126,6 @@ test('catalog invariant: 47 regular perfumes (50 ML Rs. 1,799 / Tester Rs. 350) 
 
   const uniqueDescriptions = new Set(allProducts.map((p) => p.description));
   assert.equal(uniqueDescriptions.size, allProducts.length);
-
-  assert.equal(siteConfig.whatsappNumber, '923160616704');
 });
 
 test('currency formatting and line total calculation', () => {
@@ -117,26 +138,108 @@ test('currency formatting and line total calculation', () => {
   assert.equal(calculateLineTotal(1799, 0), 1799);
 });
 
-test('WhatsApp single-product URL includes Size for both 50 ML and 10 ML Tester', () => {
-  assert.equal(sanitizeWhatsAppNumber('+92 300-1234567'), '923001234567');
+test('New Year 2027 10% off & First 10 Orders 15% off pricing math, codes, and 1-week auto-expiry', () => {
+  assert.equal(NEW_YEAR_DISCOUNT_PERCENT, 10);
+  assert.equal(FIRST_10_DISCOUNT_PERCENT, 15);
+  assert.equal(FIRST_10_PROMO_CODE, 'NY2027-15');
+  assert.equal(FIRST_10_ALT_PROMO_CODE, 'TOP 10 CUSTOMER');
+  assert.deepEqual(FIRST_10_PROMO_CODES, ['NY2027-15', 'TOP 10 CUSTOMER']);
+  assert.equal(NEW_YEAR_OFFER_ENDS_AT, '2027-01-07T23:59:59+05:00');
 
-  const url50 = buildWhatsAppOrderUrl('+923001234567', 'Ameer Ul Oud', 1799, 3, undefined, '50 ML');
-  assert.ok(url50.startsWith('https://wa.me/923001234567?text='));
+  assert.equal(calculateDiscountedPrice(REGULAR_PRICE, 10), 1619);
+  assert.equal(calculateDiscountAmount(REGULAR_PRICE, 10), 180);
+  assert.equal(calculateDiscountedPrice(SIGNATURE_PRICE, 10), 1799);
+  assert.equal(calculateDiscountAmount(SIGNATURE_PRICE, 10), 200);
 
-  const decoded50 = decodeURIComponent(url50.split('?text=')[1]);
-  assert.ok(decoded50.includes('Product: Ameer Ul Oud'));
-  assert.ok(decoded50.includes('Size: 50 ML'));
-  assert.ok(decoded50.includes('Price: Rs. 1,799'));
-  assert.ok(decoded50.includes('Quantity: 3'));
-  assert.ok(decoded50.includes('Total: Rs. 5,397'));
-  assert.ok(decoded50.includes('Please confirm my order and delivery details.'));
+  assert.equal(calculateDiscountedPrice(REGULAR_PRICE, 15), 1529);
+  assert.equal(calculateDiscountedPrice(SIGNATURE_PRICE, 15), 1699);
 
-  const testerMsg = buildWhatsAppOrderMessage('Hawas Ice', 350, 3, undefined, '10 ML Tester');
-  assert.ok(testerMsg.includes('Product: Hawas Ice'));
-  assert.ok(testerMsg.includes('Size: 10 ML Tester'));
-  assert.ok(testerMsg.includes('Price: Rs. 350'));
-  assert.ok(testerMsg.includes('Quantity: 3'));
-  assert.ok(testerMsg.includes('Total: Rs. 1,050'));
+  // Auto-expiry checks
+  const endsMs = Date.parse(NEW_YEAR_OFFER_ENDS_AT);
+  assert.equal(isNewYearOfferActive(true, NEW_YEAR_OFFER_ENDS_AT, endsMs - 1000), true);
+  assert.equal(isNewYearOfferActive(true, NEW_YEAR_OFFER_ENDS_AT, endsMs), false);
+  assert.equal(isNewYearOfferActive(true, NEW_YEAR_OFFER_ENDS_AT, endsMs + 60_000), false);
+  assert.equal(isNewYearOfferActive(false, NEW_YEAR_OFFER_ENDS_AT, endsMs - 1000), false);
+
+  // Countdown math
+  const twoDaysMs = 2 * 86_400_000 + 3 * 3_600_000 + 4 * 60_000 + 5_000;
+  const activeCountdown = getOfferCountdown(NEW_YEAR_OFFER_ENDS_AT, endsMs - twoDaysMs);
+  assert.equal(activeCountdown.expired, false);
+  assert.equal(activeCountdown.days, 2);
+  assert.equal(activeCountdown.hours, 3);
+  assert.equal(activeCountdown.minutes, 4);
+  assert.equal(activeCountdown.seconds, 5);
+
+  const expiredCountdown = getOfferCountdown(NEW_YEAR_OFFER_ENDS_AT, endsMs + 5000);
+  assert.equal(expiredCountdown.expired, true);
+  assert.equal(expiredCountdown.totalMs, 0);
+
+  // Promo code matching (case & whitespace tolerant)
+  assert.equal(matchPromoCode('ny2027-15', FIRST_10_PROMO_CODES), 'NY2027-15');
+  assert.equal(matchPromoCode('top 10 customer', FIRST_10_PROMO_CODES), 'TOP 10 CUSTOMER');
+  assert.equal(matchPromoCode('  TOP   10  CUSTOMER  ', FIRST_10_PROMO_CODES), 'TOP 10 CUSTOMER');
+  assert.equal(matchPromoCode('INVALID-CODE', FIRST_10_PROMO_CODES), null);
+});
+
+test('WhatsApp ordering URL and message builders', () => {
+  const url = buildWhatsAppUrl('+92 316 0616704', 'Hello world');
+  assert.equal(url, 'https://wa.me/923160616704?text=Hello%20world');
+
+  const productMsg = buildProductWhatsAppMessage({
+    brandName: siteConfig.brandName,
+    productName: 'Sheikh Signature',
+    size: '50 ML',
+    unitPrice: 1999,
+    originalPrice: 2499,
+    saleLabel: 'Sale Offer',
+    discountPercent: 10,
+    quantity: 2,
+    giftWrap: true,
+  });
+  assert.ok(productMsg.includes('Sheikh Signature'));
+  assert.ok(productMsg.includes('Sale Offer'));
+  assert.ok(productMsg.includes('Rs. 2,499'));
+  assert.ok(productMsg.includes('New Year Sale (10% Off): -Rs. 400'));
+  assert.ok(productMsg.includes('Rs. 4,098'));
+
+  const claimMsg = buildFirst10ClaimWhatsAppMessage({
+    brandName: siteConfig.brandName,
+    promoCode: FIRST_10_PROMO_CODE,
+    discountPercent: FIRST_10_DISCOUNT_PERCENT,
+    year: 2027,
+  });
+  assert.ok(claimMsg.includes('Happy New Year 2027'));
+  assert.ok(claimMsg.includes('NY2027-15'));
+  assert.ok(claimMsg.includes('15% Off'));
+
+  const pack3Msg = buildTesterPack3WhatsAppMessage({
+    brandName: siteConfig.brandName,
+    scentNames: ['Ameer Ul Oud', 'Jasmine des Anges', 'Hawas Ice'],
+    packPrice: TESTER_PACK_3_PRICE,
+    regularTotal: TESTER_PRICE * 3,
+  });
+  assert.ok(pack3Msg.includes('Rs. 1,000'));
+  assert.ok(pack3Msg.includes('Hawas Ice'));
+
+  const pack4Msg = buildSignaturePack4WhatsAppMessage({
+    brandName: siteConfig.brandName,
+    packPrice: SIGNATURE_PACK_4_PRICE,
+    regularTotal: SIGNATURE_TESTER_PRICE * 4,
+  });
+  assert.ok(pack4Msg.includes('Rs. 1,500'));
+
+  const contactMsg = buildContactWhatsAppMessage({
+    brandName: siteConfig.brandName,
+    values: {
+      fullName: 'Zainab Ali',
+      email: 'zainab@example.com',
+      phone: '0321-7654321',
+      subject: 'Delivery inquiry',
+      message: 'Could you confirm delivery time to Rawalpindi?',
+    },
+  });
+  assert.ok(contactMsg.includes('Zainab Ali'));
+  assert.ok(contactMsg.includes('Rawalpindi'));
 });
 
 test('Shop All filter supports Newest First, Best Sellers, and name search', () => {
@@ -191,27 +294,29 @@ test('wishlist toggle adds and removes items cleanly', () => {
   assert.deepEqual(removed, []);
 });
 
-test('contact form validation & WhatsApp contact URL builder', () => {
-  const invalid = validateContactForm({
+test('contact form validation', () => {
+  const invalidContact = validateContactForm({
     fullName: '',
     email: 'not-an-email',
+    phone: 'abc',
     subject: '',
     message: 'short',
   });
-  assert.ok(invalid.fullName);
-  assert.ok(invalid.email);
-  assert.ok(invalid.subject);
-  assert.ok(invalid.message);
+  assert.ok(invalidContact.fullName);
+  assert.ok(invalidContact.email);
+  assert.ok(invalidContact.subject);
+  assert.ok(invalidContact.message);
 
-  const validValues = {
-    fullName: 'Zainab Ali',
-    email: 'zainab@example.com',
-    subject: 'Delivery inquiry',
-    message: 'Could you please confirm delivery time to Rawalpindi?',
-  };
-  assert.deepEqual(validateContactForm(validValues), {});
-  const contactUrl = buildWhatsAppContactUrl('923001234567', validValues);
-  assert.ok(decodeURIComponent(contactUrl).includes('Zainab Ali'));
+  assert.deepEqual(
+    validateContactForm({
+      fullName: 'Zainab Ali',
+      email: 'zainab@example.com',
+      phone: '0321-7654321',
+      subject: 'Delivery inquiry',
+      message: 'Could you please confirm delivery time to Rawalpindi?',
+    }),
+    {}
+  );
 });
 
 test('review form validation checks name, rating, and comment', () => {
@@ -232,26 +337,22 @@ test('review form validation checks name, rating, and comment', () => {
   assert.deepEqual(valid, {});
 });
 
-test('dual-size cart: separate 50 ML and 10 ML Tester lines, max 20 qty, legacy migration, and Section 20 WhatsApp message', () => {
+test('dual-size cart + WhatsApp order summary builder', () => {
   const catalogById = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
   const hawasIce = ALL_PRODUCTS.find((p) => p.slug === 'hawas-ice')!;
   assert.ok(hawasIce);
   assert.equal(getPriceForSize(hawasIce, '50 ML'), 1799);
   assert.equal(getPriceForSize(hawasIce, '10 ML Tester'), 350);
+  assert.equal(getPriceForSize(SHEIKH_SIGNATURE, '50 ML'), 1999);
   assert.equal(getPriceForSize(SHEIKH_SIGNATURE, '10 ML Tester'), 450);
 
-  // Legacy saved cart without .size defaults safely to 50 ML
   const legacyCart: CartItem[] = [{ productId: hawasIce.id, quantity: 2 }];
   const migrated = normalizeCartItems(legacyCart);
   assert.equal(migrated[0].size, '50 ML');
   assert.equal(migrated[0].quantity, 2);
 
-  // Build exact Section 20 example cart:
-  // 1. Hawas Ice (10 ML Tester) x 3 = 1,050
-  // 2. Sheikh Signature (10 ML Tester) x 1 = 450
-  // 3. Hawas Ice (50 ML) x 1 = 1,799
   let cart = addToCartItems([], hawasIce.id, 2, false, '10 ML Tester');
-  cart = addToCartItems(cart, hawasIce.id, 1, true, '10 ML Tester'); // giftWrap ignored for tester, qty becomes 3
+  cart = addToCartItems(cart, hawasIce.id, 1, true, '10 ML Tester');
   cart = addToCartItems(cart, SHEIKH_SIGNATURE.id, 1, false, '10 ML Tester');
   cart = addToCartItems(cart, hawasIce.id, 1, false, '50 ML');
 
@@ -261,40 +362,44 @@ test('dual-size cart: separate 50 ML and 10 ML Tester lines, max 20 qty, legacy 
   assert.equal(calculateCartSubtotal(cart, catalogById), 3 * 350 + 450 + 1799);
   assert.equal(calculateCartGrandTotal(cart, catalogById), 3299);
 
-  // Gift wrap toggle does nothing on 10 ML Tester
   cart = toggleCartItemGiftWrap(cart, hawasIce.id, '10 ML Tester');
   assert.equal(calculateCartGiftFee(cart, catalogById), 0);
 
-  const combinedMsg = buildWhatsAppCartOrderMessage(cart, catalogById);
-  assert.ok(!/free\s+(luxury\s+)?gift/i.test(combinedMsg));
-  assert.ok(combinedMsg.includes('1. Hawas Ice (10 ML Tester) - Rs. 350 x 3 = Rs. 1,050'));
-  assert.ok(combinedMsg.includes('2. Sheikh Signature (10 ML Tester) - Rs. 450 x 1 = Rs. 450'));
-  assert.ok(combinedMsg.includes('3. Hawas Ice - Rs. 1,799 x 1 = Rs. 1,799'));
-  assert.ok(combinedMsg.includes('Total: Rs. 3,299'));
-
-  // Gift wrap works on 50 ML line without affecting tester lines
   cart = toggleCartItemGiftWrap(cart, hawasIce.id, '50 ML');
   assert.equal(calculateCartGiftFee(cart, catalogById), GIFT_WRAP_FEE);
   assert.equal(calculateCartGrandTotal(cart, catalogById), 3299 + 250);
-  const giftMsg = buildWhatsAppCartOrderMessage(cart, catalogById);
-  assert.ok(giftMsg.includes('3. Hawas Ice - Rs. 1,799 x 1 = Rs. 1,799 (+ Gift Box Rs. 250)'));
-  assert.ok(giftMsg.includes('Total: Rs. 3,549'));
 
-  // Max quantity capped at 20
+  const msg = buildCartWhatsAppMessage({
+    brandName: siteConfig.brandName,
+    items: cart,
+    catalogById,
+    discountPercent: 10,
+  });
+  assert.ok(msg.includes('New Year Sale (10% Off): -Rs. 330'));
+  assert.ok(msg.includes('Rs. 3,219'));
+  assert.ok(msg.includes('Luxury Gift Box'));
+
+  const first10Msg = buildCartWhatsAppMessage({
+    brandName: siteConfig.brandName,
+    items: cart,
+    catalogById,
+    discountPercent: 15,
+    promoLabel: 'First 10 Orders (15% Off)',
+    promoCode: FIRST_10_PROMO_CODE,
+  });
+  assert.ok(first10Msg.includes('NY2027-15'));
+  assert.ok(first10Msg.includes('First 10 Orders (15% Off)'));
+
   assert.equal(MAX_CART_QUANTITY, 20);
   cart = updateCartItemQuantity(cart, hawasIce.id, 25, '10 ML Tester');
   const testerLine = cart.find((i) => i.productId === hawasIce.id && i.size === '10 ML Tester');
   assert.equal(testerLine?.quantity, 20);
 
-  // Removing 50 ML line leaves both tester lines intact
   cart = removeFromCartItems(cart, hawasIce.id, '50 ML');
   assert.equal(cart.length, 2);
-
-  const url = buildWhatsAppCartOrderUrl(siteConfig.whatsappNumber, cart, catalogById);
-  assert.ok(url.startsWith('https://wa.me/923160616704?text='));
 });
 
-test('rotating top announcement bar, social links, and Special Discount tester pack deals', () => {
+test('rotating top announcement bar, social links, and bundle prices', () => {
   const { instagram, tiktok, facebook, whatsappChannel } = siteConfig.socialLinks;
   assert.equal(instagram, 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4');
   assert.equal(tiktok, 'https://www.tiktok.com/@scentbysheikh?_r=1&_t=ZN-9BSbQKUa92s');
@@ -304,32 +409,22 @@ test('rotating top announcement bar, social links, and Special Discount tester p
   const links = siteConfig.announcementBar.rotatingLinks;
   assert.deepEqual(
     links.map((item) => item.id),
-    ['deal-pack-3', 'deal-sig-4', 'instagram', 'tiktok', 'facebook', 'whatsapp-channel', 'whatsapp']
+    [
+      'new-year-first-10',
+      'new-year-sale-10',
+      'deal-pack-3',
+      'deal-sig-4',
+      'instagram',
+      'tiktok',
+      'facebook',
+      'whatsapp-channel',
+    ]
   );
   assert.equal(getNextRotatingIndex(0, links.length), 1);
-  assert.equal(getNextRotatingIndex(6, links.length), 0);
+  assert.equal(getNextRotatingIndex(links.length - 1, links.length), 0);
 
   assert.equal(TESTER_PACK_3_PRICE, 1000);
   assert.equal(SIGNATURE_PACK_4_PRICE, 1500);
-
-  const pack3Msg = buildWhatsAppBundleOrderMessage({
-    dealTitle: 'Special Discount — 10 ML Tester Pack of 3',
-    bundlePrice: TESTER_PACK_3_PRICE,
-    regularPriceTotal: TESTER_PRICE * 3,
-    selectedNames: ['Ameer Ul Oud', 'Jasmine des Anges', 'Hawas Ice'],
-  });
-  assert.ok(pack3Msg.includes('Special Price: Rs. 1,000 (Save Rs. 50)'));
-  assert.ok(pack3Msg.includes('Ameer Ul Oud, Jasmine des Anges, Hawas Ice'));
-
-  const sig4Url = buildWhatsAppBundleOrderUrl(siteConfig.whatsappNumber, {
-    dealTitle: 'Special Discount — Sheikh Signature Pack of 4 (10 ML)',
-    bundlePrice: SIGNATURE_PACK_4_PRICE,
-    regularPriceTotal: SIGNATURE_TESTER_PRICE * 4,
-    selectedNames: ['4 × Sheikh Signature (10 ML Tester)'],
-  });
-  assert.ok(sig4Url.startsWith('https://wa.me/923160616704?text='));
-  const decodedSig4 = decodeURIComponent(sig4Url.split('?text=')[1]);
-  assert.ok(decodedSig4.includes('Special Price: Rs. 1,500 (Save Rs. 300)'));
 });
 
 test('all 48 perfumes have valid olfactory family, liquid hex tint, and Top/Heart/Base scent notes', () => {

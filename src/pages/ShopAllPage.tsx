@@ -2,8 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, Rows3, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { OLFACTORY_FAMILIES, REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
 import {
+  OLFACTORY_FAMILIES,
+  REGULAR_ORIGINAL_PRICE,
+  REGULAR_PRICE,
+  REGULAR_PRODUCTS,
+  SHEIKH_SIGNATURE,
+} from '../data/products';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
+import {
+  calculateDiscountedPrice,
   filterAndSortShopProducts,
   type ShopFilterMode,
   type ShopOlfactoryFilter,
@@ -17,6 +25,7 @@ const FAMILY_TABS: readonly ShopOlfactoryFilter[] = ['All', ...OLFACTORY_FAMILIE
 
 export function ShopAllPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { active: nyActive, discountPercent: nyDiscount } = useNewYearOfferStatus();
   const initialFilter: ShopFilterMode =
     searchParams.get('filter') === 'best-sellers' ? 'best-sellers' : 'newest';
 
@@ -52,8 +61,8 @@ export function ShopAllPage() {
   return (
     <>
       <SeoHead
-        title={`Shop All ${REGULAR_PRODUCTS.length} Perfumes`}
-        description="Browse all 47 signature 50 ML perfumes (Rs. 1,799) and 10 ML testers (Rs. 350) from SCENT'S BY SHEIKH. Filter by olfactory family or view Best Sellers."
+        title={`Shop All ${REGULAR_PRODUCTS.length} Perfumes — New Year Sale`}
+        description="New Year 2027 Sale! 47 perfumes: Was Rs. 1,999 → Sale Rs. 1,799 → Now Rs. 1,619 (-10%). Sheikh Signature Rs. 1,799. First 10 orders get 15% off with NY2027-15."
       />
 
       <section className="border-b border-[#C5A46D]/35 bg-[#E8D8C3]/90 backdrop-blur-[2px]">
@@ -61,7 +70,22 @@ export function ShopAllPage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
-                Core 50 ML Collection · <Price amount={1799} /> PKR · 10 ML Tester · <Price amount={350} />
+                Sale Offer{nyActive ? ` -${nyDiscount}%` : ''} · 50 ML{' '}
+                <span className="line-through opacity-65"><Price amount={REGULAR_ORIGINAL_PRICE} /></span>{' '}
+                {nyActive && (
+                  <>
+                    <span className="line-through opacity-75"><Price amount={REGULAR_PRICE} /></span>{' '}
+                  </>
+                )}
+                <Price
+                  amount={
+                    nyActive
+                      ? calculateDiscountedPrice(REGULAR_PRICE, nyDiscount)
+                      : REGULAR_PRICE
+                  }
+                  className="font-bold text-[#38271F]"
+                />{' '}
+                PKR · 10 ML Tester <Price amount={350} />
               </p>
               <h1 className="mt-2 font-heading text-4xl font-semibold text-[#38271F] sm:text-5xl">
                 Shop All Perfumes
@@ -72,7 +96,15 @@ export function ShopAllPage() {
                   to={`/product/${SHEIKH_SIGNATURE.slug}`}
                   className="font-medium text-[#65432F] underline underline-offset-4 hover:text-[#38271F]"
                 >
-                  Discover Sheikh Signature (<Price amount={SHEIKH_SIGNATURE.price} />)
+                  Discover Sheikh Signature (
+                  <Price
+                    amount={
+                      nyActive
+                        ? calculateDiscountedPrice(SHEIKH_SIGNATURE.price, nyDiscount)
+                        : SHEIKH_SIGNATURE.price
+                    }
+                  />
+                  )
                 </Link>
                 .
               </p>

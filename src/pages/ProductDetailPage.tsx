@@ -10,9 +10,12 @@ import {
   SIGNATURE_TESTER_PRICE,
 } from '../data/products';
 import { useStore } from '../context/StoreContext';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
 import {
-  buildWhatsAppBundleOrderUrl,
-  buildWhatsAppOrderUrl,
+  buildProductWhatsAppMessage,
+  buildSignaturePack4WhatsAppMessage,
+  buildWhatsAppUrl,
+  calculateDiscountAmount,
   calculateLineTotal,
   clampQuantity,
   formatPKR,
@@ -30,6 +33,7 @@ export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const product = slug ? getProductBySlug(slug) : undefined;
   const { isWishlisted, toggleWishlist, recordProductView, addToCart } = useStore();
+  const { active: nyActive, discountPercent } = useNewYearOfferStatus();
   const [selectedSize, setSelectedSize] = useState<PerfumeSizeOption>('50 ML');
   const [quantity, setQuantity] = useState(1);
 
@@ -79,30 +83,42 @@ export function ProductDetailPage() {
 
   const saved = isWishlisted(product.id);
   const activeUnitPrice = getPriceForSize(product, selectedSize);
-  const totalPrice = calculateLineTotal(activeUnitPrice, quantity);
-  const whatsappOrderUrl = buildWhatsAppOrderUrl(
-    siteConfig.whatsappNumber,
-    product.name,
-    activeUnitPrice,
-    quantity,
-    undefined,
-    selectedSize
-  );
-  const signaturePack4Url = product.isSignature
-    ? buildWhatsAppBundleOrderUrl(siteConfig.whatsappNumber, {
-        dealTitle: 'Special Discount — Sheikh Signature Pack of 4 (10 ML)',
-        bundlePrice: SIGNATURE_PACK_4_PRICE,
-        regularPriceTotal: SIGNATURE_TESTER_PRICE * 4,
-        selectedNames: ['4 × Sheikh Signature (10 ML Tester)'],
-      })
-    : '';
+  const subtotalPrice = calculateLineTotal(activeUnitPrice, quantity);
+  const discountAmount = calculateDiscountAmount(subtotalPrice, discountPercent);
+  const totalPrice = subtotalPrice - discountAmount;
+  const discountedUnitPrice =
+    activeUnitPrice - calculateDiscountAmount(activeUnitPrice, discountPercent);
   const relatedProducts = getRelatedProducts(product, 4);
+
+  const productWaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    buildProductWhatsAppMessage({
+      brandName: siteConfig.brandName,
+      productName: product.name,
+      size: selectedSize,
+      unitPrice: activeUnitPrice,
+      originalPrice: selectedSize === '50 ML' ? product.originalPrice : undefined,
+      saleLabel: selectedSize === '50 ML' ? product.saleLabel : undefined,
+      discountPercent,
+      promoLabel: nyActive ? siteConfig.newYearOffer.discountLabel : undefined,
+      quantity,
+    })
+  );
+
+  const sigPack4WaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    buildSignaturePack4WhatsAppMessage({
+      brandName: siteConfig.brandName,
+      packPrice: SIGNATURE_PACK_4_PRICE,
+      regularTotal: SIGNATURE_TESTER_PRICE * 4,
+    })
+  );
 
   return (
     <>
       <SeoHead
         title={`${product.name} (${product.size})`}
-        description={`${product.name} — ${product.size} by ${siteConfig.brandName}. Priced at ${formatPKR(product.price)} PKR. Order directly via WhatsApp across Pakistan.`}
+        description={`${product.name} — ${product.size} by ${siteConfig.brandName}. Priced at ${formatPKR(product.price)} PKR. Order directly on WhatsApp across Pakistan.`}
       />
 
       <div className="bg-[#F5EFE5]/92 backdrop-blur-[2px]">
@@ -183,9 +199,29 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-baseline gap-4 border-b border-[#C5A46D]/35 pb-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3 border-b border-[#C5A46D]/35 pb-5">
+              {selectedSize === '50 ML' &&
+                product.originalPrice &&
+                product.originalPrice > product.price && (
+                  <>
+                    <span className="border border-[#DFC18A]/70 bg-[#2B1D16] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFF1CC]">
+                      {product.saleLabel ?? 'Sale Offer'}
+                      {nyActive ? ` · -${discountPercent}%` : ''}
+                    </span>
+                    <Price
+                      amount={product.originalPrice}
+                      className="text-base text-[#8C7466] line-through"
+                    />
+                  </>
+                )}
+              {discountAmount > 0 && (
+                <Price
+                  amount={activeUnitPrice}
+                  className="text-base text-[#65432F]/75 line-through"
+                />
+              )}
               <span data-testid="pdp-active-price">
-                <Price amount={activeUnitPrice} className="text-3xl font-semibold text-[#65432F]" />
+                <Price amount={discountedUnitPrice} className="text-3xl font-bold text-[#65432F]" />
               </span>
               <span data-testid="pdp-active-size-label" className="text-xs uppercase tracking-wider text-[#765B4D]">
                 · {selectedSize}
@@ -243,17 +279,17 @@ export function ProductDetailPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-[#E8D8C3]">
-                  Get 4 × 10 ML Testers of Sheikh Signature for Rs. 1,500 (Save Rs. 300). Available for direct WhatsApp order.
+                  Get 4 × 10 ML Testers of Sheikh Signature for Rs. 1,500 (Save Rs. 300). Order directly on WhatsApp.
                 </p>
                 <a
-                  href={signaturePack4Url}
+                  href={sigPack4WaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="pdp-claim-sig-4"
                   className="btn-hero-gold mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-semibold tracking-wider uppercase"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Claim Pack of 4 · <Price amount={SIGNATURE_PACK_4_PRICE} /></span>
+                  <span>Order Pack of 4 · <Price amount={SIGNATURE_PACK_4_PRICE} /></span>
                 </a>
               </div>
             )}
@@ -295,14 +331,21 @@ export function ProductDetailPage() {
 
                 <div className="text-right">
                   <span className="block text-xs font-medium uppercase tracking-wider text-[#765B4D]">
-                    Total Product Amount
+                    Total{nyActive ? ` · New Year -${discountPercent}%` : ' Product Amount'}
                   </span>
-                  <span
-                    data-testid="pdp-total"
-                    className="font-price mt-2 block text-3xl font-semibold text-[#38271F]"
-                  >
-                    {formatPKR(totalPrice)}
-                  </span>
+                  <div className="mt-1 flex items-baseline justify-end gap-2">
+                    {discountAmount > 0 && (
+                      <span className="font-price text-sm text-[#8C7466] line-through">
+                        {formatPKR(subtotalPrice)}
+                      </span>
+                    )}
+                    <span
+                      data-testid="pdp-total"
+                      className="font-price block text-3xl font-semibold text-[#38271F]"
+                    >
+                      {formatPKR(totalPrice)}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -339,20 +382,21 @@ export function ProductDetailPage() {
                 </div>
 
                 <a
-                  href={whatsappOrderUrl}
+                  href={productWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-testid="pdp-order-now"
                   className="btn-beige-outline inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                 >
                   <MessageCircle className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
                   <span>
-                    {product.inStock ? 'Or Order This Scent Now via WhatsApp' : 'Inquire Availability on WhatsApp'}
+                    {product.inStock ? 'Order on WhatsApp Now' : 'Currently Unavailable'}
                   </span>
                 </a>
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-[#5B4236]">
-                Add multiple scents to your bag to order everything together, or order this bottle directly via WhatsApp.
+                Add multiple scents to your bag to order everything together, or send this item directly on WhatsApp.
               </p>
             </div>
 

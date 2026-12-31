@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
-import { buildWhatsAppInquiryUrl } from '../utils/storeLogic';
+import { buildWhatsAppUrl } from '../utils/storeLogic';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
 import { AssetImage } from './AssetImage';
 
 export function Footer() {
-  const whatsappGeneralUrl = buildWhatsAppInquiryUrl(
-    siteConfig.whatsappNumber,
-    "Hello SCENT'S BY SHEIKH, I would like to inquire about ordering a fragrance."
-  );
-
+  const { active: nyActive } = useNewYearOfferStatus();
   return (
     <footer className="border-t border-[#C5A46D]/45 bg-[#E8D8C3]/95 text-[#38271F] backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -30,11 +27,14 @@ export function Footer() {
               {siteConfig.tagline}
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5B4236]">
-              Luxury 50 ML fragrances crafted for everyday elegance and memorable occasions across Pakistan. Direct personal ordering and delivery coordination via WhatsApp.
+              Luxury 50 ML fragrances crafted for everyday elegance and memorable occasions across Pakistan. Direct WhatsApp ordering with nationwide Cash on Delivery.
             </p>
             <div className="mt-6">
               <a
-                href={whatsappGeneralUrl}
+                href={buildWhatsAppUrl(
+                  siteConfig.whatsappNumber,
+                  `Assalam-o-Alaikum ${siteConfig.brandName}! I would like to explore and order a perfume.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-espresso inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
@@ -60,7 +60,12 @@ export function Footer() {
           <div className="md:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-[#65432F]">Collections</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#38271F]">
-              <li><Link to="/product/sheikh-signature" className="transition-colors hover:text-[#65432F]">Sheikh Signature (<span className="font-price">Rs. 1,999</span>)</Link></li>
+              <li>
+                <Link to="/product/sheikh-signature" className="transition-colors hover:text-[#65432F]">
+                  Sheikh Signature (<span className="font-price">{nyActive ? 'Rs. 1,799' : 'Rs. 1,999'}</span>
+                  {nyActive ? ' · Sale -10%' : ' · Sale'})
+                </Link>
+              </li>
               <li><Link to="/collections/mens" className="transition-colors hover:text-[#65432F]">Men’s Collection</Link></li>
               <li><Link to="/collections/womens" className="transition-colors hover:text-[#65432F]">Women’s Collection</Link></li>
               <li><Link to="/gift-collection" className="transition-colors hover:text-[#65432F]">Gift Collection</Link></li>
@@ -74,12 +79,6 @@ export function Footer() {
             <h3 className="font-serif text-lg font-semibold text-[#65432F]">Connect &amp; Care</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#38271F]">
               <li>
-                <span className="text-[#65432F]">WhatsApp:</span>{' '}
-                <a href={whatsappGeneralUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#65432F]">
-                  {siteConfig.whatsappDisplayNumber}
-                </a>
-              </li>
-              <li>
                 <span className="text-[#65432F]">Phone:</span>{' '}
                 <a href={`tel:${siteConfig.callNumber}`} className="transition-colors hover:text-[#65432F]">
                   {siteConfig.callDisplayNumber}
@@ -89,6 +88,17 @@ export function Footer() {
                 <span className="text-[#65432F]">Email:</span>{' '}
                 <a href={`mailto:${siteConfig.businessEmail}`} className="break-all transition-colors hover:text-[#65432F]">
                   {siteConfig.businessEmail}
+                </a>
+              </li>
+              <li>
+                <span className="text-[#65432F]">WhatsApp:</span>{' '}
+                <a
+                  href={buildWhatsAppUrl(siteConfig.whatsappNumber, `Assalam-o-Alaikum ${siteConfig.brandName}!`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 transition-colors hover:text-[#65432F]"
+                >
+                  {siteConfig.whatsappDisplayNumber}
                 </a>
               </li>
               <li>
@@ -116,6 +126,9 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#65432F]/20 pt-8 text-xs text-[#5B4236] sm:flex-row sm:items-center">
           <p>
             © {siteConfig.copyrightYear} {siteConfig.brandName}. All rights reserved.
+            {nyActive && (
+              <span className="text-[#65432F]"> · Happy New Year {siteConfig.newYearOffer.year}</span>
+            )}
           </p>
           <div className="flex items-center gap-6">
             <Link to="/faq" className="text-[#38271F] transition-colors hover:text-[#65432F]">

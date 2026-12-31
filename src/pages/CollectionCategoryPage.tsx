@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
-import { REGULAR_PRODUCTS, type ProductCollection } from '../data/products';
+import {
+  REGULAR_ORIGINAL_PRICE,
+  REGULAR_PRICE,
+  REGULAR_PRODUCTS,
+  type ProductCollection,
+} from '../data/products';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
+import { calculateDiscountedPrice } from '../utils/storeLogic';
 import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
@@ -16,6 +23,7 @@ export function CollectionCategoryPage({
   description,
 }: CollectionCategoryPageProps) {
   const items = REGULAR_PRODUCTS.filter((p) => p.collection === collection);
+  const { active: nyActive, discountPercent: nyDiscount } = useNewYearOfferStatus();
 
   return (
     <>
@@ -38,7 +46,20 @@ export function CollectionCategoryPage({
             {description}
           </p>
           <p className="mt-4 text-xs font-medium tracking-wider uppercase text-[#65432F] tabular-nums">
-            {items.length} Fragrances · 50 ML · <Price amount={1799} /> PKR
+            {items.length} Fragrances · 50 ML ·{' '}
+            <span className="line-through opacity-65"><Price amount={REGULAR_ORIGINAL_PRICE} /></span>{' '}
+            {nyActive && (
+              <>
+                <span className="line-through opacity-75"><Price amount={REGULAR_PRICE} /></span>{' '}
+              </>
+            )}
+            <Price
+              amount={
+                nyActive ? calculateDiscountedPrice(REGULAR_PRICE, nyDiscount) : REGULAR_PRICE
+              }
+              className="font-bold text-[#38271F]"
+            />{' '}
+            PKR {nyActive ? `(Sale -${nyDiscount}%)` : '(Sale Offer)'}
           </p>
         </div>
       </section>

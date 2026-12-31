@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { buildWhatsAppInquiryUrl } from '../utils/storeLogic';
+import { buildWhatsAppUrl } from '../utils/storeLogic';
 
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
@@ -14,9 +14,9 @@ export function FloatingActions() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const whatsappUrl = buildWhatsAppInquiryUrl(
+  const quickWaUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
-    "Hello SCENT'S BY SHEIKH, I would like assistance with choosing or ordering a fragrance."
+    `Assalam-o-Alaikum ${siteConfig.brandName}! I would like to inquire about your perfumes.`
   );
 
   return (
@@ -33,10 +33,10 @@ export function FloatingActions() {
       )}
 
       <a
-        href={whatsappUrl}
+        href={quickWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with SCENT'S BY SHEIKH on WhatsApp"
+        aria-label="Order or chat on WhatsApp"
         className="btn-espresso flex h-12 items-center gap-2 px-4 text-xs font-semibold tracking-wide shadow-[0_12px_28px_-8px_rgba(56,39,31,0.4)]"
       >
         <MessageCircle className="h-4.5 w-4.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />

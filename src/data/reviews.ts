@@ -2,14 +2,7 @@
  * APPROVED CUSTOMER REVIEWS — SCENT'S BY SHEIKH
  * ---------------------------------------------------------------------------
  * IMPORTANT MODERATION WORKFLOW:
- * Because this is a static Netlify website without a database or admin dashboard,
- * customer review submissions are sent via Netlify Forms (for your review in the
- * Netlify dashboard) and are NEVER published automatically.
- *
- * HOW TO APPROVE & PUBLISH A REVIEW:
- * 1. Log into your Netlify site dashboard -> Forms -> "customer-reviews".
- * 2. Read the submitted customer name, star rating, and review text.
- * 3. Copy the approved entries into the `APPROVED_REVIEWS` array below and redeploy.
+ * Customer review submissions are moderated prior to publication.
  */
 
 export interface CustomerReview {
@@ -53,7 +46,7 @@ export const APPROVED_REVIEWS: CustomerReview[] = [
     rating: 5,
     productName: 'Ameer Ul Oud',
     comment:
-      'Being able to confirm delivery charges on WhatsApp and pay via Cash on Delivery made ordering effortless. Great evening presence.',
+      'Ordering through WhatsApp and paying via Cash on Delivery made everything effortless. Great long lasting evening presence.',
     dateLabel: 'Verified Approved Review',
     approved: true,
   },

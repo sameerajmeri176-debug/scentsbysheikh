@@ -4,8 +4,11 @@ import { Check, MessageCircle, Minus, Plus, ShoppingBag, Sparkles, X } from 'luc
 import { AnimatePresence, motion } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
 import {
-  buildWhatsAppOrderUrl,
+  buildProductWhatsAppMessage,
+  buildWhatsAppUrl,
+  calculateDiscountAmount,
   calculateLineTotal,
   clampQuantity,
   getPriceForSize,
@@ -17,6 +20,7 @@ import { Price } from './Price';
 
 export function SpotlightModal() {
   const { spotlightProduct, closeSpotlight, addToCart } = useStore();
+  const { active: nyActive, discountPercent } = useNewYearOfferStatus();
   const [selectedSize, setSelectedSize] = useState<PerfumeSizeOption>('50 ML');
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
@@ -39,15 +43,25 @@ export function SpotlightModal() {
   }, [spotlightProduct, closeSpotlight]);
 
   const unitPrice = spotlightProduct ? getPriceForSize(spotlightProduct, selectedSize) : 0;
-  const totalAmount = calculateLineTotal(unitPrice, quantity);
-  const whatsappUrl = spotlightProduct
-    ? buildWhatsAppOrderUrl(
+  const subtotalAmount = calculateLineTotal(unitPrice, quantity);
+  const discountAmount = calculateDiscountAmount(subtotalAmount, discountPercent);
+  const totalAmount = subtotalAmount - discountAmount;
+
+  const waUrl = spotlightProduct
+    ? buildWhatsAppUrl(
         siteConfig.whatsappNumber,
-        spotlightProduct.name,
-        unitPrice,
-        quantity,
-        undefined,
-        selectedSize
+        buildProductWhatsAppMessage({
+          brandName: siteConfig.brandName,
+          productName: spotlightProduct.name,
+          size: selectedSize,
+          unitPrice,
+          originalPrice:
+            selectedSize === '50 ML' ? spotlightProduct.originalPrice : undefined,
+          saleLabel: selectedSize === '50 ML' ? spotlightProduct.saleLabel : undefined,
+          discountPercent,
+          promoLabel: nyActive ? siteConfig.newYearOffer.discountLabel : undefined,
+          quantity,
+        })
       )
     : '#';
 
@@ -94,11 +108,10 @@ export function SpotlightModal() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            {/* Bottle Showcase with Warm Liquid Halo */}
             <div className="relative flex items-center justify-center overflow-hidden border-b border-[#C5A46D]/30 bg-[#F5EFE5] p-6 md:col-span-5 md:border-b-0 md:border-r">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-6 rounded-full blur-2xl opacity-35"
+                className="pointer-events-none absolute inset-6 rounded-full opacity-35 blur-2xl"
                 style={{
                   background: `radial-gradient(circle, ${spotlightProduct.liquidColor} 0%, transparent 72%)`,
                 }}
@@ -113,7 +126,6 @@ export function SpotlightModal() {
               </div>
             </div>
 
-            {/* Purchase & Scent Pyramid */}
             <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-[#65432F]">
@@ -121,6 +133,14 @@ export function SpotlightModal() {
                   <span>{spotlightProduct.collection}</span>
                   <span aria-hidden="true">·</span>
                   <span>{spotlightProduct.olfactoryFamily} Family</span>
+                  {selectedSize === '50 ML' &&
+                    spotlightProduct.originalPrice &&
+                    spotlightProduct.originalPrice > spotlightProduct.price && (
+                      <span className="border border-[#C5A46D]/60 bg-[#2B1D16] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#FFF1CC]">
+                        {spotlightProduct.saleLabel ?? 'Sale Offer'}
+                        {nyActive ? ` · -${discountPercent}%` : ''}
+                      </span>
+                    )}
                 </div>
 
                 <h2 className="mt-2 font-heading text-2xl font-semibold text-[#38271F] sm:text-3xl">
@@ -131,7 +151,6 @@ export function SpotlightModal() {
                   {spotlightProduct.description}
                 </p>
 
-                {/* Scent Pyramid */}
                 <div className="mt-4 grid grid-cols-3 gap-2 border border-[#C5A46D]/35 bg-[#F5EFE5] p-3 text-[11px]">
                   <div>
                     <span className="block font-semibold uppercase tracking-wider text-[#765B4D]">
@@ -159,7 +178,6 @@ export function SpotlightModal() {
                   </div>
                 </div>
 
-                {/* Size Selector */}
                 <div className="mt-4">
                   <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#765B4D]">
                     Select Size
@@ -221,9 +239,17 @@ export function SpotlightModal() {
 
                   <div className="text-right">
                     <span className="block text-[10px] uppercase tracking-wider text-[#765B4D]">
-                      {selectedSize} Total
+                      {selectedSize} Total{nyActive ? ` · New Year -${discountPercent}%` : ''}
                     </span>
-                    <Price amount={totalAmount} className="text-xl font-semibold text-[#65432F]" />
+                    <div className="flex items-baseline justify-end gap-2">
+                      {discountAmount > 0 && (
+                        <Price
+                          amount={subtotalAmount}
+                          className="text-xs text-[#8C7466] line-through"
+                        />
+                      )}
+                      <Price amount={totalAmount} className="text-xl font-semibold text-[#65432F]" />
+                    </div>
                   </div>
                 </div>
 
@@ -253,13 +279,13 @@ export function SpotlightModal() {
                   </motion.button>
 
                   <a
-                    href={whatsappUrl}
+                    href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-beige-outline inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase"
                   >
                     <MessageCircle className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
-                    <span>Order on WhatsApp</span>
+                    <span>WhatsApp Order</span>
                   </a>
                 </div>
 

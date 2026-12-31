@@ -2,13 +2,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/products';
-import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
-import { buildWhatsAppInquiryUrl, searchAllCatalogProducts } from '../utils/storeLogic';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
+import { siteConfig } from '../config/siteConfig';
+import {
+  buildWhatsAppUrl,
+  calculateDiscountedPrice,
+  searchAllCatalogProducts,
+} from '../utils/storeLogic';
 import { Price } from './Price';
 
 export function SearchOverlay() {
   const { isSearchOpen, closeSearch } = useStore();
+  const { active: nyActive, discountPercent: nyDiscount } = useNewYearOfferStatus();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -110,12 +116,13 @@ export function SearchOverlay() {
                   Browse All {ALL_PRODUCTS.length - 1} Perfumes →
                 </Link>
                 <a
-                  href={buildWhatsAppInquiryUrl(
+                  href={buildWhatsAppUrl(
                     siteConfig.whatsappNumber,
-                    `Hello SCENT'S BY SHEIKH, I am looking for "${query.trim()}" and would like fragrance recommendations.`
+                    `Assalam-o-Alaikum ${siteConfig.brandName}! I am looking for "${query}".`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={closeSearch}
                   className="font-medium text-[#65432F] underline underline-offset-4 hover:text-[#38271F]"
                 >
                   Ask on WhatsApp →
@@ -137,7 +144,20 @@ export function SearchOverlay() {
                         {item.collection} · {item.size}
                       </p>
                     </div>
-                    <Price amount={item.price} className="text-sm font-semibold text-[#38271F]" />
+                    <div className="text-right">
+                      {item.originalPrice && item.originalPrice > item.price && (
+                        <Price
+                          amount={item.originalPrice}
+                          className="mr-1.5 text-[11px] text-[#8C7466] line-through"
+                        />
+                      )}
+                      <Price
+                        amount={
+                          nyActive ? calculateDiscountedPrice(item.price, nyDiscount) : item.price
+                        }
+                        className="text-sm font-semibold text-[#38271F]"
+                      />
+                    </div>
                   </Link>
                 </li>
               ))}

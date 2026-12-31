@@ -77,8 +77,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const productName = CATALOG_NAME_BY_ID.get(productId) || 'Perfume';
     const label =
       size === '10 ML Tester'
-        ? `${productName} (10 ML Tester) added to cart`
-        : `${productName} (50 ML) added to cart`;
+        ? `${productName} (10 ML Tester) added to bag`
+        : `${productName} (50 ML) added to bag`;
     if (toastTimerRef.current !== null) {
       window.clearTimeout(toastTimerRef.current);
     }

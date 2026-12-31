@@ -5,10 +5,76 @@ export type ShopOlfactoryFilter = 'All' | OlfactoryFamily;
 export type PerfumeSizeOption = '50 ML' | '10 ML Tester';
 
 export const MAX_CART_QUANTITY = 20;
+export const GIFT_WRAP_FEE = 250;
+
+export interface OfferCountdown {
+  expired: boolean;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  totalMs: number;
+}
+
+export function isNewYearOfferActive(
+  enabled: boolean,
+  endsAtIso: string,
+  nowMs: number = Date.now()
+): boolean {
+  if (!enabled) return false;
+  const endMs = Date.parse(endsAtIso);
+  if (!Number.isFinite(endMs)) return false;
+  return nowMs < endMs;
+}
+
+export function getOfferCountdown(
+  endsAtIso: string,
+  nowMs: number = Date.now()
+): OfferCountdown {
+  const endMs = Date.parse(endsAtIso);
+  if (!Number.isFinite(endMs) || nowMs >= endMs) {
+    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0, totalMs: 0 };
+  }
+  const totalMs = Math.max(0, endMs - nowMs);
+  const totalSeconds = Math.floor(totalMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return { expired: false, days, hours, minutes, seconds, totalMs };
+}
+
+export function matchPromoCode(
+  input: string,
+  validCodes: readonly string[]
+): string | null {
+  const normalized = input.trim().replace(/\s+/g, ' ').toUpperCase();
+  if (!normalized) return null;
+  for (const code of validCodes) {
+    if (code.trim().replace(/\s+/g, ' ').toUpperCase() === normalized) {
+      return code;
+    }
+  }
+  return null;
+}
+
+export function calculateDiscountedPrice(amount: number, discountPercent: number): number {
+  const safeAmount = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  const safePercent = Number.isFinite(discountPercent)
+    ? Math.min(100, Math.max(0, discountPercent))
+    : 0;
+  return Math.round(safeAmount * (1 - safePercent / 100));
+}
+
+export function calculateDiscountAmount(subtotal: number, discountPercent: number): number {
+  const safeSubtotal = Number.isFinite(subtotal) ? Math.max(0, Math.round(subtotal)) : 0;
+  return Math.max(0, safeSubtotal - calculateDiscountedPrice(safeSubtotal, discountPercent));
+}
 
 export interface ContactFormValues {
   fullName: string;
   email: string;
+  phone?: string;
   subject: string;
   message: string;
 }
@@ -45,10 +111,6 @@ export function formatNumberPKR(amount: number): string {
   return safe.toLocaleString('en-PK');
 }
 
-export function sanitizeWhatsAppNumber(rawNumber: string): string {
-  return rawNumber.replace(/\D+/g, '');
-}
-
 export function clampQuantity(quantity: number): number {
   if (!Number.isFinite(quantity)) return 1;
   return Math.min(MAX_CART_QUANTITY, Math.max(1, Math.floor(quantity)));
@@ -59,99 +121,186 @@ export function calculateLineTotal(unitPrice: number, quantity: number): number 
   return safePrice * clampQuantity(quantity);
 }
 
-export function buildWhatsAppOrderMessage(
-  productName: string,
-  unitPrice: number,
-  quantity: number,
-  extraNote?: string,
-  size: PerfumeSizeOption = '50 ML'
-): string {
-  const safeQty = clampQuantity(quantity);
-  const safeSize = normalizeCartSize(size);
-  const total = calculateLineTotal(unitPrice, safeQty);
-  const lines = [
-    "Hello SCENT'S BY SHEIKH, I would like to order:",
-    '',
-    `Product: ${productName}`,
-    `Size: ${safeSize}`,
-    `Price: Rs. ${formatNumberPKR(unitPrice)}`,
-    `Quantity: ${safeQty}`,
-    `Total: Rs. ${formatNumberPKR(total)}`,
-  ];
-
-  if (extraNote && extraNote.trim() && safeSize === '50 ML') {
-    lines.push(`Note: ${extraNote.trim()}`);
-  }
-
-  lines.push('', 'Please confirm my order and delivery details.');
-  return lines.join('\n');
+export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
+  const cleanNumber = phoneNumber.replace(/\D+/g, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildWhatsAppOrderUrl(
-  whatsappNumber: string,
-  productName: string,
-  unitPrice: number,
-  quantity: number,
-  extraNote?: string,
-  size: PerfumeSizeOption = '50 ML'
-): string {
-  const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
-  const text = buildWhatsAppOrderMessage(productName, unitPrice, quantity, extraNote, size);
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
-}
-
-export function buildWhatsAppBundleOrderMessage(options: {
-  dealTitle: string;
-  bundlePrice: number;
-  regularPriceTotal: number;
-  selectedNames: string[];
+export function buildProductWhatsAppMessage(params: {
+  brandName: string;
+  productName: string;
+  size: PerfumeSizeOption;
+  unitPrice: number;
+  originalPrice?: number;
+  saleLabel?: string;
+  discountPercent?: number;
+  promoLabel?: string;
+  promoCode?: string;
+  quantity: number;
+  giftWrap?: boolean;
+  giftWrapFee?: number;
 }): string {
-  const savings = Math.max(0, options.regularPriceTotal - options.bundlePrice);
+  const qty = clampQuantity(params.quantity);
+  const subtotal = calculateLineTotal(params.unitPrice, qty);
+  const discountPct =
+    params.discountPercent && params.discountPercent > 0 ? params.discountPercent : 0;
+  const discountAmount = calculateDiscountAmount(subtotal, discountPct);
+  const discountedSubtotal = subtotal - discountAmount;
+  const applyGiftWrap = params.size === '50 ML' && Boolean(params.giftWrap);
+  const fee = applyGiftWrap ? qty * (params.giftWrapFee ?? GIFT_WRAP_FEE) : 0;
+  const total = discountedSubtotal + fee;
+
+  const saleTag =
+    params.size === '50 ML' && params.originalPrice && params.originalPrice > params.unitPrice
+      ? ` [${params.saleLabel ?? 'Sale Offer'} — Was ${formatPKR(params.originalPrice)}]`
+      : '';
+
   const lines = [
-    "Hello SCENT'S BY SHEIKH, I would like to claim the Special Discount Deal:",
-    '',
-    `Deal: ${options.dealTitle}`,
-    `Special Price: Rs. ${formatNumberPKR(options.bundlePrice)} (Save Rs. ${formatNumberPKR(savings)})`,
-    `Selected Scents: ${options.selectedNames.join(', ')}`,
-    '',
-    'Please confirm my deal order and delivery details.',
+    `Assalam-o-Alaikum ${params.brandName}!`,
+    `I would like to order:`,
+    `• ${params.productName} (${params.size})${saleTag}`,
+    `  Qty: ${qty} × ${formatPKR(params.unitPrice)} = ${formatPKR(subtotal)}`,
   ];
+
+  if (discountAmount > 0) {
+    const codePart = params.promoCode ? ` (Code: ${params.promoCode})` : '';
+    const labelPart = params.promoLabel ?? `New Year Sale (${discountPct}% Off)`;
+    lines.push(`  - ${labelPart}${codePart}: -${formatPKR(discountAmount)}`);
+  }
+
+  if (applyGiftWrap) {
+    lines.push(`  + Luxury Gift Box (${qty} × ${formatPKR(params.giftWrapFee ?? GIFT_WRAP_FEE)} = ${formatPKR(fee)})`);
+  }
+
+  lines.push(``, `Total: ${formatPKR(total)} PKR`);
+  lines.push(`Please confirm availability, delivery charges, and payment details.`);
   return lines.join('\n');
 }
 
-export function buildWhatsAppBundleOrderUrl(
-  whatsappNumber: string,
-  options: {
-    dealTitle: string;
-    bundlePrice: number;
-    regularPriceTotal: number;
-    selectedNames: string[];
+export function buildCartWhatsAppMessage(params: {
+  brandName: string;
+  items: CartItem[];
+  catalogById: Map<string, Product>;
+  giftWrapFee?: number;
+  discountPercent?: number;
+  promoLabel?: string;
+  promoCode?: string;
+}): string {
+  const feePerBox = params.giftWrapFee ?? GIFT_WRAP_FEE;
+  const normalized = normalizeCartItems(params.items);
+  const lines = [`Assalam-o-Alaikum ${params.brandName}!`, `I would like to place the following order:`, ``];
+
+  let subtotal = 0;
+  let giftFeeTotal = 0;
+
+  for (const item of normalized) {
+    const product = params.catalogById.get(item.productId);
+    if (!product) continue;
+    const size = normalizeCartSize(item.size);
+    const unitPrice = getPriceForSize(product, size);
+    const lineTotal = calculateLineTotal(unitPrice, item.quantity);
+    subtotal += lineTotal;
+    const saleNote =
+      size === '50 ML' && product.originalPrice && product.originalPrice > unitPrice
+        ? ` [${product.saleLabel ?? 'Sale Offer'}: Was ${formatPKR(product.originalPrice)}]`
+        : '';
+    lines.push(`• ${product.name} (${size})${saleNote} — ${item.quantity} × ${formatPKR(unitPrice)} = ${formatPKR(lineTotal)}`);
+    if (size === '50 ML' && item.giftWrap) {
+      const wrapCost = item.quantity * feePerBox;
+      giftFeeTotal += wrapCost;
+      lines.push(`  + Luxury Gift Box (${item.quantity} × ${formatPKR(feePerBox)} = ${formatPKR(wrapCost)})`);
+    }
   }
-): string {
-  const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
-  const text = buildWhatsAppBundleOrderMessage(options);
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+
+  const discountPct =
+    params.discountPercent && params.discountPercent > 0 ? params.discountPercent : 0;
+  const discountAmount = calculateDiscountAmount(subtotal, discountPct);
+  const totalPayable = subtotal - discountAmount + giftFeeTotal;
+
+  lines.push(``);
+  if (discountAmount > 0 || giftFeeTotal > 0) {
+    lines.push(`Perfumes Subtotal: ${formatPKR(subtotal)}`);
+  }
+  if (discountAmount > 0) {
+    const codePart = params.promoCode ? ` (Code: ${params.promoCode})` : '';
+    const labelPart = params.promoLabel ?? `New Year Sale (${discountPct}% Off)`;
+    lines.push(`${labelPart}${codePart}: -${formatPKR(discountAmount)}`);
+  }
+  if (giftFeeTotal > 0) {
+    lines.push(`Gift Packaging: ${formatPKR(giftFeeTotal)}`);
+  }
+  lines.push(`Total Payable: ${formatPKR(totalPayable)} PKR`);
+  lines.push(`Please confirm delivery charges for my city and payment details.`);
+  return lines.join('\n');
 }
 
-export function buildWhatsAppContactUrl(
-  whatsappNumber: string,
-  values: ContactFormValues
-): string {
-  const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
+export function buildFirst10ClaimWhatsAppMessage(params: {
+  brandName: string;
+  promoCode: string;
+  discountPercent: number;
+  year?: number;
+}): string {
+  const year = params.year ?? 2027;
+  return [
+    `Assalam-o-Alaikum ${params.brandName}!`,
+    `Happy New Year ${year}!`,
+    `I would like to claim the *First 10 Orders — ${params.discountPercent}% Off* offer.`,
+    `Promo Code: ${params.promoCode}`,
+    `Please confirm if a slot is available and help me place my order.`,
+  ].join('\n');
+}
+
+export function buildTesterPack3WhatsAppMessage(params: {
+  brandName: string;
+  scentNames: [string, string, string];
+  packPrice: number;
+  regularTotal: number;
+}): string {
+  const savings = Math.max(0, params.regularTotal - params.packPrice);
+  return [
+    `Assalam-o-Alaikum ${params.brandName}!`,
+    `I would like to order the *Special Discount — 10 ML Tester Pack of 3*:`,
+    `1. ${params.scentNames[0]} (10 ML)`,
+    `2. ${params.scentNames[1]} (10 ML)`,
+    `3. ${params.scentNames[2]} (10 ML)`,
+    ``,
+    `Bundle Price: ${formatPKR(params.packPrice)} PKR (Was ${formatPKR(params.regularTotal)}, Save ${formatPKR(savings)})`,
+    `Please confirm delivery charges and order details.`,
+  ].join('\n');
+}
+
+export function buildSignaturePack4WhatsAppMessage(params: {
+  brandName: string;
+  packPrice: number;
+  regularTotal: number;
+}): string {
+  const savings = Math.max(0, params.regularTotal - params.packPrice);
+  return [
+    `Assalam-o-Alaikum ${params.brandName}!`,
+    `I would like to order the *Sheikh Signature Pack of 4 (10 ML Testers)*:`,
+    `• 4 × Sheikh Signature (10 ML)`,
+    ``,
+    `Bundle Price: ${formatPKR(params.packPrice)} PKR (Was ${formatPKR(params.regularTotal)}, Save ${formatPKR(savings)})`,
+    `Please confirm delivery charges and order details.`,
+  ].join('\n');
+}
+
+export function buildContactWhatsAppMessage(params: {
+  brandName: string;
+  values: ContactFormValues;
+}): string {
   const lines = [
-    "Hello SCENT'S BY SHEIKH, I have an inquiry:",
-    '',
-    `Name: ${values.fullName.trim()}`,
-    `Email: ${values.email.trim()}`,
-    `Subject: ${values.subject.trim()}`,
-    `Message: ${values.message.trim()}`,
+    `Assalam-o-Alaikum ${params.brandName}!`,
+    `Inquiry from website Contact Form:`,
+    `Name: ${params.values.fullName.trim()}`,
+    `Email: ${params.values.email.trim()}`,
   ];
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
-}
-
-export function buildWhatsAppInquiryUrl(whatsappNumber: string, customMessage: string): string {
-  const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(customMessage)}`;
+  if (params.values.phone?.trim()) {
+    lines.push(`Phone: ${params.values.phone.trim()}`);
+  }
+  lines.push(`Subject: ${params.values.subject.trim()}`);
+  lines.push(`Message: ${params.values.message.trim()}`);
+  return lines.join('\n');
 }
 
 export function normalizeCartItems(rawItems: CartItem[]): CartItem[] {
@@ -254,7 +403,7 @@ export function toggleCartItemGiftWrap(
   size: PerfumeSizeOption = '50 ML'
 ): CartItem[] {
   const safeSize = normalizeCartSize(size);
-  if (safeSize === '10 ML Tester') {
+  if (safeSize !== '50 ML') {
     return normalizeCartItems(currentItems);
   }
   return normalizeCartItems(currentItems).map((item) =>
@@ -263,8 +412,6 @@ export function toggleCartItemGiftWrap(
       : item
   );
 }
-
-export const GIFT_WRAP_FEE = 250;
 
 export function getNextRotatingIndex(currentIndex: number, total: number): number {
   if (total <= 1) return 0;
@@ -309,89 +456,6 @@ export function calculateCartGrandTotal(
   return calculateCartSubtotal(items, catalogById) + calculateCartGiftFee(items, catalogById, feePerBox);
 }
 
-export function buildWhatsAppCartOrderMessage(
-  items: CartItem[],
-  catalogById: Map<string, Product>,
-  customerNote?: string
-): string {
-  const resolved = normalizeCartItems(items)
-    .map((item) => {
-      const product = catalogById.get(item.productId);
-      if (!product) return null;
-      return { item, product, size: normalizeCartSize(item.size) };
-    })
-    .filter(
-      (entry): entry is { item: CartItem; product: Product; size: PerfumeSizeOption } =>
-        Boolean(entry)
-    );
-
-  if (resolved.length === 0) {
-    return "Hello SCENT'S BY SHEIKH, I would like to inquire about placing a perfume order.";
-  }
-
-  const subtotal = resolved.reduce((acc, e) => {
-    const unitPrice = getPriceForSize(e.product, e.size);
-    return acc + calculateLineTotal(unitPrice, e.item.quantity);
-  }, 0);
-
-  const giftBoxes = resolved.reduce(
-    (acc, e) => (e.size === '50 ML' && e.item.giftWrap ? acc + clampQuantity(e.item.quantity) : acc),
-    0
-  );
-  const giftFeeTotal = giftBoxes * GIFT_WRAP_FEE;
-  const grandTotal = subtotal + giftFeeTotal;
-
-  const lines: string[] = [
-    "Hello SCENT'S BY SHEIKH, I would like to order:",
-    '',
-  ];
-
-  resolved.forEach(({ item, product, size }, idx) => {
-    const qty = clampQuantity(item.quantity);
-    const unitPrice = getPriceForSize(product, size);
-    const lineTotal = calculateLineTotal(unitPrice, qty);
-    const sizeLabel = size === '10 ML Tester' ? ' (10 ML Tester)' : '';
-    const giftTag =
-      size === '50 ML' && item.giftWrap
-        ? ` (+ Gift Box Rs. ${formatNumberPKR(GIFT_WRAP_FEE)})`
-        : '';
-    lines.push(
-      `${idx + 1}. ${product.name}${sizeLabel} - Rs. ${formatNumberPKR(
-        unitPrice
-      )} x ${qty} = Rs. ${formatNumberPKR(lineTotal)}${giftTag}`
-    );
-  });
-
-  lines.push('');
-
-  if (giftFeeTotal > 0) {
-    lines.push(
-      `Perfumes Subtotal: Rs. ${formatNumberPKR(subtotal)}`,
-      `Gift Box Charges (${giftBoxes} × Rs. ${formatNumberPKR(GIFT_WRAP_FEE)}): Rs. ${formatNumberPKR(giftFeeTotal)}`
-    );
-  }
-
-  lines.push(`Total: Rs. ${formatNumberPKR(grandTotal)}`);
-
-  if (customerNote && customerNote.trim()) {
-    lines.push(`Customer Note: ${customerNote.trim()}`);
-  }
-
-  lines.push('', 'Please confirm my order and delivery details.');
-  return lines.join('\n');
-}
-
-export function buildWhatsAppCartOrderUrl(
-  whatsappNumber: string,
-  items: CartItem[],
-  catalogById: Map<string, Product>,
-  customerNote?: string
-): string {
-  const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
-  const text = buildWhatsAppCartOrderMessage(items, catalogById, customerNote);
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
-}
-
 export function filterAndSortShopProducts(
   products: Product[],
   options: {
@@ -401,7 +465,8 @@ export function filterAndSortShopProducts(
   }
 ): Product[] {
   const query = options.searchQuery.trim().toLowerCase();
-  const family = options.olfactoryFamily && options.olfactoryFamily !== 'All' ? options.olfactoryFamily : null;
+  const family =
+    options.olfactoryFamily && options.olfactoryFamily !== 'All' ? options.olfactoryFamily : null;
 
   let filtered = products.filter((item) => {
     if (options.filterMode === 'best-sellers' && !item.bestSeller) {
@@ -461,6 +526,10 @@ export function validateContactForm(
   const emailTrimmed = values.email.trim();
   if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
     errors.email = 'Please enter a valid email address.';
+  }
+  const phoneDigits = (values.phone || '').replace(/\D+/g, '');
+  if (values.phone && values.phone.trim() && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
+    errors.phone = 'Please enter a valid phone number or leave blank.';
   }
   if (!values.subject.trim() || values.subject.trim().length < 2) {
     errors.subject = 'Please enter a subject for your inquiry.';

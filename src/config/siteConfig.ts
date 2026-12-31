@@ -1,7 +1,7 @@
 /**
  * CENTRAL EDITABLE CONFIGURATION — SCENT'S BY SHEIKH
  * ---------------------------------------------------------------------------
- * Update your brand details, WhatsApp number, social links, payment details,
+ * Update your brand details, contact phone, social links, payment details,
  * banners, and gift packaging charges in this single file.
  *
  * IMPORTANT PLACEHOLDER NOTICE:
@@ -44,14 +44,33 @@ export const siteConfig = {
   market: 'Pakistan',
   currencySymbol: 'Rs.',
   currencyCode: 'PKR',
-  copyrightYear: '2026',
+  copyrightYear: '2027',
+
+  // New Year 2027 Sale & First 10 Orders Offer (Auto-expires after 1 week)
+  newYearOffer: {
+    enabled: true,
+    year: 2027,
+    endsAt: '2027-01-07T23:59:59+05:00',
+    saleTitle: 'New Year 2027 Sale',
+    discountPercent: 10,
+    discountLabel: 'New Year Sale · 10% Off',
+    first10DiscountPercent: 15,
+    first10Badge: 'First 10 Orders · 15% Off',
+    promoCode: 'NY2027-15',
+    altPromoCode: 'TOP 10 CUSTOMER',
+    promoCodes: ['NY2027-15', 'TOP 10 CUSTOMER'] as const,
+    popupHeadline: 'Welcome 2027 in Royal Style',
+    popupSubheadline:
+      'Limited 1-week New Year celebration. First 10 orders enjoy 15% OFF with code NY2027-15 or TOP 10 CUSTOMER — everyone else gets 10% OFF Sale Offer prices.',
+    popupImage: '/assets/aistudio/new-year-2027-coupon-poster.jpg',
+    popupStorageKey: 'sbs_ny2027_popup_v3_dismissed',
+  },
 
   // Logo Path (Place your original logo at public/images/brand/logo.png)
   logoPath: '/images/brand/logo.png',
   logoAlt: "SCENT'S BY SHEIKH Official Brand Logo",
 
-  // Contact & WhatsApp Configuration
-  // Use international Pakistan format WITHOUT '+' sign for WhatsApp URL (e.g., 923160616704)
+  // Contact Configuration
   whatsappNumber: '923160616704',
   whatsappDisplayNumber: '+92 316 0616704',
   callNumber: '+923160616704',
@@ -67,11 +86,25 @@ export const siteConfig = {
     whatsappChannel: 'https://whatsapp.com/channel/0029Vb9PUDrHltY4nHlfTg40',
   },
 
-  // Announcement Bar (Rotates Special Discount Deals + Official Social & WhatsApp Links)
+  // Announcement Bar (Rotates Special Discount Deals & Official Social Channels)
   announcementBar: {
     enabled: true,
     intervalMs: 3000,
     rotatingLinks: [
+      {
+        id: 'new-year-first-10',
+        platform: 'New Year 2027',
+        text: '1 WEEK ONLY · First 10 Orders 15% Off — Code: NY2027-15 or TOP 10 CUSTOMER →',
+        href: '/shop',
+        isInternal: true,
+      },
+      {
+        id: 'new-year-sale-10',
+        platform: 'New Year Sale',
+        text: 'SALE OFFER + 10% OFF · Regular Rs. 1,619 · Sheikh Signature Rs. 1,799 →',
+        href: '/shop',
+        isInternal: true,
+      },
       {
         id: 'deal-pack-3',
         platform: 'Special Discount',
@@ -114,13 +147,6 @@ export const siteConfig = {
         href: 'https://whatsapp.com/channel/0029Vb9PUDrHltY4nHlfTg40',
         isInternal: false,
       },
-      {
-        id: 'whatsapp',
-        platform: 'WhatsApp',
-        text: 'Order directly on WhatsApp · +92 316 0616704',
-        href: "https://wa.me/923160616704?text=Hello%20SCENT'S%20BY%20SHEIKH%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20fragrance.",
-        isInternal: false,
-      },
     ],
   },
 
@@ -137,9 +163,9 @@ export const siteConfig = {
   specialOffers: [
     {
       id: 'offer-signature-edition',
-      title: 'Sheikh Signature — Flagship 50 ML Edition',
+      title: 'Sheikh Signature — Rs. 1,799 (Sale + 10% Off)',
       subtitle:
-        'Our signature 50 ML house creation crafted for rich projection and long lasting elegance at Rs. 1,999.',
+        'Was Rs. 2,499, Sale Offer Rs. 1,999, now Rs. 1,799 with New Year 10% off. Our signature 50 ML creation crafted for long lasting elegance.',
       ctaLabel: 'Explore Sheikh Signature',
       ctaLink: '/product/sheikh-signature',
       image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
@@ -147,9 +173,9 @@ export const siteConfig = {
     },
     {
       id: 'offer-wardrobe-collection',
-      title: '47 Signature 50 ML Perfumes at Rs. 1,799',
+      title: '47 Perfumes — Rs. 1,619 (Sale + 10% Off)',
       subtitle:
-        'Explore our Men’s and Women’s 50 ML collections and order your favourite scents directly on WhatsApp.',
+        'Was Rs. 1,999, Sale Offer Rs. 1,799, now Rs. 1,619 in our New Year 2027 Sale. First 10 orders enjoy 15% off with code NY2027-15.',
       ctaLabel: 'Shop All 47 Perfumes',
       ctaLink: '/shop',
       image: '/assets/aistudio/ameer-ul-oud_f22cb58f.png',
@@ -163,9 +189,9 @@ export const siteConfig = {
   deliveryInfo: {
     estimatedTime: '5–6 working days',
     chargesPolicy:
-      'Delivery charges will be confirmed according to your city and delivery location through WhatsApp before dispatch.',
+      'Delivery charges are confirmed according to your city and delivery address before dispatch.',
     updatesPolicy:
-      'All order confirmations, payment verification, and dispatch updates are communicated directly through WhatsApp.',
+      'Order confirmation and dispatch updates are coordinated directly on WhatsApp.',
   },
 
   // Gift Packaging Policy (Rs. 250 across all 50 ML perfumes)
@@ -184,23 +210,23 @@ export const siteConfig = {
     {
       id: 'cod',
       method: 'Cash on Delivery (COD)',
-      description: 'Pay in cash upon receiving your parcel anywhere in Pakistan after WhatsApp order confirmation.',
+      description: 'Pay in cash upon receiving your parcel anywhere in Pakistan once your order is confirmed on WhatsApp.',
       accountTitle: 'Payable to courier at delivery',
       accountNumber: 'Available nationwide',
     },
     {
       id: 'bank',
       method: 'Bank Transfer',
-      description: 'Direct bank transfer prior to dispatch. Share your transfer receipt on WhatsApp for confirmation.',
+      description: 'Direct bank transfer prior to dispatch. Reference your Order ID when completing your transfer.',
       bankOrProvider: '[PLACEHOLDER — Bank Name]',
-      accountTitle: "[PLACEHOLDER — Account Holder Title]",
+      accountTitle: '[PLACEHOLDER — Account Holder Title]',
       accountNumber: '[PLACEHOLDER — Account Number]',
       iban: '[PLACEHOLDER — IBAN Number]',
     },
     {
       id: 'easypaisa',
       method: 'Easypaisa',
-      description: 'Quick mobile wallet payment via Easypaisa. Send screenshot on WhatsApp after transfer.',
+      description: 'Quick mobile wallet payment via Easypaisa. Quote your Order ID as payment reference.',
       bankOrProvider: 'Easypaisa Mobile Account',
       accountTitle: '[PLACEHOLDER — Easypaisa Account Title]',
       accountNumber: '[PLACEHOLDER — 03XX XXXXXXX]',
@@ -208,7 +234,7 @@ export const siteConfig = {
     {
       id: 'jazzcash',
       method: 'JazzCash',
-      description: 'Quick mobile wallet payment via JazzCash. Send screenshot on WhatsApp after transfer.',
+      description: 'Quick mobile wallet payment via JazzCash. Quote your Order ID as payment reference.',
       bankOrProvider: 'JazzCash Mobile Account',
       accountTitle: '[PLACEHOLDER — JazzCash Account Title]',
       accountNumber: '[PLACEHOLDER — 03XX XXXXXXX]',
@@ -227,9 +253,9 @@ export const siteConfig = {
     {
       id: 'personal-service',
       number: '02',
-      title: 'Direct WhatsApp Concierge',
+      title: 'Direct WhatsApp Ordering',
       description:
-        'Speak directly with our team to confirm stock, delivery charges for your city, gift requests, and fragrance guidance.',
+        'Order directly through WhatsApp with personal assistance, city delivery confirmation, and smooth nationwide coordination.',
     },
     {
       id: 'packaging',
@@ -287,7 +313,7 @@ export const siteConfig = {
     {
       id: 'ig-6',
       image: '/assets/aistudio/burberry-body_11c130ff.jpg',
-      caption: 'Order seamlessly on WhatsApp in seconds.',
+      caption: 'Order directly on WhatsApp with nationwide Cash on Delivery.',
       link: 'https://www.instagram.com/scentsbysheikh?mdxt=NTZwOWllbDY2bmh4',
       alt: "SCENT'S BY SHEIKH Burberry Body Bottle",
     },
@@ -299,7 +325,7 @@ export const siteConfig = {
     { id: 'packaging', label: 'Secure Packaging', detail: 'Protective transit cushioning' },
     { id: 'cod', label: 'Cash on Delivery', detail: 'COD, Bank, Easypaisa & JazzCash' },
     { id: 'delivery', label: '5–6 Working Days Delivery', detail: 'Nationwide across Pakistan' },
-    { id: 'support', label: 'WhatsApp Customer Support', detail: 'Personal order confirmation' },
+    { id: 'support', label: 'Direct WhatsApp Ordering', detail: 'Fast personal confirmation' },
   ],
 
   // Base URL placeholder for sitemap / canonical tags (set your Netlify URL once live)

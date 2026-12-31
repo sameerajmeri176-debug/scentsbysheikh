@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Gift, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ExternalLink, Gift, MessageCircle, ShoppingBag, Sparkles } from 'lucide-react';
 import {
   motion,
   useMotionTemplate,
@@ -11,14 +11,25 @@ import {
 } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
 import {
+  FIRST_10_ALT_PROMO_CODE,
+  FIRST_10_DISCOUNT_PERCENT,
+  FIRST_10_PROMO_CODE,
   getRelatedProducts,
+  REGULAR_ORIGINAL_PRICE,
+  REGULAR_PRICE,
   REGULAR_PRODUCTS,
   SHEIKH_SIGNATURE,
 } from '../data/products';
-import { buildWhatsAppInquiryUrl, buildWhatsAppOrderUrl } from '../utils/storeLogic';
+import {
+  buildProductWhatsAppMessage,
+  buildWhatsAppUrl,
+  calculateDiscountedPrice,
+} from '../utils/storeLogic';
 import { AssetImage } from '../components/AssetImage';
 import { CustomerReviewsSection } from '../components/CustomerReviewsSection';
+import { NewYearCountdownRibbon, NewYearHeroOrnaments } from '../components/NewYearDecor';
 import { Price, RichPriceText } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
 import { RecentlyViewedSection } from '../components/RecentlyViewedSection';
@@ -28,10 +39,31 @@ import { TrustStrip } from '../components/TrustStrip';
 
 export function HomePage() {
   const { addToCart } = useStore();
+  const { active: nyActive, discountPercent: nyDiscount } = useNewYearOfferStatus();
   const featuredPerfumes = REGULAR_PRODUCTS.filter((p) => p.featured).slice(0, 6);
   const bestSellers = REGULAR_PRODUCTS.filter((p) => p.bestSeller).slice(0, 15);
   const newArrivals = REGULAR_PRODUCTS.filter((p) => p.newArrival).slice(0, 8);
   const relatedRecommendations = getRelatedProducts(SHEIKH_SIGNATURE, 4);
+  const signatureDisplayPrice = nyActive
+    ? calculateDiscountedPrice(SHEIKH_SIGNATURE.price, nyDiscount)
+    : SHEIKH_SIGNATURE.price;
+  const regularDisplayPrice = nyActive
+    ? calculateDiscountedPrice(REGULAR_PRICE, nyDiscount)
+    : REGULAR_PRICE;
+  const signatureWaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    buildProductWhatsAppMessage({
+      brandName: siteConfig.brandName,
+      productName: SHEIKH_SIGNATURE.name,
+      size: '50 ML',
+      unitPrice: SHEIKH_SIGNATURE.price,
+      originalPrice: SHEIKH_SIGNATURE.originalPrice,
+      saleLabel: SHEIKH_SIGNATURE.saleLabel,
+      discountPercent: nyDiscount,
+      promoLabel: nyActive ? siteConfig.newYearOffer.discountLabel : undefined,
+      quantity: 1,
+    })
+  );
 
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -64,18 +96,6 @@ export function HomePage() {
     pointerY.set(0.5);
   };
 
-  const signatureOrderUrl = buildWhatsAppOrderUrl(
-    siteConfig.whatsappNumber,
-    SHEIKH_SIGNATURE.name,
-    SHEIKH_SIGNATURE.price,
-    1
-  );
-
-  const generalWhatsAppUrl = buildWhatsAppInquiryUrl(
-    siteConfig.whatsappNumber,
-    "Hello SCENT'S BY SHEIKH, I would like guidance on selecting a fragrance or placing an order."
-  );
-
   const collectionCards = [
     {
       title: "Men's Collection",
@@ -100,8 +120,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="SCENT'S BY SHEIKH — Elegance in Every Drop"
-        description="Discover SCENT'S BY SHEIKH: Sheikh Signature (Rs. 1,999), 47 signature 50 ML perfumes (Rs. 1,799), 10 ML testers (Rs. 350), and special bundle deals in Pakistan."
+        title="SCENT'S BY SHEIKH — New Year 2027 Sale"
+        description="Happy New Year 2027! Sale Offer + 10% Off: Regular 50 ML Rs. 1,999 → Rs. 1,799 → Rs. 1,619, Sheikh Signature Rs. 2,499 → Rs. 1,999 → Rs. 1,799. First 10 orders get 15% off with NY2027-15."
       />
 
       {/* 2. Dark Coffee-Brown & Champagne Gold Hero Banner (Sheikh Signature Flagship Showcase) */}
@@ -113,8 +133,21 @@ export function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_20%,rgba(197,164,109,0.22),transparent_55%),radial-gradient(ellipse_at_15%_85%,rgba(197,164,109,0.10),transparent_50%)]"
         />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-stretch lg:grid-cols-12">
+        <NewYearHeroOrnaments />
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-stretch lg:grid-cols-12">
           <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:col-span-6 lg:px-10 lg:py-22">
+            {/* New Year 2027 & First 10 Orders Tag (Auto-hides after 1 week) */}
+            {nyActive && (
+              <div className="mb-4 inline-flex w-fit flex-wrap items-center gap-2 border border-[#DFC18A]/70 bg-[#C5A46D]/16 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.15em] uppercase text-[#FFF1CC]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#DFC18A]" aria-hidden="true" />
+                <span>Happy New Year {siteConfig.newYearOffer.year} · 1 Week Only</span>
+                <span className="text-[#DFC18A]">·</span>
+                <span>
+                  First 10 Orders: {FIRST_10_DISCOUNT_PERCENT}% Off ({FIRST_10_PROMO_CODE} / {FIRST_10_ALT_PROMO_CODE})
+                </span>
+              </div>
+            )}
+
             <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#C5A46D]">
               {siteConfig.brandName} · {siteConfig.tagline}
             </p>
@@ -125,32 +158,51 @@ export function HomePage() {
               {siteConfig.heroBanner.subheadline}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-[#C5A46D]/35 py-4">
-              <Price amount={SHEIKH_SIGNATURE.price} className="text-3xl font-semibold text-[#C5A46D]" />
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-[#C5A46D]/35 py-4">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                {SHEIKH_SIGNATURE.originalPrice && (
+                  <Price
+                    amount={SHEIKH_SIGNATURE.originalPrice}
+                    className="text-base text-[#E8D8C3]/60 line-through"
+                  />
+                )}
+                {nyActive && (
+                  <Price
+                    amount={SHEIKH_SIGNATURE.price}
+                    className="text-base text-[#DFC18A]/75 line-through"
+                  />
+                )}
+                <Price amount={signatureDisplayPrice} className="text-3xl font-bold text-[#DFC18A]" />
+              </div>
+              <span className="border border-[#DFC18A]/65 bg-[#C5A46D]/20 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] uppercase text-[#FFF1CC]">
+                {SHEIKH_SIGNATURE.saleLabel ?? 'Sale Offer'}
+                {nyActive ? ` · -${nyDiscount}%` : ''}
+              </span>
               <span className="text-xs tracking-wider uppercase text-[#E8D8C3]">
-                {SHEIKH_SIGNATURE.size} · Flagship House Edition · Tester <Price amount={SHEIKH_SIGNATURE.testerPrice} />
+                {SHEIKH_SIGNATURE.size} · Tester <Price amount={SHEIKH_SIGNATURE.testerPrice} />
               </span>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={signatureWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="hero-order-signature"
+                className="btn-hero-gold inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Order on WhatsApp</span>
+              </a>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={() => addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true })}
-                className="btn-hero-gold inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
-              >
-                <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                <span>Add Signature to Cart</span>
-              </motion.button>
-              <a
-                href={signatureOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-hero-outline inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
               >
-                <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
-                <span>Order on WhatsApp</span>
-              </a>
+                <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                <span>Add to Bag</span>
+              </motion.button>
               <Link
                 to="/shop"
                 className="btn-hero-outline inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
@@ -204,6 +256,9 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Soft/Luxury Live Countdown Ribbon (Auto-hides after 1 week) */}
+      <NewYearCountdownRibbon />
+
       {/* Trust Strip */}
       <TrustStrip />
 
@@ -234,10 +289,27 @@ export function HomePage() {
 
             <div className="mt-6 grid grid-cols-1 gap-4 border-y border-[#C5A46D]/35 py-5 sm:grid-cols-3">
               <div>
-                <p className="text-[11px] tracking-wider uppercase text-[#765B4D]">Edition Price</p>
-                <p className="mt-1 text-2xl font-semibold text-[#65432F]">
-                  <Price amount={SHEIKH_SIGNATURE.price} />
+                <p className="text-[11px] tracking-wider uppercase text-[#765B4D]">
+                  {SHEIKH_SIGNATURE.saleLabel ?? 'Sale Offer'}
+                  {nyActive ? ` · -${nyDiscount}% New Year` : ''}
                 </p>
+                <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                  {SHEIKH_SIGNATURE.originalPrice && (
+                    <Price
+                      amount={SHEIKH_SIGNATURE.originalPrice}
+                      className="text-sm text-[#8C7466] line-through"
+                    />
+                  )}
+                  {nyActive && (
+                    <Price
+                      amount={SHEIKH_SIGNATURE.price}
+                      className="text-sm text-[#65432F]/75 line-through"
+                    />
+                  )}
+                  <span className="text-2xl font-bold text-[#65432F]">
+                    <Price amount={signatureDisplayPrice} />
+                  </span>
+                </div>
               </div>
               <div>
                 <p className="text-[11px] tracking-wider uppercase text-[#765B4D]">Bottle Volume</p>
@@ -254,23 +326,23 @@ export function HomePage() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={signatureWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-espresso inline-flex items-center justify-center gap-2 px-6 py-3 text-center text-xs font-semibold tracking-wider uppercase sm:whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                <span>Order on WhatsApp</span>
+              </a>
               <button
                 type="button"
                 onClick={() => addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true })}
-                className="btn-espresso inline-flex items-center justify-center gap-2 px-6 py-3 text-center text-xs font-semibold tracking-wider uppercase sm:whitespace-nowrap"
-              >
-                <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
-                <span>Add to Cart</span>
-              </button>
-              <a
-                href={signatureOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-beige-outline inline-flex items-center justify-center gap-2 px-6 py-3 text-center text-xs font-semibold tracking-wider uppercase sm:whitespace-nowrap"
               >
-                <MessageCircle className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
-                <span>WhatsApp Order</span>
-              </a>
+                <ShoppingBag className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
+                <span>Add to Cart</span>
+              </button>
               <Link
                 to={`/product/${SHEIKH_SIGNATURE.slug}`}
                 className="btn-beige-outline inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
@@ -341,7 +413,14 @@ export function HomePage() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#C5A46D]/35 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#65432F]">
-              House Selection · <Price amount={1799} /> PKR · 50 ML
+              50 ML Sale Offer · <span className="line-through opacity-65"><Price amount={REGULAR_ORIGINAL_PRICE} /></span>{' '}
+              {nyActive && (
+                <>
+                  <span className="line-through opacity-75"><Price amount={REGULAR_PRICE} /></span>{' '}
+                </>
+              )}
+              <Price amount={regularDisplayPrice} className="font-bold text-[#38271F]" /> PKR
+              {nyActive ? ` (-${nyDiscount}%)` : ''}
             </p>
             <h2 className="mt-1 font-heading text-3xl font-semibold text-[#38271F] sm:text-4xl">
               Featured Perfumes
@@ -375,7 +454,15 @@ export function HomePage() {
                 Top 15 Best Sellers
               </h2>
               <p className="mt-1.5 text-sm text-[#5B4236]">
-                Fifteen house-selected favourites from our 50 ML collection, each priced at <Price amount={1799} /> PKR.
+                Fifteen house-selected favourites from our 50 ML collection — Sale Offer{' '}
+                <span className="line-through opacity-70"><Price amount={REGULAR_ORIGINAL_PRICE} /></span>{' '}
+                {nyActive && (
+                  <>
+                    <span className="line-through opacity-80"><Price amount={REGULAR_PRICE} /></span>{' '}
+                  </>
+                )}
+                now <Price amount={regularDisplayPrice} className="font-semibold text-[#65432F]" /> PKR
+                {nyActive ? ` (-${nyDiscount}% New Year Sale).` : '.'}
               </p>
             </div>
             <Link
@@ -448,7 +535,7 @@ export function HomePage() {
               SCENT’S BY SHEIKH is built around a quiet conviction: a memorable fragrance is the most personal signature you wear into a room. Every bottle in our collection is presented with care so the ritual feels effortless from first spray to final impression.
             </p>
             <p>
-              From our flagship Sheikh Signature to our {REGULAR_PRODUCTS.length}-scent 50 ML wardrobe across Men’s and Women’s collections, we serve fragrance lovers across Pakistan with straightforward pricing, protective packaging, and direct personal guidance via WhatsApp.
+              From our flagship Sheikh Signature to our {REGULAR_PRODUCTS.length}-scent 50 ML wardrobe across Men’s and Women’s collections, we serve fragrance lovers across Pakistan with direct WhatsApp ordering, protective packaging, and attentive support.
             </p>
             <div className="pt-2">
               <Link
@@ -562,7 +649,11 @@ export function HomePage() {
             </p>
             <ul className="mt-5 space-y-2 text-sm text-[#38271F]">
               <li>· Luxury Gift Box &amp; Ribbon Wrapping: <Price amount={siteConfig.giftPackaging.feeAmount} /> per gift box</li>
-              <li>· Available for Sheikh Signature (<Price amount={1999} />) and all 47 core perfumes (<Price amount={1799} />)</li>
+              <li>
+                · Available for Sheikh Signature (<Price amount={signatureDisplayPrice} />
+                {nyActive ? ` · Sale -${nyDiscount}%` : ' · Sale'}) and all 47 core perfumes (<Price amount={regularDisplayPrice} />
+                {nyActive ? ` · Sale -${nyDiscount}%` : ' · Sale'})
+              </li>
             </ul>
             <div className="mt-7">
               <Link
@@ -675,7 +766,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 16. Contact & WhatsApp Call to Action (with Delivery & Payment Clarity) */}
+      {/* 16. Contact & Order Support Call to Action */}
       <section className="border-t border-[#C5A46D]/35 bg-[#E8D8C3]/92 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border border-[#C5A46D]/45 bg-[#FFFDF8] p-8 sm:p-12 lg:grid-cols-12">
@@ -687,11 +778,14 @@ export function HomePage() {
               Need Assistance Choosing Your Scent?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
-              Message us directly on WhatsApp for fragrance suggestions, city-specific delivery charges, Cash on Delivery confirmation, or gift inquiries.
+              Send us a message on WhatsApp for personalized fragrance suggestions, city-specific delivery charges, Cash on Delivery confirmation, or bespoke gift requests.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href={generalWhatsAppUrl}
+                href={buildWhatsAppUrl(
+                  siteConfig.whatsappNumber,
+                  `Assalam-o-Alaikum ${siteConfig.brandName}! I would like assistance choosing a perfume.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-espresso inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"

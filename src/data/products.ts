@@ -15,8 +15,23 @@
 /**
  * CENTRAL EDITABLE PRICING — Change all 50 ML, 10 ML Tester & Pack prices here
  */
+export const REGULAR_ORIGINAL_PRICE = 1999;
 export const REGULAR_PRICE = 1799;
+export const SIGNATURE_ORIGINAL_PRICE = 2499;
 export const SIGNATURE_PRICE = 1999;
+export const SALE_OFFER_LABEL = 'Sale Offer';
+
+/**
+ * NEW YEAR 2027 PROMOTION CONSTANTS (Auto-expires 1 week after launch)
+ */
+export const NEW_YEAR_YEAR = 2027;
+export const NEW_YEAR_OFFER_ENDS_AT = '2027-01-07T23:59:59+05:00';
+export const NEW_YEAR_DISCOUNT_PERCENT = 10;
+export const FIRST_10_DISCOUNT_PERCENT = 15;
+export const FIRST_10_PROMO_CODE = 'NY2027-15';
+export const FIRST_10_ALT_PROMO_CODE = 'TOP 10 CUSTOMER';
+export const FIRST_10_PROMO_CODES = [FIRST_10_PROMO_CODE, FIRST_10_ALT_PROMO_CODE] as const;
+
 export const TESTER_PRICE = 350;
 export const SIGNATURE_TESTER_PRICE = 450;
 export const TESTER_PACK_3_PRICE = 1000;
@@ -36,6 +51,8 @@ export interface Product {
   name: string;
   slug: string;
   price: number;
+  originalPrice?: number;
+  saleLabel?: string;
   testerPrice: number;
   image: string;
   size: string;
@@ -61,6 +78,8 @@ export const SHEIKH_SIGNATURE: Product = {
   name: 'Sheikh Signature',
   slug: 'sheikh-signature',
   price: SIGNATURE_PRICE,
+  originalPrice: SIGNATURE_ORIGINAL_PRICE,
+  saleLabel: SALE_OFFER_LABEL,
   testerPrice: SIGNATURE_TESTER_PRICE,
   image: '/assets/aistudio/sheikh_signature_bf15223e.jpg',
   size: '50 ML',
@@ -1190,6 +1209,8 @@ export const REGULAR_PRODUCTS: Product[] = RAW_REGULAR_PRODUCTS.map((item) => {
   return {
     ...item,
     price: REGULAR_PRICE,
+    originalPrice: REGULAR_ORIGINAL_PRICE,
+    saleLabel: SALE_OFFER_LABEL,
     testerPrice: TESTER_PRICE,
     olfactoryFamily: meta.olfactoryFamily,
     liquidColor: meta.liquidColor,

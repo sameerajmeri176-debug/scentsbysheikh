@@ -1,9 +1,14 @@
-import { ShoppingBag } from 'lucide-react';
+import { MessageCircle, ShoppingBag } from 'lucide-react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
-import { useStore } from '../context/StoreContext';
-import { buildWhatsAppOrderUrl } from '../utils/storeLogic';
 import { siteConfig } from '../config/siteConfig';
+import { REGULAR_PRODUCTS, SHEIKH_SIGNATURE } from '../data/products';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
+import { useStore } from '../context/StoreContext';
+import {
+  buildProductWhatsAppMessage,
+  buildWhatsAppUrl,
+  calculateDiscountedPrice,
+} from '../utils/storeLogic';
 import { AssetImage } from '../components/AssetImage';
 import { Price } from '../components/Price';
 import { ProductCard } from '../components/ProductCard';
@@ -13,6 +18,7 @@ type CollectionSectionKey = 'all' | 'featured' | 'best-sellers' | 'new-arrivals'
 
 export function CollectionsPage() {
   const { addToCart } = useStore();
+  const { active: nyActive, discountPercent: nyDiscount } = useNewYearOfferStatus();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawSection = searchParams.get('section');
   const activeSection: CollectionSectionKey =
@@ -114,31 +120,68 @@ export function CollectionsPage() {
                 <p className="mt-3 text-sm leading-relaxed text-[#5B4236]">
                   {SHEIKH_SIGNATURE.description}
                 </p>
-                <p className="mt-4 text-2xl font-semibold text-[#65432F]">
-                  <Price amount={SHEIKH_SIGNATURE.price} />
-                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  {SHEIKH_SIGNATURE.originalPrice && (
+                    <>
+                      <span className="border border-[#DFC18A]/70 bg-[#2B1D16] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFF1CC]">
+                        {SHEIKH_SIGNATURE.saleLabel ?? 'Sale Offer'}
+                        {nyActive ? ` · -${nyDiscount}%` : ''}
+                      </span>
+                      <Price
+                        amount={SHEIKH_SIGNATURE.originalPrice}
+                        className="text-sm text-[#8C7466] line-through"
+                      />
+                    </>
+                  )}
+                  {nyActive ? (
+                    <>
+                      <Price
+                        amount={SHEIKH_SIGNATURE.price}
+                        className="text-sm text-[#65432F]/75 line-through"
+                      />
+                      <Price
+                        amount={calculateDiscountedPrice(SHEIKH_SIGNATURE.price, nyDiscount)}
+                        className="text-2xl font-bold text-[#65432F]"
+                      />
+                    </>
+                  ) : (
+                    <Price
+                      amount={SHEIKH_SIGNATURE.price}
+                      className="text-2xl font-bold text-[#65432F]"
+                    />
+                  )}
+                </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true })}
-                    className="btn-espresso inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
-                  >
-                    <ShoppingBag className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
-                    <span>Add to Cart</span>
-                  </button>
                   <a
-                    href={buildWhatsAppOrderUrl(
+                    href={buildWhatsAppUrl(
                       siteConfig.whatsappNumber,
-                      SHEIKH_SIGNATURE.name,
-                      SHEIKH_SIGNATURE.price,
-                      1
+                      buildProductWhatsAppMessage({
+                        brandName: siteConfig.brandName,
+                        productName: SHEIKH_SIGNATURE.name,
+                        size: '50 ML',
+                        unitPrice: SHEIKH_SIGNATURE.price,
+                        originalPrice: SHEIKH_SIGNATURE.originalPrice,
+                        saleLabel: SHEIKH_SIGNATURE.saleLabel,
+                        discountPercent: nyDiscount,
+                        promoLabel: nyActive ? siteConfig.newYearOffer.discountLabel : undefined,
+                        quantity: 1,
+                      })
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                    className="btn-espresso inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
                   >
-                    WhatsApp Order
+                    <MessageCircle className="h-4 w-4 text-[#C5A46D]" aria-hidden="true" />
+                    <span>Order on WhatsApp</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => addToCart(SHEIKH_SIGNATURE.id, 1, { openDrawer: true })}
+                    className="btn-beige-outline inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-wider uppercase"
+                  >
+                    <ShoppingBag className="h-4 w-4 text-[#65432F]" aria-hidden="true" />
+                    <span>Add to Cart</span>
+                  </button>
                   <Link
                     to={`/product/${SHEIKH_SIGNATURE.slug}`}
                     className="btn-beige-outline px-6 py-3 text-xs font-semibold tracking-wider uppercase"

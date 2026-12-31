@@ -16,25 +16,28 @@ import {
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
+import { useNewYearOfferStatus } from '../hooks/useNewYearOffer';
 import { getNextRotatingIndex } from '../utils/storeLogic';
 import { AssetImage } from './AssetImage';
 import { RichPriceText } from './Price';
+import { NewYearGarland } from './NewYearDecor';
 
 const SHOP_DROPDOWN_LINKS = [
   { label: "Men's", to: '/collections/mens', note: 'Structured & bold 50 ML scents' },
   { label: "Women's", to: '/collections/womens', note: 'Luminous & graceful 50 ML scents' },
-  { label: 'All Products', to: '/shop', note: 'Browse all 47 perfumes (Rs. 1,799)' },
+  { label: 'All Products', to: '/shop', note: 'All 47 perfumes · Sale Rs. 1,619 (-10%)', expiredNote: 'All 47 perfumes · Sale Rs. 1,799' },
 ];
 
 const COLLECTIONS_DROPDOWN_LINKS = [
   { label: 'Featured', to: '/collections?section=featured', note: 'Curated house selections' },
   { label: 'Best Sellers', to: '/collections?section=best-sellers', note: 'Our 15 selected customer favourites' },
   { label: 'New Arrivals', to: '/collections?section=new-arrivals', note: 'Latest additions to the collection' },
-  { label: 'Exclusive', to: '/collections?section=exclusive', note: 'Sheikh Signature (Rs. 1,999)' },
+  { label: 'Exclusive', to: '/collections?section=exclusive', note: 'Sheikh Signature · Sale Rs. 1,799 (-10%)', expiredNote: 'Sheikh Signature · Sale Rs. 1,999' },
 ];
 
 export function Navbar() {
   const { wishlistIds, cartCount, openCart, openSearch } = useStore();
+  const { active: nyActive } = useNewYearOfferStatus();
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState<'shop' | 'collections' | null>(null);
   const openMenuRef = useRef<'shop' | 'collections' | null>(null);
@@ -43,7 +46,11 @@ export function Navbar() {
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
   const [promoIndex, setPromoIndex] = useState(0);
-  const rotatingLinks = siteConfig.announcementBar.rotatingLinks;
+  const rotatingLinks = nyActive
+    ? siteConfig.announcementBar.rotatingLinks
+    : siteConfig.announcementBar.rotatingLinks.filter(
+        (item) => item.id !== 'new-year-first-10' && item.id !== 'new-year-sale-10'
+      );
   const activePromo = rotatingLinks[promoIndex % rotatingLinks.length];
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -144,7 +151,7 @@ export function Navbar() {
                     {activePromo.id === 'facebook' && (
                       <Facebook className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
                     )}
-                    {(activePromo.id === 'whatsapp' || activePromo.id === 'whatsapp-channel') && (
+                    {activePromo.id === 'whatsapp-channel' && (
                       <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" aria-hidden="true" />
                     )}
                     <span>{activePromo.text}</span>
@@ -328,7 +335,9 @@ export function Navbar() {
                   <RichPriceText
                     text={
                       openMenu === 'shop'
-                        ? 'Every regular 50 ML perfume is Rs. 1,799 PKR. Order seamlessly via WhatsApp with nationwide Cash on Delivery.'
+                        ? nyActive
+                          ? 'Sale Offer + New Year 10% Off! Regular 50 ML: Rs. 1,999 → Rs. 1,799 → Rs. 1,619 PKR with nationwide COD.'
+                          : 'Sale Offer: Regular 50 ML Rs. 1,999 → Rs. 1,799 PKR with direct WhatsApp ordering and nationwide COD.'
                         : 'Discover our 15 selected Best Sellers, new additions, Gift Collection, and flagship Sheikh Signature.'
                     }
                   />
@@ -350,7 +359,9 @@ export function Navbar() {
                         {item.label}
                       </span>
                       <span className="mt-1 block text-xs text-[#5B4236]">
-                        <RichPriceText text={item.note} />
+                        <RichPriceText
+                          text={!nyActive && 'expiredNote' in item && item.expiredNote ? item.expiredNote : item.note}
+                        />
                       </span>
                     </Link>
                   )
@@ -369,7 +380,9 @@ export function Navbar() {
                     <RichPriceText
                       text={
                         openMenu === 'shop'
-                          ? 'Flagship 50 ML house edition (Rs. 1,999) crafted for bold long lasting presence.'
+                          ? nyActive
+                            ? 'Flagship 50 ML (Was Rs. 2,499 → Sale Rs. 1,999 → New Year Rs. 1,799) for bold long lasting presence.'
+                            : 'Flagship 50 ML (Was Rs. 2,499 → Sale Rs. 1,999) for bold long lasting presence.'
                           : 'Bespoke gift box packaging available for any 50 ML perfume (Rs. 250).'
                       }
                     />
@@ -495,6 +508,10 @@ export function Navbar() {
           style={{ scaleX }}
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#65432F] via-[#C5A46D] to-[#65432F]"
         />
+        {/* Delicate New Year 2027 Champagne Gold Garland */}
+        <div className="pointer-events-none absolute inset-x-0 top-full">
+          <NewYearGarland />
+        </div>
       </header>
     </>
   );
